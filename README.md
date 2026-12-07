@@ -1,9 +1,13 @@
 # Product Enhancement Process
 
-Assets that describe the product enhancement process itself: templates, checklists, guidelines and examples.
+Specification of a revenue-driven product enhancement process on Workato. Sales, SC and CS record what a missing product capability blocks, tied to a Salesforce opportunity. Similar blockers are grouped under one deduplicated Product Gap, which collects revenue and gets a score. Product only sees gaps with enough revenue behind them (or an exception) and decides what to do.
 
-This repo is independent of [airoswarm](https://github.com/cwiechmann/airoswarm). It lives in its own folder inside a local airoswarm checkout, but it contains nothing about airoswarm and airoswarm does not track it.
+Owner: Chris Wiechmann, Solutions Consulting DACH.
 
-## Contents
+This repo contains the process specification only. It does not contain airoswarm.
 
-_Nothing here yet._
+## Layout
+
+- [`AGENTS.md`](AGENTS.md): entry point for agents, with guardrails and a map of the spec.
+- [`docs/`](docs/): the specification, one file per topic.
+  - [`open-items.md`](docs/open-items.md): decisions still open.
