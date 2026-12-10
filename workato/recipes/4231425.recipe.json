@@ -1,0 +1,1314 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_severity",
+        "comment": "Derives the severity with the function Derive severity (rule table, same answers give the same level).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Derive severity\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "gap_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "requirement",
+                "name": "requirement",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "workaround",
+                "name": "workaround",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "proceed",
+                "name": "proceed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "competitor_named",
+                "name": "competitor_named",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "severity_justification",
+                "name": "severity_justification",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "result",
+                "name": "result",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "severity",
+                "name": "severity",
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "label": "rule_no",
+                "name": "rule_no",
+                "type": "integer"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "needs_justification",
+                "name": "needs_justification",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "note",
+                "name": "note",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231417",
+          "parameters": {
+            "competitor_named": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"competitorNamed\"]}') == 'yes')",
+            "gap_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}')}",
+            "proceed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceProceed\"]}')}",
+            "requirement": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceRequirement\"]}')}",
+            "severity_justification": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severityJustification\"]}')}",
+            "workaround": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceWorkaround\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-severity-001"
+      },
+      {
+        "as": "call_sf",
+        "comment": "Reads the opportunity facts through the typed function Get opportunity facts (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get opportunity facts\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "found",
+                "name": "found",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr",
+                "name": "arr",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "stage",
+                "name": "stage",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "stage_probability",
+                "name": "stage_probability",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "close_date",
+                "name": "close_date",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_type",
+                "name": "opportunity_type",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_closed",
+                "name": "is_closed",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_won",
+                "name": "is_won",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231497",
+          "parameters": {
+            "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call_sf-001"
+      },
+      {
+        "as": "call_account",
+        "comment": "Reads the account facts (annual ARR and flagship flag) through the typed function Get account facts (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get account facts\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "found",
+                "name": "found",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "account_annual_arr",
+                "name": "account_annual_arr",
+                "type": "number"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "flagship",
+                "name": "flagship",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231499",
+          "parameters": {
+            "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"account_id\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 3,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call_account-001"
+      },
+      {
+        "as": "plan_valid",
+        "block": [
+          {
+            "as": "create_opp_gap",
+            "comment": "Creates the Opp-Gap through the typed Jira function Jira create issue (mock table today); a repeat finds the same key (idempotency key).",
+            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira create issue\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "issue_type",
+                    "name": "issue_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "idempotency_key",
+                    "name": "idempotency_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "description",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent_key",
+                    "name": "parent_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_type",
+                    "name": "gap_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "account_id",
+                    "name": "account_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity",
+                    "name": "severity",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr_basis",
+                    "name": "arr_basis",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stage",
+                    "name": "stage",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "stage_probability",
+                    "name": "stage_probability",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "close_date",
+                    "name": "close_date",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "flagship",
+                    "name": "flagship",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "security_compliance_confirmed",
+                    "name": "security_compliance_confirmed",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "auto_attached",
+                    "name": "auto_attached",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "product_area",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "capability_type",
+                    "name": "capability_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision_reason",
+                    "name": "decision_reason",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ai_summary",
+                    "name": "ai_summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitted_at",
+                    "name": "submitted_at",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "match_band",
+                    "name": "match_band",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "agent_top_candidate",
+                    "name": "agent_top_candidate",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter_pick",
+                    "name": "submitter_pick",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "match_candidates",
+                    "name": "match_candidates",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter_name",
+                    "name": "submitter_name",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter_email",
+                    "name": "submitter_email",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "severity_rule_no",
+                    "name": "severity_rule_no",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity_justification",
+                    "name": "severity_justification",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ev_stated_requirement",
+                    "name": "ev_stated_requirement",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ev_workaround",
+                    "name": "ev_workaround",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ev_proceeds_without",
+                    "name": "ev_proceeds_without",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ev_competitor_named",
+                    "name": "ev_competitor_named",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decided_by",
+                    "name": "decided_by",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decided_at",
+                    "name": "decided_at",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision_note",
+                    "name": "decision_note",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "rejection_reason",
+                    "name": "rejection_reason",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "rejection_text",
+                    "name": "rejection_text",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "security_justification",
+                    "name": "security_justification",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "security_set_by",
+                    "name": "security_set_by",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "security_set_at",
+                    "name": "security_set_at",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "created_from",
+                    "name": "created_from",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "effort_size",
+                    "name": "effort_size",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "strategic_theme_confirmed",
+                    "name": "strategic_theme_confirmed",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "revenue_impact",
+                    "name": "revenue_impact",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "revenue_split_pipeline",
+                    "name": "revenue_split_pipeline",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "revenue_split_installed",
+                    "name": "revenue_split_installed",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "revenue_split_lost",
+                    "name": "revenue_split_lost",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "opp_gap_count",
+                    "name": "opp_gap_count",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "account_count",
+                    "name": "account_count",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "flagship_account_count",
+                    "name": "flagship_account_count",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "strategic_multiplier",
+                    "name": "strategic_multiplier",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "qualification_path",
+                    "name": "qualification_path",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "calc_input_hash",
+                    "name": "calc_input_hash",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "calc_at",
+                    "name": "calc_at",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "calc_stale",
+                    "name": "calc_stale",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "created",
+                    "name": "created",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_key",
+                    "name": "issue_key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "flow_id": "4231546",
+              "parameters": {
+                "account_id": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"account_id\"]}').to_s",
+                "agent_top_candidate": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip",
+                "arr_basis": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"arr\"]}')",
+                "auto_attached": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true)))",
+                "close_date": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"close_date\"]}').to_s",
+                "description": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip",
+                "ev_competitor_named": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"competitorNamed\"]}').to_s.strip",
+                "ev_proceeds_without": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceProceed\"]}').to_s.strip",
+                "ev_stated_requirement": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceRequirement\"]}').to_s.strip",
+                "ev_workaround": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceWorkaround\"]}').to_s.strip",
+                "flagship": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_account\",\"path\":[\"result\",\"flagship\"]}') == true)",
+                "gap_type": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip",
+                "idempotency_key": "=('opp|' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip + '|' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip + '|' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip[0,120]) + '|' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"context\",\"user_email\"]}').to_s.strip)",
+                "issue_type": "Opp-Gap",
+                "match_band": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip",
+                "match_candidates": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"candidates\"]}')) || []).to_json",
+                "opportunity_id": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip",
+                "parent_key": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '')",
+                "severity": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? '' : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"severity\"]}').to_s)",
+                "severity_justification": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severityJustification\"]}').to_s.strip",
+                "severity_rule_no": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"rule_no\"]}')",
+                "stage": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"stage\"]}').to_s",
+                "stage_probability": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"stage_probability\"]}')",
+                "status": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? 'Open' : 'Pending review')",
+                "submitted_at": "=now.to_time.utc.strftime('%Y-%m-%dT%H:%M:%SZ')",
+                "submitter_email": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"context\",\"user_email\"]}').to_s",
+                "submitter_name": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"context\",\"user_name\"]}').to_s",
+                "submitter_pick": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitterPick\"]}').to_s.strip",
+                "summary": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip[0,120])"
+              }
+            },
+            "keyword": "action",
+            "name": "call_recipe",
+            "number": 5,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "create-opp-gap-007"
+          },
+          {
+            "as": "attached_now",
+            "block": [
+              {
+                "as": "request_recalculation",
+                "comment": "Requests the recalculation of the Product Gap (starts the worker and returns at once).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "product_gap_key",
+                        "name": "product_gap_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "kind",
+                        "name": "kind",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "requested",
+                        "name": "requested",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231416",
+                  "parameters": {
+                    "kind": "recalc",
+                    "product_gap_key": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '')"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 7,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "request-recalculation-007"
+              }
+            ],
+            "comment": "Only an automatic attach starts a recalculation.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '') != '')",
+                  "operand": "is_true",
+                  "uuid": "attached_now-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 6,
+            "uuid": "attached-now-006"
+          }
+        ],
+        "comment": "Only a valid request is created: all answers present, opportunity found.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '')",
+              "operand": "is_true",
+              "uuid": "plan_valid-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 4,
+        "uuid": "plan-valid-004"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the key and status, or the reason nothing was created.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true or false",
+                "label": "Created",
+                "name": "created",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "Give this to the person as the link.",
+                "label": "Opp-Gap key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Open or Pending review",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product Gap key when attached",
+                "label": "Attached to",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Tell the person this.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true or false",
+                "label": "Created",
+                "name": "created",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "Give this to the person as the link.",
+                "label": "Opp-Gap key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Open or Pending review",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product Gap key when attached",
+                "label": "Attached to",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Tell the person this.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "created": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s != '')",
+            "key": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s != '') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s : '')",
+            "message": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') != '' ? 'Nothing was created: ' + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') : ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s != '') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"created\"]}') == false ? 'This Opp-Gap was already submitted: ' : '') + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s + ' is ' + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? 'Open' : 'Pending review') + (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '') != '' ? ' and attached to ' + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '') + ' (strong match, no confirmation needed)' : ': an ambassador will review it and decide the Product Gap') + '.' + ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) == false \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true)) == false) ? 'HIGH match but the severity could not be derived (' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') == true ? 'BLOCKER needs a justification' : 'no rule') + '): an ambassador decides' : '') != '' ? ' ' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) == false \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true)) == false) ? 'HIGH match but the severity could not be derived (' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') == true ? 'BLOCKER needs a justification' : 'no rule') + '): an ambassador decides' : '') + '.' : '')) : 'The Opp-Gap could not be created: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"error_code\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"error_code\"]}').to_s : 'no answer') + '. Tell the person nothing was saved.'))",
+            "parent": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s != '') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip : '') : '')",
+            "status": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'NEW_LOGO' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'EXPANSION' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'CHURN_RISK' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}').to_s.strip == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}').to_s.strip == '') ? 'a summary or description is required' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}').to_s.strip == '' ? 'opportunityId is required' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'MEDIUM' || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'LOW') == false ? 'matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') != true ? 'the opportunity was not found in Salesforce: check it with Get opportunity details first' : '')))) : 'gapType must be one of NEW_LOGO, EXPANSION, CHURN_RISK, LOST_DEAL') == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s != '') ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}').to_s.strip == 'HIGH' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}').to_s.strip != '' \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}').to_s.strip == 'LOST_DEAL') || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}') == 'OK' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}') != true))) ? 'Open' : 'Pending review') : '')"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 8,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-010"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills the parameters from the conversation.",
+    "description": "Start \u003cspan class=\"provider\"\u003eSubmit Opp-Gap\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "From Get opportunity details.",
+            "label": "Opportunity id",
+            "name": "opportunityId",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL",
+            "label": "Gap type",
+            "name": "gapType",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The missing capability in one plain sentence.",
+            "label": "Summary",
+            "name": "summary",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The person's own words, unchanged.",
+            "label": "Description",
+            "name": "description",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "must_have, important or nice_to_have (normalised from the answer)",
+            "label": "Stated requirement",
+            "name": "evidenceRequirement",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "none, costly or cheap (normalised)",
+            "label": "Workaround",
+            "name": "evidenceWorkaround",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "no, maybe or yes (normalised)",
+            "label": "Would proceed without it",
+            "name": "evidenceProceed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "yes or no",
+            "label": "Competitor named",
+            "name": "competitorNamed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "One line, required when the severity turns out to be BLOCKER.",
+            "label": "Severity justification",
+            "name": "severityJustification",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "HIGH, MEDIUM or LOW from Search matching Product Gaps.",
+            "label": "Match band",
+            "name": "matchBand",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "From Search matching Product Gaps.",
+            "label": "Top candidate",
+            "name": "topCandidateKey",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The candidate the person picked, if any.",
+            "label": "Submitter pick",
+            "name": "submitterPick",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "hint": "Pass the list from Search matching Product Gaps unchanged.",
+            "label": "Candidates",
+            "name": "candidates",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "summary",
+                "name": "summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decision",
+                "name": "decision",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "score",
+                "name": "score",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "matchingText",
+                "name": "matchingText",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nSubmits an Opp-Gap: a missing capability that blocks, delays or risks one Salesforce opportunity. It derives the severity from the three evidence answers with a fixed rule table, checks the opportunity in Salesforce, and creates the Opp-Gap. A strong match (band HIGH) is attached to the top Product Gap straight away; everything else waits in Pending review for an ambassador. The original wording is never changed.\n\nWHEN TO USE\n- After Get opportunity details and Search matching Product Gaps, once the three evidence answers are collected and sorted into the fixed categories.\n\nWHEN NOT TO USE\n- Before the opportunity is checked or the match search was done.\n- To ask for or set revenue: it comes from Salesforce only.",
+      "parameters_schema_json": "[{\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"From Get opportunity details.\"}, {\"name\": \"gapType\", \"label\": \"Gap type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL\"}, {\"name\": \"summary\", \"label\": \"Summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The missing capability in one plain sentence.\"}, {\"name\": \"description\", \"label\": \"Description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The person's own words, unchanged.\"}, {\"name\": \"evidenceRequirement\", \"label\": \"Stated requirement\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"must_have, important or nice_to_have (normalised from the answer)\"}, {\"name\": \"evidenceWorkaround\", \"label\": \"Workaround\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"none, costly or cheap (normalised)\"}, {\"name\": \"evidenceProceed\", \"label\": \"Would proceed without it\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"no, maybe or yes (normalised)\"}, {\"name\": \"competitorNamed\", \"label\": \"Competitor named\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"yes or no\"}, {\"name\": \"severityJustification\", \"label\": \"Severity justification\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"One line, required when the severity turns out to be BLOCKER.\"}, {\"name\": \"matchBand\", \"label\": \"Match band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"HIGH, MEDIUM or LOW from Search matching Product Gaps.\"}, {\"name\": \"topCandidateKey\", \"label\": \"Top candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"From Search matching Product Gaps.\"}, {\"name\": \"submitterPick\", \"label\": \"Submitter pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The candidate the person picked, if any.\"}, {\"name\": \"candidates\", \"label\": \"Candidates\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"summary\", \"label\": \"summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision\", \"label\": \"decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"matchingText\", \"label\": \"matchingText\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}], \"hint\": \"Pass the list from Search matching Product Gaps unchanged.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"created\", \"label\": \"Created\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"hint\": \"true or false\"}, {\"name\": \"key\", \"label\": \"Opp-Gap key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Give this to the person as the link.\"}, {\"name\": \"status\", \"label\": \"Status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Open or Pending review\"}, {\"name\": \"parent\", \"label\": \"Attached to\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Product Gap key when attached\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Tell the person this.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nSubmits an Opp-Gap: a missing capability that blocks, delays or risks one Salesforce opportunity. It derives the severity from the three evidence answers with a fixed rule table, checks the opportunity in Salesforce, and creates the Opp-Gap. A strong match (band HIGH) is attached to the top Product Gap straight away; everything else waits in Pending review for an ambassador. The original wording is never changed.\n\nWHEN TO USE\n- After Get opportunity details and Search matching Product Gaps, once the three evidence answers are collected and sorted into the fixed categories.\n\nWHEN NOT TO USE\n- Before the opportunity is checked or the match search was done.\n- To ask for or set revenue: it comes from Salesforce only.",
+  "name": "Submit Opp-Gap",
+  "private": false,
+  "version": 9
+}

@@ -1,0 +1,2041 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "read_request",
+            "comment": "Reads the Product Gap key and the kind. Only kind recalc is built: release is phase 4, enrich waits for the AI step.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eRead the request\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_key",
+                    "name": "gap_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "kind",
+                    "name": "kind",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Reads the request: which Product Gap and which kind of work.\nexports.main = ({args_json}) =\u003e {\n  const out = { error: '', gap_key: '', kind: '' };\n  let a = {}; try { a = JSON.parse(args_json || '{}'); } catch (e) { out.error = 'args_json is not valid JSON'; return out; }\n  out.gap_key = String(a.product_gap_key || '').trim(); out.kind = String(a.kind || 'recalc').trim();\n  if (!out.gap_key) { out.error = 'product_gap_key required'; return out; }\n  if (out.kind !== 'recalc') { out.error = 'kind ' + out.kind + ' is not built yet (only recalc; release is phase 4, enrich waits for the AI step)'; return out; }\n  return out;\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}"
+                },
+                "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_key\"}, {\"name\": \"kind\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"kind\"}]",
+              "name": "Read the request"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "read-request-002"
+          },
+          {
+            "as": "request_ok",
+            "block": [
+              {
+                "as": "get_config",
+                "comment": "Reads the configuration table fresh, read only.",
+                "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e data table",
+                "dynamicPickListSelection": {
+                  "table_id": "[PEP] Configuration"
+                },
+                "extended_output_schema": [
+                  {
+                    "label": "Records",
+                    "name": "records",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "Record ID",
+                        "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "param_key",
+                        "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "value",
+                        "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "f9670442_1532_4f45_b25c_fde3318f75eb",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "Continuation token",
+                    "name": "continuation_token",
+                    "type": "string"
+                  }
+                ],
+                "input": {
+                  "table_id": "39024"
+                },
+                "keyword": "action",
+                "name": "get_records",
+                "number": 4,
+                "provider": "workato_db_table",
+                "title": null,
+                "uuid": "get-config-004"
+              },
+              {
+                "as": "call_get_gap",
+                "comment": "Reads the Product Gap and all its children through the Jira issue operations function (mock table today).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "operation",
+                        "name": "operation",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4230531",
+                  "parameters": {
+                    "args_json": "={'gap_key' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"read_request\",\"path\":[\"output\",\"gap_key\"]}')}.to_json",
+                    "operation": "get_gap"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "call-get-gap-005"
+              },
+              {
+                "as": "prepare",
+                "comment": "Checks that the Product Gap exists and decides whether Salesforce facts are needed (only Opp-Gaps that name an opportunity).",
+                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eCheck the Product Gap\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "control_type": "form-schema-builder",
+                    "label": "Input fields",
+                    "name": "code_input",
+                    "optional": true,
+                    "override": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "extends_schema": true,
+                        "label": "Schema",
+                        "name": "schema",
+                        "type": "string"
+                      },
+                      {
+                        "label": "Data",
+                        "name": "data",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "gap_json",
+                            "name": "gap_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_key",
+                            "name": "gap_key",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "sticky": true,
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Output",
+                    "name": "output",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "error",
+                        "name": "error",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "need_sf",
+                        "name": "need_sf",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "sf_args",
+                        "name": "sf_args",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "code": "// Checks the Product Gap that Jira returned and decides whether Salesforce facts are needed.\nexports.main = ({gap_json, gap_key}) =\u003e {\n  const out = { error: '', need_sf: 'false', sf_args: '' };\n  let g = null; try { g = JSON.parse(gap_json || 'null'); } catch (e) { g = null; }\n  if (!g || g.found !== true || !g.gap) { out.error = 'Product Gap not found: ' + gap_key; return out; }\n  if (g.gap.issue_type !== 'Product Gap') { out.error = gap_key + ' is not a Product Gap'; return out; }\n  const ids = Array.from(new Set((g.gap.children || []).filter(c =\u003e ['Open', 'Won', 'Lost'].includes(c.status) \u0026\u0026 c.opportunity_id).map(c =\u003e String(c.opportunity_id))));\n  if (ids.length) { out.need_sf = 'true'; out.sf_args = JSON.stringify({ opportunity_ids: ids }); }\n  return out;\n};\n",
+                  "code_input": {
+                    "data": {
+                      "gap_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_get_gap\",\"path\":[\"result\",\"data_json\"]}')}",
+                      "gap_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"read_request\",\"path\":[\"output\",\"gap_key\"]}')}"
+                    },
+                    "schema": "[{\"name\": \"gap_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_key\", \"parent\": [\"code_input\", \"data\"]}]"
+                  },
+                  "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"need_sf\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"need_sf\"}, {\"name\": \"sf_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sf_args\"}]",
+                  "name": "Check the Product Gap"
+                },
+                "keyword": "action",
+                "name": "invoke_custom_js_code",
+                "number": 6,
+                "provider": "js_eval",
+                "title": null,
+                "uuid": "prepare-006"
+              },
+              {
+                "as": "gap_ok",
+                "block": [
+                  {
+                    "as": "needs_sf",
+                    "block": [
+                      {
+                        "as": "call_sf",
+                        "comment": "Reads the opportunity facts fresh through the Get deal facts from Salesforce function (read only). Only ids are sent.",
+                        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get deal facts from Salesforce\u003c/span\u003e",
+                        "extended_input_schema": [
+                          {
+                            "label": "Parameters",
+                            "name": "parameters",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "operation",
+                                "name": "operation",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "args_json",
+                                "name": "args_json",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "mock",
+                                "name": "mock",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "data_json",
+                                "name": "data_json",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_message",
+                                "name": "error_message",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "flow_id": "4230532",
+                          "parameters": {
+                            "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"sf_args\"]}')}",
+                            "operation": "batch_get_opportunities"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "call_recipe",
+                        "number": 9,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "call-sf-009"
+                      }
+                    ],
+                    "comment": "Salesforce is only called when an Opp-Gap names an opportunity.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"need_sf\"]}')}",
+                          "operand": "equals_to",
+                          "rhs": "true",
+                          "uuid": "needs_sf-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 8,
+                    "uuid": "needs-sf-008"
+                  },
+                  {
+                    "as": "assemble",
+                    "comment": "Builds the inputs of the score and qualification functions from the gap, its children, the fresh facts and the configuration, and computes the input hash (configuration used, effort, theme, flags, Opp-Gaps, day).",
+                    "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the score inputs\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "control_type": "form-schema-builder",
+                        "label": "Input fields",
+                        "name": "code_input",
+                        "optional": true,
+                        "override": true,
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "extends_schema": true,
+                            "label": "Schema",
+                            "name": "schema",
+                            "type": "string"
+                          },
+                          {
+                            "label": "Data",
+                            "name": "data",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "args_json",
+                                "name": "args_json",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_json",
+                                "name": "gap_json",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "config_json",
+                                "name": "config_json",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "sf_json",
+                                "name": "sf_json",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "sticky": true,
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Output",
+                        "name": "output",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "error",
+                            "name": "error",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "score_args",
+                            "name": "score_args",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "qual_args",
+                            "name": "qual_args",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "hash",
+                            "name": "hash",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "skip",
+                            "name": "skip",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stored_hash",
+                            "name": "stored_hash",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_status",
+                            "name": "gap_status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "children",
+                            "name": "children",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "code": "// Builds the inputs of the score and qualification functions from the Product Gap, its children, the fresh Salesforce facts and the configuration; computes the input hash.\nconst CK = 'c023cfaa_0da3_4585_8c04_4fd473f29265', CV = '7f42048c_f188_454b_b9c4_df43836a3bcb';\nconst crypto = require('crypto');\nexports.main = ({args_json, gap_json, config_json, sf_json}) =\u003e {\n  const out = { error: '', score_args: '', qual_args: '', hash: '', skip: 'false', stored_hash: '', gap_status: '', children: '0' };\n  const a = JSON.parse(args_json || '{}'); const g = JSON.parse(gap_json).gap;\n  const cfg = {}; (JSON.parse(config_json || '[]')).forEach(r =\u003e { const k = r[CK]; const v = r[CV]; if (k !== undefined \u0026\u0026 k !== null \u0026\u0026 String(v).trim() !== '') cfg[k] = String(v).trim(); });\n  let facts = {}; try { ((JSON.parse(sf_json || '{}').opportunities) || []).forEach(f =\u003e { if (f \u0026\u0026 f.found) facts[f.opportunity_id] = f; }); } catch (e) { facts = {}; }\n  const kids = (g.children || []);\n  const opp = kids.map(c =\u003e {\n    const f = c.opportunity_id ? facts[c.opportunity_id] : null;\n    const isChurnOpp = c.gap_type === 'CHURN_RISK' \u0026\u0026 !!f \u0026\u0026 f.opportunity_type === 'Renewal with Churn';\n    return { key: c.key, gap_type: c.gap_type, status: c.status, severity: c.severity || '',\n      arr_basis: f \u0026\u0026 f.arr !== null \u0026\u0026 f.arr !== undefined ? f.arr : (c.arr_basis === undefined ? null : c.arr_basis),\n      stage_probability: f \u0026\u0026 f.stage_probability !== null \u0026\u0026 f.stage_probability !== undefined ? f.stage_probability : (c.stage_probability === undefined ? null : c.stage_probability),\n      flagship: f ? !!f.flagship : !!c.flagship, account_id: (f \u0026\u0026 f.account_id) || c.account_id || '', created_at: c.created_at || '', closed_at: c.closed_at || c.close_date || '',\n      is_churn_opportunity: isChurnOpp, churn_opportunity_id: isChurnOpp ? c.opportunity_id : '' };\n  }).sort((x, y) =\u003e String(x.key).localeCompare(String(y.key)));\n  const effort = g.effort_size || ''; const theme = g.strategic_theme_confirmed || '';\n  const mult = 1; // theme multipliers are not defined yet (open item 14.7): 1.0 until a multiplier per theme exists in the configuration\n  const secConfirmed = kids.some(c =\u003e ['Open', 'Won', 'Lost'].includes(c.status) \u0026\u0026 c.security_compliance_confirmed === true);\n  const asOf = new Date().toISOString().slice(0, 10);\n  out.score_args = JSON.stringify({ config: cfg, effort_size: effort, strategic_multiplier: mult, as_of: asOf, opp_gaps: opp });\n  out.qual_args = JSON.stringify({ config: cfg, effort_size: effort, strategic_theme: theme, security_compliance_confirmed: secConfirmed, opp_gaps: opp });\n  const used = Object.keys(cfg).sort().reduce((o, k) =\u003e { o[k] = cfg[k]; return o; }, {});\n  out.hash = crypto.createHash('sha1').update(JSON.stringify({ used, effort, theme, mult, secConfirmed, asOf, opp })).digest('hex');\n  out.stored_hash = String(g.calc_input_hash || ''); out.gap_status = g.status; out.children = String(kids.length);\n  out.skip = (out.stored_hash === out.hash \u0026\u0026 a.force !== true \u0026\u0026 !(g.status === 'Watchlist' \u0026\u0026 g.qualification_path)) ? 'true' : 'false'; // a stored path on a Watchlist gap means the transition did not finish: run again\n  return out;\n};\n",
+                      "code_input": {
+                        "data": {
+                          "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                          "config_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_config\",\"path\":[\"records\"]}').to_json",
+                          "gap_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_get_gap\",\"path\":[\"result\",\"data_json\"]}')}",
+                          "sf_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"data_json\"]}')}"
+                        },
+                        "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"gap_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"config_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"config_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"sf_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sf_json\", \"parent\": [\"code_input\", \"data\"]}]"
+                      },
+                      "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"score_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"score_args\"}, {\"name\": \"qual_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"qual_args\"}, {\"name\": \"hash\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"hash\"}, {\"name\": \"skip\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"skip\"}, {\"name\": \"stored_hash\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"stored_hash\"}, {\"name\": \"gap_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_status\"}, {\"name\": \"children\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"children\"}]",
+                      "name": "Build the score inputs"
+                    },
+                    "keyword": "action",
+                    "name": "invoke_custom_js_code",
+                    "number": 10,
+                    "provider": "js_eval",
+                    "title": null,
+                    "uuid": "assemble-010"
+                  },
+                  {
+                    "as": "hash_changed",
+                    "block": [
+                      {
+                        "as": "call_score",
+                        "comment": "Calls the pure Calculate score function.",
+                        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Calculate score\u003c/span\u003e",
+                        "extended_input_schema": [
+                          {
+                            "label": "Parameters",
+                            "name": "parameters",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "args_json",
+                                "name": "args_json",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "data_json",
+                                "name": "data_json",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_message",
+                                "name": "error_message",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "flow_id": "4231291",
+                          "parameters": {
+                            "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"score_args\"]}')}"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "call_recipe",
+                        "number": 12,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "call-score-012"
+                      },
+                      {
+                        "as": "score_ok",
+                        "block": [
+                          {
+                            "as": "add_revenue",
+                            "comment": "Adds the weighted revenue to the qualification inputs.",
+                            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eAdd revenue to the qualification inputs\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "control_type": "form-schema-builder",
+                                "label": "Input fields",
+                                "name": "code_input",
+                                "optional": true,
+                                "override": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "extends_schema": true,
+                                    "label": "Schema",
+                                    "name": "schema",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "label": "Data",
+                                    "name": "data",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "qual_args",
+                                        "name": "qual_args",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "score_json",
+                                        "name": "score_json",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "gap_status",
+                                        "name": "gap_status",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "existing_path",
+                                        "name": "existing_path",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "sticky": true,
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Output",
+                                "name": "output",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "error",
+                                    "name": "error",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "qual_args",
+                                    "name": "qual_args",
+                                    "optional": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "code": "// Adds the weighted revenue from the score to the qualification arguments.\nexports.main = ({qual_args, score_json, gap_status, existing_path}) =\u003e {\n  let s = null; try { s = JSON.parse(score_json || 'null'); } catch (e) { s = null; }\n  if (!s || s.weighted_revenue === undefined) return { error: 'score result missing', qual_args: '' };\n  const q = JSON.parse(qual_args);\n  q.weighted_revenue = s.weighted_revenue; q.already_qualified = gap_status !== 'Watchlist'; q.existing_path = existing_path || '';\n  return { error: '', qual_args: JSON.stringify(q) };\n};\n",
+                              "code_input": {
+                                "data": {
+                                  "existing_path": "",
+                                  "gap_status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"gap_status\"]}')}",
+                                  "qual_args": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"qual_args\"]}')}",
+                                  "score_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"data_json\"]}')}"
+                                },
+                                "schema": "[{\"name\": \"qual_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"qual_args\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"score_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"score_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"gap_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_status\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"existing_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"existing_path\", \"parent\": [\"code_input\", \"data\"]}]"
+                              },
+                              "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"qual_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"qual_args\"}]",
+                              "name": "Add revenue to the qualification inputs"
+                            },
+                            "keyword": "action",
+                            "name": "invoke_custom_js_code",
+                            "number": 14,
+                            "provider": "js_eval",
+                            "title": null,
+                            "uuid": "add-revenue-014"
+                          },
+                          {
+                            "as": "call_qual",
+                            "comment": "Calls the pure Evaluate qualification function.",
+                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Evaluate qualification\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "label": "Parameters",
+                                "name": "parameters",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "args_json",
+                                    "name": "args_json",
+                                    "optional": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "data_json",
+                                    "name": "data_json",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_message",
+                                    "name": "error_message",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "flow_id": "4231292",
+                              "parameters": {
+                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"add_revenue\",\"path\":[\"output\",\"qual_args\"]}')}"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "call_recipe",
+                            "number": 15,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "call-qual-015"
+                          },
+                          {
+                            "as": "qual_ok",
+                            "block": [
+                              {
+                                "as": "plan_write",
+                                "comment": "Builds the one Jira update with every calculated field (all are sets), and decides the Watchlist to Qualified transition. Never demotes.",
+                                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlan the one Jira update\u003c/span\u003e",
+                                "extended_input_schema": [
+                                  {
+                                    "control_type": "form-schema-builder",
+                                    "label": "Input fields",
+                                    "name": "code_input",
+                                    "optional": true,
+                                    "override": true,
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "extends_schema": true,
+                                        "label": "Schema",
+                                        "name": "schema",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "label": "Data",
+                                        "name": "data",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "gap_json",
+                                            "name": "gap_json",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "score_json",
+                                            "name": "score_json",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "qual_json",
+                                            "name": "qual_json",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "hash",
+                                            "name": "hash",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "gap_status",
+                                            "name": "gap_status",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "kind",
+                                            "name": "kind",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "sticky": true,
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Output",
+                                    "name": "output",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "update_args",
+                                        "name": "update_args",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "transition",
+                                        "name": "transition",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "transition_args",
+                                        "name": "transition_args",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "summary_json",
+                                        "name": "summary_json",
+                                        "optional": true,
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "code": "// Builds the ONE Jira update with every calculated field and decides the Watchlist to Qualified transition. Every write is a set.\nexports.main = ({gap_json, score_json, qual_json, hash, gap_status, kind}) =\u003e {\n  const g = JSON.parse(gap_json).gap; const s = JSON.parse(score_json); const q = JSON.parse(qual_json);\n  const counting = (g.children || []).filter(c =\u003e ['Open', 'Won', 'Lost'].includes(c.status));\n  const accounts = new Set(counting.map(c =\u003e c.account_id).filter(Boolean));\n  const flagAccounts = new Set(counting.filter(c =\u003e c.flagship \u0026\u0026 c.account_id).map(c =\u003e c.account_id));\n  const fields = { revenue_impact: s.weighted_revenue, revenue_split_pipeline: s.split.pipeline, revenue_split_installed: s.split.installed_base, revenue_split_lost: s.split.lost,\n    opp_gap_count: counting.length, account_count: accounts.size, flagship_account_count: flagAccounts.size, score: s.score === undefined ? null : s.score, strategic_multiplier: s.strategic_multiplier,\n    qualification_path: q.qualification_path || (g.qualification_path || ''), calc_input_hash: hash, calc_at: new Date().toISOString(), calc_stale: false };\n  const tr = gap_status === 'Watchlist' \u0026\u0026 q.newly_qualified === true;\n  return { update_args: JSON.stringify({ key: g.key, fields }), transition: String(tr), transition_args: JSON.stringify({ key: g.key, to_status: 'Qualified' }),\n    summary_json: JSON.stringify({ skipped: false, key: g.key, weighted_revenue: s.weighted_revenue, split: s.split, score: s.score, counting: counting.length, qualification_path: fields.qualification_path, transitioned: tr, hash }) };\n};\n",
+                                  "code_input": {
+                                    "data": {
+                                      "gap_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_get_gap\",\"path\":[\"result\",\"data_json\"]}')}",
+                                      "gap_status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"gap_status\"]}')}",
+                                      "hash": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"hash\"]}')}",
+                                      "kind": "recalc",
+                                      "qual_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"data_json\"]}')}",
+                                      "score_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"data_json\"]}')}"
+                                    },
+                                    "schema": "[{\"name\": \"gap_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"score_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"score_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"qual_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"qual_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"hash\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"hash\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"gap_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_status\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"kind\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"kind\", \"parent\": [\"code_input\", \"data\"]}]"
+                                  },
+                                  "code_output_schema_json": "[{\"name\": \"update_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"update_args\"}, {\"name\": \"transition\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"transition\"}, {\"name\": \"transition_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"transition_args\"}, {\"name\": \"summary_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary_json\"}]",
+                                  "name": "Plan the one Jira update"
+                                },
+                                "keyword": "action",
+                                "name": "invoke_custom_js_code",
+                                "number": 17,
+                                "provider": "js_eval",
+                                "title": null,
+                                "uuid": "plan-write-017"
+                              },
+                              {
+                                "as": "call_update",
+                                "comment": "Writes all calculated fields and the calc stamp in ONE update through the Jira issue operations function.",
+                                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Parameters",
+                                    "name": "parameters",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "operation",
+                                        "name": "operation",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "args_json",
+                                        "name": "args_json",
+                                        "optional": true,
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "mock",
+                                        "name": "mock",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "data_json",
+                                        "name": "data_json",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_message",
+                                        "name": "error_message",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "flow_id": "4230531",
+                                  "parameters": {
+                                    "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_write\",\"path\":[\"output\",\"update_args\"]}')}",
+                                    "operation": "update_fields"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "call_recipe",
+                                "number": 18,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "call-update-018"
+                              },
+                              {
+                                "as": "update_ok",
+                                "block": [
+                                  {
+                                    "as": "qualifies_now",
+                                    "block": [
+                                      {
+                                        "as": "call_transition",
+                                        "comment": "Moves the gap from Watchlist to Qualified through the Jira function.",
+                                        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+                                        "extended_input_schema": [
+                                          {
+                                            "label": "Parameters",
+                                            "name": "parameters",
+                                            "properties": [
+                                              {
+                                                "control_type": "text",
+                                                "label": "operation",
+                                                "name": "operation",
+                                                "optional": true,
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "args_json",
+                                                "name": "args_json",
+                                                "optional": true,
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "extended_output_schema": [
+                                          {
+                                            "label": "Result",
+                                            "name": "result",
+                                            "properties": [
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "success",
+                                                "name": "success",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "mock",
+                                                "name": "mock",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "data_json",
+                                                "name": "data_json",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "error_message",
+                                                "name": "error_message",
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "input": {
+                                          "flow_id": "4230531",
+                                          "parameters": {
+                                            "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_write\",\"path\":[\"output\",\"transition_args\"]}')}",
+                                            "operation": "transition"
+                                          }
+                                        },
+                                        "keyword": "action",
+                                        "name": "call_recipe",
+                                        "number": 21,
+                                        "provider": "workato_recipe_function",
+                                        "title": null,
+                                        "uuid": "call-transition-021"
+                                      }
+                                    ],
+                                    "comment": "Only a Watchlist gap that newly qualifies moves to Qualified.",
+                                    "input": {
+                                      "conditions": [
+                                        {
+                                          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_write\",\"path\":[\"output\",\"transition\"]}')}",
+                                          "operand": "equals_to",
+                                          "rhs": "true",
+                                          "uuid": "qualifies_now-c0"
+                                        }
+                                      ],
+                                      "operand": "and",
+                                      "type": "compound"
+                                    },
+                                    "keyword": "if",
+                                    "number": 20,
+                                    "uuid": "qualifies-now-020"
+                                  },
+                                  {
+                                    "as": "return_done",
+                                    "comment": "Returns what was calculated and written.",
+                                    "description": null,
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_message",
+                                            "name": "error_message",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_message",
+                                            "name": "error_message",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "result": {
+                                        "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_write\",\"path\":[\"output\",\"summary_json\"]}')}",
+                                        "error_message": "=null",
+                                        "success": "true"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_result",
+                                    "number": 22,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "return-done-022"
+                                  },
+                                  {
+                                    "as": "update_ok_else",
+                                    "block": [
+                                      {
+                                        "as": "return_update_failed",
+                                        "comment": "Returns the update error.",
+                                        "description": null,
+                                        "extended_input_schema": [
+                                          {
+                                            "label": "Result",
+                                            "name": "result",
+                                            "properties": [
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "success",
+                                                "name": "success",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "data_json",
+                                                "name": "data_json",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "error_message",
+                                                "name": "error_message",
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "extended_output_schema": [
+                                          {
+                                            "label": "Result",
+                                            "name": "result",
+                                            "properties": [
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "success",
+                                                "name": "success",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "data_json",
+                                                "name": "data_json",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "error_message",
+                                                "name": "error_message",
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "input": {
+                                          "result": {
+                                            "data_json": "=null",
+                                            "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_update\",\"path\":[\"result\",\"error_message\"]}')}",
+                                            "success": "false"
+                                          }
+                                        },
+                                        "keyword": "action",
+                                        "name": "return_result",
+                                        "number": 24,
+                                        "provider": "workato_recipe_function",
+                                        "title": null,
+                                        "uuid": "return-update-failed-024"
+                                      }
+                                    ],
+                                    "comment": "The update failed: the next run repairs it.",
+                                    "input": {},
+                                    "keyword": "else",
+                                    "number": 23,
+                                    "uuid": "update-ok-else-023"
+                                  }
+                                ],
+                                "comment": "Continue only when the update worked.",
+                                "input": {
+                                  "conditions": [
+                                    {
+                                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_update\",\"path\":[\"result\",\"success\"]}')}",
+                                      "operand": "is_true",
+                                      "uuid": "update_ok-c0"
+                                    }
+                                  ],
+                                  "operand": "and",
+                                  "type": "compound"
+                                },
+                                "keyword": "if",
+                                "number": 19,
+                                "uuid": "update-ok-019"
+                              },
+                              {
+                                "as": "qual_ok_else",
+                                "block": [
+                                  {
+                                    "as": "return_qual_failed",
+                                    "comment": "Returns the qualification function error.",
+                                    "description": null,
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_message",
+                                            "name": "error_message",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_message",
+                                            "name": "error_message",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "result": {
+                                        "data_json": "=null",
+                                        "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"error_message\"]}')}",
+                                        "success": "false"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_result",
+                                    "number": 26,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "return-qual-failed-026"
+                                  }
+                                ],
+                                "comment": "The qualification function failed: nothing is written.",
+                                "input": {},
+                                "keyword": "else",
+                                "number": 25,
+                                "uuid": "qual-ok-else-025"
+                              }
+                            ],
+                            "comment": "Continue only when qualification was evaluated.",
+                            "input": {
+                              "conditions": [
+                                {
+                                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"success\"]}')}",
+                                  "operand": "is_true",
+                                  "uuid": "qual_ok-c0"
+                                }
+                              ],
+                              "operand": "and",
+                              "type": "compound"
+                            },
+                            "keyword": "if",
+                            "number": 16,
+                            "uuid": "qual-ok-016"
+                          },
+                          {
+                            "as": "score_ok_else",
+                            "block": [
+                              {
+                                "as": "return_score_failed",
+                                "comment": "Returns the score function error (fail closed, the previous score stays).",
+                                "description": null,
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "data_json",
+                                        "name": "data_json",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_message",
+                                        "name": "error_message",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "data_json",
+                                        "name": "data_json",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_message",
+                                        "name": "error_message",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "result": {
+                                    "data_json": "=null",
+                                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"error_message\"]}')}",
+                                    "success": "false"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "return_result",
+                                "number": 28,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "return-score-failed-028"
+                              }
+                            ],
+                            "comment": "The score function failed (for example a missing configuration value): nothing is written.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 27,
+                            "uuid": "score-ok-else-027"
+                          }
+                        ],
+                        "comment": "Continue only when the score was calculated.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"success\"]}')}",
+                              "operand": "is_true",
+                              "uuid": "score_ok-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 13,
+                        "uuid": "score-ok-013"
+                      },
+                      {
+                        "as": "hash_changed_else",
+                        "block": [
+                          {
+                            "as": "return_skipped",
+                            "comment": "Returns skipped=true: the inputs have not changed.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "data_json",
+                                    "name": "data_json",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_message",
+                                    "name": "error_message",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "data_json",
+                                    "name": "data_json",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_message",
+                                    "name": "error_message",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "data_json": "={'skipped' =\u003e true, 'hash' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"hash\"]}')}.to_json",
+                                "error_message": "=null",
+                                "success": "true"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 30,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-skipped-030"
+                          }
+                        ],
+                        "comment": "Inputs unchanged.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 29,
+                        "uuid": "hash-changed-else-029"
+                      }
+                    ],
+                    "comment": "If the hash equals the stored one nothing is written: a repeated call is cheap and harmless.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"assemble\",\"path\":[\"output\",\"skip\"]}')}",
+                          "operand": "equals_to",
+                          "rhs": "false",
+                          "uuid": "hash_changed-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 11,
+                    "uuid": "hash-changed-011"
+                  },
+                  {
+                    "as": "gap_ok_else",
+                    "block": [
+                      {
+                        "as": "return_gap_invalid",
+                        "comment": "Returns success=false with the reason.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "data_json",
+                                "name": "data_json",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_message",
+                                "name": "error_message",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "data_json",
+                                "name": "data_json",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_message",
+                                "name": "error_message",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "data_json": "=null",
+                            "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"error\"]}')}",
+                            "success": "false"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 32,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-gap-invalid-032"
+                      }
+                    ],
+                    "comment": "The Product Gap was not found.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 31,
+                    "uuid": "gap-ok-else-031"
+                  }
+                ],
+                "comment": "Only an existing Product Gap is calculated.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"error\"]}')}",
+                      "operand": "blank",
+                      "uuid": "gap_ok-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 7,
+                "uuid": "gap-ok-007"
+              },
+              {
+                "as": "request_ok_else",
+                "block": [
+                  {
+                    "as": "return_request_invalid",
+                    "comment": "Returns success=false with the reason.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "data_json": "=null",
+                        "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"read_request\",\"path\":[\"output\",\"error\"]}')}",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 34,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-request-invalid-034"
+                  }
+                ],
+                "comment": "The request is not valid.",
+                "input": {},
+                "keyword": "else",
+                "number": 33,
+                "uuid": "request-ok-else-033"
+              }
+            ],
+            "comment": "Only a valid request goes on.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"read_request\",\"path\":[\"output\",\"error\"]}')}",
+                  "operand": "blank",
+                  "uuid": "request_ok-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 3,
+            "uuid": "request-ok-003"
+          },
+          {
+            "as": "worker_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"worker_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 36,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-036"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 35,
+            "provider": null,
+            "uuid": "worker-try-catch-035"
+          }
+        ],
+        "comment": "Any unexpected failure is returned as success=false and shows as a failed job in Workato job history.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function started by FUNC Request recalculation. args_json carries product_gap_key and kind. The recipe concurrency is 1, so runs happen one after the other (design a5).",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (node r_worker). Recalculates ONE Product Gap. It is started by the function Request recalculation with the gap key and a kind and runs with concurrency 1, so recalculations run one after the other, never in parallel, and nobody waits for it (no queue table: Workato queues the jobs, decided a5). It reads the Product Gap with its Opp-Gaps (Jira issue operations function, mock table today), the opportunity facts from Salesforce (read only, only for Opp-Gaps that name an opportunity) and the configuration table, calls the pure Calculate score and Evaluate qualification functions, and computes an input hash. If the hash equals the one stored on the gap nothing is written. Otherwise it writes all calculated fields (weighted revenue, the three splits, Opp-Gap, account and flagship account counts, score, multiplier, qualification path) with the calculation stamp in ONE Jira update, then moves a Watchlist gap that newly qualifies to Qualified. Qualification never demotes. Every write is a set, so a half-finished run is repaired by the next run. A failed run shows as a failed job in Workato. Only kind recalc is built: release is phase 4, enrich waits for the AI step. Strategic multipliers are 1.0 until the themes and their multipliers are defined (open item 14.7). Nothing is written to Salesforce; Jira is the mock table.",
+  "name": "[PEP] ENGINE | Recalculation worker",
+  "private": false,
+  "version": 3
+}

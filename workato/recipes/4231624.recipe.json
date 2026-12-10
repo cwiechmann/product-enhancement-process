@@ -1,0 +1,1410 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "long_enough",
+            "block": [
+              {
+                "as": "chars_ok",
+                "block": [
+                  {
+                    "as": "read_opps",
+                    "comment": "Salesforce: opportunities whose name contains the text (open and closed), newest close date first, at most 50. Read only; a single quote is escaped.",
+                    "description": "Search \u003cspan class=\"provider\"\u003eOpportunities\u003c/span\u003e using SOQL query WHERE clause in \u003cspan class=\"provider\"\u003eSalesforce\u003c/span\u003e",
+                    "dynamicPickListSelection": {
+                      "sobject_name": "Opportunity"
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Opportunity",
+                        "name": "Opportunity",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Id",
+                            "name": "Id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Name",
+                            "name": "Name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "AccountId",
+                            "name": "AccountId",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "StageName",
+                            "name": "StageName",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "CloseDate",
+                            "name": "CloseDate",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "IsClosed",
+                            "name": "IsClosed",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Probability",
+                            "name": "Probability",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Forecast_ARR__c",
+                            "name": "Forecast_ARR__c",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Type",
+                            "name": "Type",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "input": {
+                      "limit": "50",
+                      "query": "=\"Name LIKE '%\" + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}').to_s.strip).gsub(\"'\", \"\\\\\\\\'\")) + \"%' ORDER BY CloseDate DESC\"",
+                      "sobject_name": "Opportunity"
+                    },
+                    "keyword": "action",
+                    "name": "search_sobjects_soql",
+                    "number": 4,
+                    "provider": "salesforce",
+                    "title": "Search Opportunities using SOQL query WHERE clause",
+                    "uuid": "read-opps-004"
+                  },
+                  {
+                    "as": "read_accs",
+                    "comment": "Salesforce: the accounts of the found opportunities in one query. Read only.",
+                    "description": "Search \u003cspan class=\"provider\"\u003eAccounts\u003c/span\u003e using SOQL query WHERE clause in \u003cspan class=\"provider\"\u003eSalesforce\u003c/span\u003e",
+                    "dynamicPickListSelection": {
+                      "sobject_name": "Account"
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Account",
+                        "name": "Account",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Id",
+                            "name": "Id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Name",
+                            "name": "Name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Total_Account_ARR__c",
+                            "name": "Total_Account_ARR__c",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Customer_Tier__c",
+                            "name": "Customer_Tier__c",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "input": {
+                      "limit": "200",
+                      "query": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\"]}') || []).pluck('AccountId') - ['', nil]).uniq).size \u003e 0 ? \"Id IN ('\" + (((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\"]}') || []).pluck('AccountId') - ['', nil]).uniq).join(\"','\") + \"')\" : 'Id = null')",
+                      "sobject_name": "Account"
+                    },
+                    "keyword": "action",
+                    "name": "search_sobjects_soql",
+                    "number": 5,
+                    "provider": "salesforce",
+                    "title": "Search Accounts using SOQL query WHERE clause",
+                    "uuid": "read-accs-005"
+                  },
+                  {
+                    "as": "return_found",
+                    "comment": "Returns the first 10 opportunities with account name, and total_found (max 50). The facts for the summary (ARR, probability, type, account ARR and flagship) come with each opportunity.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "label": "opportunities",
+                            "name": "opportunities",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_closed",
+                                "name": "is_closed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr",
+                                "name": "arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "probability",
+                                "name": "probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_type",
+                                "name": "opportunity_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "label": "account",
+                                "name": "account",
+                                "optional": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "annual_arr",
+                                    "name": "annual_arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_flagship",
+                                    "name": "is_flagship",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "total_found",
+                            "name": "total_found",
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "label": "opportunities",
+                            "name": "opportunities",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_closed",
+                                "name": "is_closed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr",
+                                "name": "arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "probability",
+                                "name": "probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_type",
+                                "name": "opportunity_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "label": "account",
+                                "name": "account",
+                                "optional": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "annual_arr",
+                                    "name": "annual_arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_flagship",
+                                    "name": "is_flagship",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "total_found",
+                            "name": "total_found",
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "=''",
+                        "opportunities": {
+                          "____source": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\"]}') || []).first(10)",
+                          "account": {
+                            "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')}",
+                            "annual_arr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_s != '' ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_f : nil)",
+                            "is_flagship": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Customer_Tier__c'].to_s.downcase == 'flagship')",
+                            "name": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Name'].to_s"
+                          },
+                          "arr": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_f : nil)",
+                          "close_date": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"CloseDate\"]}')}",
+                          "is_closed": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"IsClosed\"]}').to_s == 'true')",
+                          "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Name\"]}')}",
+                          "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Id\"]}')}",
+                          "opportunity_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Type\"]}')}",
+                          "probability": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_f / 100 : nil)",
+                          "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"StageName\"]}')}"
+                        },
+                        "total_found": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\"]}') || []).size"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 6,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-found-006"
+                  },
+                  {
+                    "as": "chars_ok_else",
+                    "block": [
+                      {
+                        "as": "return_invalid",
+                        "comment": "Returns error_code invalid_search_text.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "label": "opportunities",
+                                "name": "opportunities",
+                                "of": "object",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_id",
+                                    "name": "opportunity_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "stage",
+                                    "name": "stage",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "close_date",
+                                    "name": "close_date",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_closed",
+                                    "name": "is_closed",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "arr",
+                                    "name": "arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "probability",
+                                    "name": "probability",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_type",
+                                    "name": "opportunity_type",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "label": "account",
+                                    "name": "account",
+                                    "optional": true,
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "account_id",
+                                        "name": "account_id",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "name",
+                                        "name": "name",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "number",
+                                        "label": "annual_arr",
+                                        "name": "annual_arr",
+                                        "optional": true,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "is_flagship",
+                                        "name": "is_flagship",
+                                        "optional": true,
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "type": "array"
+                              },
+                              {
+                                "control_type": "integer",
+                                "label": "total_found",
+                                "name": "total_found",
+                                "type": "integer"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "label": "opportunities",
+                                "name": "opportunities",
+                                "of": "object",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_id",
+                                    "name": "opportunity_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "stage",
+                                    "name": "stage",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "close_date",
+                                    "name": "close_date",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_closed",
+                                    "name": "is_closed",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "arr",
+                                    "name": "arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "probability",
+                                    "name": "probability",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_type",
+                                    "name": "opportunity_type",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "label": "account",
+                                    "name": "account",
+                                    "optional": true,
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "account_id",
+                                        "name": "account_id",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "name",
+                                        "name": "name",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "number",
+                                        "label": "annual_arr",
+                                        "name": "annual_arr",
+                                        "optional": true,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "is_flagship",
+                                        "name": "is_flagship",
+                                        "optional": true,
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "type": "array"
+                              },
+                              {
+                                "control_type": "integer",
+                                "label": "total_found",
+                                "name": "total_found",
+                                "type": "integer"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "error_code": "invalid_search_text",
+                            "opportunities": {
+                              "____source": "=([_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')] - [_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')])",
+                              "account": {
+                                "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')}",
+                                "annual_arr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_s != '' ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_f : nil)",
+                                "is_flagship": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Customer_Tier__c'].to_s.downcase == 'flagship')",
+                                "name": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Name'].to_s"
+                              },
+                              "arr": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_f : nil)",
+                              "close_date": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"CloseDate\"]}')}",
+                              "is_closed": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"IsClosed\"]}').to_s == 'true')",
+                              "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Name\"]}')}",
+                              "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Id\"]}')}",
+                              "opportunity_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Type\"]}')}",
+                              "probability": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_f / 100 : nil)",
+                              "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"StageName\"]}')}"
+                            },
+                            "total_found": "=0"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 8,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-invalid-008"
+                      }
+                    ],
+                    "comment": "Text has other characters.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 7,
+                    "uuid": "chars-ok-else-007"
+                  }
+                ],
+                "comment": "Only letters, digits, spaces and - _ . \u0026 . , ( ) and quote are allowed: the text goes into a SOQL LIKE.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}').to_s.strip).gsub(/[A-Za-z0-9 \\-_.\u0026',()]/, '') == '')",
+                      "operand": "is_true",
+                      "uuid": "chars_ok-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 3,
+                "uuid": "chars-ok-003"
+              },
+              {
+                "as": "long_enough_else",
+                "block": [
+                  {
+                    "as": "return_short",
+                    "comment": "Returns error_code search_text_too_short.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "label": "opportunities",
+                            "name": "opportunities",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_closed",
+                                "name": "is_closed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr",
+                                "name": "arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "probability",
+                                "name": "probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_type",
+                                "name": "opportunity_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "label": "account",
+                                "name": "account",
+                                "optional": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "annual_arr",
+                                    "name": "annual_arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_flagship",
+                                    "name": "is_flagship",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "total_found",
+                            "name": "total_found",
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "label": "opportunities",
+                            "name": "opportunities",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_closed",
+                                "name": "is_closed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr",
+                                "name": "arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "probability",
+                                "name": "probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_type",
+                                "name": "opportunity_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "label": "account",
+                                "name": "account",
+                                "optional": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "name",
+                                    "name": "name",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "annual_arr",
+                                    "name": "annual_arr",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_flagship",
+                                    "name": "is_flagship",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "total_found",
+                            "name": "total_found",
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "search_text_too_short",
+                        "opportunities": {
+                          "____source": "=([_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')] - [_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')])",
+                          "account": {
+                            "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')}",
+                            "annual_arr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_s != '' ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_f : nil)",
+                            "is_flagship": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Customer_Tier__c'].to_s.downcase == 'flagship')",
+                            "name": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Name'].to_s"
+                          },
+                          "arr": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_f : nil)",
+                          "close_date": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"CloseDate\"]}')}",
+                          "is_closed": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"IsClosed\"]}').to_s == 'true')",
+                          "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Name\"]}')}",
+                          "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Id\"]}')}",
+                          "opportunity_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Type\"]}')}",
+                          "probability": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_f / 100 : nil)",
+                          "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"StageName\"]}')}"
+                        },
+                        "total_found": "=0"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 10,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-short-010"
+                  }
+                ],
+                "comment": "Text too short.",
+                "input": {},
+                "keyword": "else",
+                "number": 9,
+                "uuid": "long-enough-else-009"
+              }
+            ],
+            "comment": "At least 3 characters, otherwise too many matches.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}').to_s.strip).length \u003e= 3)",
+                  "operand": "is_true",
+                  "uuid": "long_enough-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "long-enough-002"
+          },
+          {
+            "as": "find_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns an empty list with the error text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "label": "opportunities",
+                        "name": "opportunities",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "name",
+                            "name": "name",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "is_closed",
+                            "name": "is_closed",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr",
+                            "name": "arr",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "probability",
+                            "name": "probability",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_type",
+                            "name": "opportunity_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "label": "account",
+                            "name": "account",
+                            "optional": true,
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "annual_arr",
+                                "name": "annual_arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_flagship",
+                                "name": "is_flagship",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "total_found",
+                        "name": "total_found",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "label": "opportunities",
+                        "name": "opportunities",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "name",
+                            "name": "name",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "is_closed",
+                            "name": "is_closed",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr",
+                            "name": "arr",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "probability",
+                            "name": "probability",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_type",
+                            "name": "opportunity_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "label": "account",
+                            "name": "account",
+                            "optional": true,
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "name",
+                                "name": "name",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "annual_arr",
+                                "name": "annual_arr",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "is_flagship",
+                                "name": "is_flagship",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "total_found",
+                        "name": "total_found",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"find_try_catch\",\"path\":[\"message\"]}')}",
+                    "opportunities": {
+                      "____source": "=([_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')] - [_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"search_text\"]}')])",
+                      "account": {
+                        "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')}",
+                        "annual_arr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_s != '' ? ((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Total_Account_ARR__c'].to_f : nil)",
+                        "is_flagship": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Customer_Tier__c'].to_s.downcase == 'flagship')",
+                        "name": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accs\",\"path\":[\"Account\"]}') || []).where('Id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"AccountId\"]}')).first || {})['Name'].to_s"
+                      },
+                      "arr": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Forecast_ARR__c\"]}').to_f : nil)",
+                      "close_date": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"CloseDate\"]}')}",
+                      "is_closed": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"IsClosed\"]}').to_s == 'true')",
+                      "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Name\"]}')}",
+                      "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Id\"]}')}",
+                      "opportunity_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Type\"]}')}",
+                      "probability": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"Probability\"]}').to_f / 100 : nil)",
+                      "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opps\",\"path\":[\"Opportunity\",{\"path_element_type\":\"current_item\"},\"StageName\"]}')}"
+                    },
+                    "total_found": "=0"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 12,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-012"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 11,
+            "provider": null,
+            "uuid": "find-try-catch-011"
+          }
+        ],
+        "comment": "Any unexpected failure is returned in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Input: search_text (part of an opportunity name). Output: up to 10 opportunities, total_found (max 50), error_code.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "search_text",
+            "name": "search_text",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"search_text\", \"label\": \"search_text\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"opportunities\", \"label\": \"opportunities\", \"type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"opportunity_id\", \"label\": \"opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"name\", \"label\": \"name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"stage\", \"label\": \"stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"close_date\", \"label\": \"close_date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"is_closed\", \"label\": \"is_closed\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"arr\", \"label\": \"arr\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"probability\", \"label\": \"probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"opportunity_type\", \"label\": \"opportunity_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"account\", \"label\": \"account\", \"type\": \"object\", \"properties\": [{\"name\": \"account_id\", \"label\": \"account_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"name\", \"label\": \"name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"annual_arr\", \"label\": \"annual_arr\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"is_flagship\", \"label\": \"is_flagship\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}], \"optional\": true}]}, {\"name\": \"total_found\", \"label\": \"total_found\", \"type\": \"integer\", \"control_type\": \"integer\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": 132868,
+      "keyword": "application",
+      "name": "salesforce",
+      "provider": "salesforce"
+    }
+  ],
+  "description": "P3 Pilot (blueprint fn:sf_find_opps). Finds Salesforce opportunities by part of their name so nobody has to type an opportunity id. Typed input search_text (at least 3 characters; only letters, digits, spaces and - _ . \u0026amp; ' , ( ) are allowed because the text goes into a SOQL LIKE; a single quote is escaped). Reads the Opportunity object (open and closed, newest close date first, at most 50) and the accounts of the hits in one more query. Returns the first 10 as a typed list (opportunity_id, name, stage, close_date, is_closed, arr = Forecast ARR, probability 0 to 1, opportunity_type, and an object account with account_id, name, annual_arr and is_flagship, taken like in Get opportunity facts and Get account facts), total_found (counted up to 50, so a caller can say more than 10, narrow down) and error_code (search_text_too_short, invalid_search_text, or an error text). Read only. The facts are returned so a caller can show a summary without a second call. No JavaScript, no JSON text.",
+  "name": "[PEP] FUNC | Find opportunities",
+  "private": false,
+  "version": 17
+}

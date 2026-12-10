@@ -1,0 +1,441 @@
+{
+  "code": {
+    "as": "cfg_row",
+    "block": [
+      {
+        "as": "build_event",
+        "comment": "Builds the config_changed event for the changed row: key, old value, new value, a reason text, and a dedupe key (key, old value, new value, minute) so a retried run of the same change logs one event. An empty new value is logged as empty, not rejected.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eDescribe the configuration change\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "param_key",
+                    "name": "param_key",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "new_value",
+                    "name": "new_value",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "old_value",
+                    "name": "old_value",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "param_key",
+                "name": "param_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "changed",
+                "name": "changed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "stamp",
+                "name": "stamp",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "dedupe",
+                "name": "dedupe",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "reason",
+                "name": "reason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "payload",
+                "name": "payload",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// One changed configuration row -\u003e one event description. No validation: empty values are legal here, the calculations fail closed.\nexports.main = ({param_key, new_value, old_value}) =\u003e {\n  const nv = (new_value === undefined || new_value === null) ? '' : String(new_value);\n  const ov = (old_value === undefined || old_value === null) ? '' : String(old_value);\n  const minute = new Date().toISOString().slice(0, 16);\n  return {\n    param_key: String(param_key || ''), changed: String(nv !== ov),\n    stamp: String(param_key || '') + '|' + minute,\n    dedupe: 'cfgwatch|' + String(param_key || '') + '|' + ov + '|' + nv + '|' + minute,\n    reason: 'configuration value ' + String(param_key || '') + ' changed' + (nv === '' ? ' to empty (calculations that need it fail closed)' : ''),\n    payload: JSON.stringify({ param_key: String(param_key || ''), old_value: ov, new_value: nv, empty: nv === '' })\n  };\n};\n",
+          "code_input": {
+            "data": {
+              "new_value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"record\",\"7f42048c_f188_454b_b9c4_df43836a3bcb\"]}')}",
+              "old_value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"old_record\",\"7f42048c_f188_454b_b9c4_df43836a3bcb\"]}')}",
+              "param_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"record\",\"c023cfaa_0da3_4585_8c04_4fd473f29265\"]}')}"
+            },
+            "schema": "[{\"name\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"param_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"new_value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"new_value\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"old_value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"old_value\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"param_key\"}, {\"name\": \"changed\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"changed\"}, {\"name\": \"stamp\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"stamp\"}, {\"name\": \"dedupe\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"dedupe\"}, {\"name\": \"reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"reason\"}, {\"name\": \"payload\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"payload\"}]",
+          "name": "Describe the configuration change"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 1,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "build-event-002"
+      },
+      {
+        "as": "log_config_changed",
+        "comment": "Writes the config_changed event (key, old value, new value) through the Log event function; idempotent through the dedupe key. No configuration version is passed: configuration is not versioned.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Log event (idempotent upsert)\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "event_type",
+                "name": "event_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "dedupe_key",
+                "name": "dedupe_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "actor_type",
+                "name": "actor_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "reason",
+                "name": "reason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "payload",
+                "name": "payload",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "config_version",
+                "name": "config_version",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "calc_run_id",
+                "name": "calc_run_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "event_id",
+                "name": "event_id",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "created",
+                "name": "created",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230529",
+          "parameters": {
+            "actor_type": "system",
+            "calc_run_id": "=null",
+            "dedupe_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"dedupe\"]}')}",
+            "event_type": "config_changed",
+            "payload": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"payload\"]}')}",
+            "reason": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"reason\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "log-config-changed-003"
+      },
+      {
+        "as": "request_recalculation_placeholder",
+        "comment": "PLACEHOLDER. Here the watcher will request one recalculation per Product Gap through the function 'Request recalculation' (node r_enqueue, phase P3), which does not exist yet; that function starts the recalculation worker directly (no queue table). Until then the watcher only logs the config_changed event. Replace this step when r_enqueue is built.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlaceholder: request recalculation (not built yet, P3)\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "note",
+                    "name": "note",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "requested",
+                "name": "requested",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "note",
+                "name": "note",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// PLACEHOLDER (design v59, answer a5): the function 'Request recalculation' (node r_enqueue, phase P3) does not exist yet.\n// When it is built, replace this step by a call to it for each Product Gap. There is no queue table: the request starts the recalculation worker directly.\nexports.main = ({note}) =\u003e ({ requested: 'false', note: 'not built yet (P3): ' + String(note || '') });\n",
+          "code_input": {
+            "data": {
+              "note": "config changed"
+            },
+            "schema": "[{\"name\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"note\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"requested\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"requested\"}, {\"name\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"note\"}]",
+          "name": "Placeholder: request recalculation (not built yet, P3)"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 3,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "request-recalculation-placehol-003"
+      }
+    ],
+    "comment": "Fires for every configuration row that is new or changed (the owner edits values directly; there is no draft or active state). Runs one at a time (concurrency 1).",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Configuration"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "since": "2026-12-09T13:30:00.000+01:00",
+      "table_id": "39024"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "cfg-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_cfg_watch). Watches the configuration table '[PEP] Configuration' (columns param_key, value and description). Whenever the process owner adds or changes a row it logs a config_changed event with the key, the old value and the new value (through the Log event function). It will then request one recalculation per Product Gap through the function 'Request recalculation' (node r_enqueue, phase P3), which starts the recalculation worker directly: there is no queue table. That function does not exist yet, so a clearly commented placeholder step stands where the request will go and nothing is requested today. There is no versioning and no activation step: a value takes effect when saved. Event ids are deterministic per change, so a retried run does not log twice. Nothing is written to Jira or Salesforce. Kept stopped until P3.",
+  "name": "[PEP] Config watcher: log each change, request recalculations (placeholder)",
+  "private": false,
+  "version": 8
+}

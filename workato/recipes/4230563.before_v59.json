@@ -1,0 +1,819 @@
+{
+  "code": {
+    "as": "cfg_row",
+    "block": [
+      {
+        "as": "build_event",
+        "comment": "Builds the config_changed event for the changed row: key, old value, new value, a reason text, and a dedupe key (key, old value, new value, minute) so a retried run of the same change logs one event. An empty new value is logged as empty, not rejected.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eDescribe the configuration change\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "param_key",
+                    "name": "param_key",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "new_value",
+                    "name": "new_value",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "old_value",
+                    "name": "old_value",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "param_key",
+                "name": "param_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "changed",
+                "name": "changed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "stamp",
+                "name": "stamp",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "dedupe",
+                "name": "dedupe",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "reason",
+                "name": "reason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "payload",
+                "name": "payload",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// One changed configuration row -\u003e one event description. No validation: empty values are legal here, the calculations fail closed.\nexports.main = ({param_key, new_value, old_value}) =\u003e {\n  const nv = (new_value === undefined || new_value === null) ? '' : String(new_value);\n  const ov = (old_value === undefined || old_value === null) ? '' : String(old_value);\n  const minute = new Date().toISOString().slice(0, 16);\n  return {\n    param_key: String(param_key || ''), changed: String(nv !== ov),\n    stamp: String(param_key || '') + '|' + minute,\n    dedupe: 'cfgwatch|' + String(param_key || '') + '|' + ov + '|' + nv + '|' + minute,\n    reason: 'configuration value ' + String(param_key || '') + ' changed' + (nv === '' ? ' to empty (calculations that need it fail closed)' : ''),\n    payload: JSON.stringify({ param_key: String(param_key || ''), old_value: ov, new_value: nv, empty: nv === '' })\n  };\n};\n",
+          "code_input": {
+            "data": {
+              "new_value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"record\",\"7f42048c_f188_454b_b9c4_df43836a3bcb\"]}')}",
+              "old_value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"old_record\",\"7f42048c_f188_454b_b9c4_df43836a3bcb\"]}')}",
+              "param_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"cfg_row\",\"path\":[\"record\",\"c023cfaa_0da3_4585_8c04_4fd473f29265\"]}')}"
+            },
+            "schema": "[{\"name\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"param_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"new_value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"new_value\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"old_value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"old_value\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"param_key\"}, {\"name\": \"changed\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"changed\"}, {\"name\": \"stamp\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"stamp\"}, {\"name\": \"dedupe\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"dedupe\"}, {\"name\": \"reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"reason\"}, {\"name\": \"payload\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"payload\"}]",
+          "name": "Describe the configuration change"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 1,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "build-event-002"
+      },
+      {
+        "as": "log_config_changed",
+        "comment": "Writes the config_changed event (key, old value, new value) through the Log event function; idempotent through the dedupe key. No configuration version is passed: configuration is not versioned.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Log event (idempotent upsert)\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "event_type",
+                "name": "event_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "dedupe_key",
+                "name": "dedupe_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "actor_type",
+                "name": "actor_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "reason",
+                "name": "reason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "payload",
+                "name": "payload",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "config_version",
+                "name": "config_version",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "calc_run_id",
+                "name": "calc_run_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "event_id",
+                "name": "event_id",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "created",
+                "name": "created",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230529",
+          "parameters": {
+            "actor_type": "system",
+            "calc_run_id": "=null",
+            "dedupe_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"dedupe\"]}')}",
+            "event_type": "config_changed",
+            "payload": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"payload\"]}')}",
+            "reason": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"reason\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "log-config-changed-003"
+      },
+      {
+        "as": "get_product_gaps",
+        "comment": "Asks the Jira issue operations function for the list of Product Gaps. MOCK today (canned keys, nothing is read from Jira); the real function returns the real gaps with no change here.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "operation",
+                "name": "operation",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "args_json",
+                "name": "args_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230531",
+          "parameters": {
+            "args_json": "{}",
+            "operation": "list_product_gaps"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 3,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "get-product-gaps-005"
+      },
+      {
+        "as": "get_queue",
+        "comment": "Reads the queue so a Product Gap that already has a queued recalculation is not added again.",
+        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Recalculation queue\u003c/span\u003e data table",
+        "dynamicPickListSelection": {
+          "table_id": "[PEP] Recalculation queue"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Records",
+            "name": "records",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Record ID",
+                "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "request_id",
+                "name": "18ebff68_6004_4948_bce3_f3cf9b3efb79",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "product_gap_key",
+                "name": "a84f0ccf_b3c4_4b60_bc80_0aa4de0bc337",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "kind",
+                "name": "b3c119ff_7a04_4984_a6b9_6ccc6092c9e7",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "reason",
+                "name": "86dc8c3e_7dc6_4512_9ad0_8319822bd4d2",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "source_event_id",
+                "name": "5dcf0ef4_23e2_4186_98ac_3abe067c0c64",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "ecd30a10_6339_4cbb_9f88_23e3d96b2dad",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "label": "attempts",
+                "name": "35436183_4441_4f0e_bd6c_171832bad442",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "date_time",
+                "label": "enqueued_at",
+                "name": "a3b43d0a_2be9_4c2e_9c5a_37c0fe71b6c4",
+                "optional": true,
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              },
+              {
+                "control_type": "date_time",
+                "label": "processed_at",
+                "name": "0390c70d_0e72_47ce_b788_bef8f5778d57",
+                "optional": true,
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              },
+              {
+                "control_type": "text",
+                "label": "last_error",
+                "name": "81bf76f8_2742_4231_8c41_c81e093b79aa",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "calc_run_id",
+                "name": "44ddae60_3e0b_42d6_9415_5f20ff8d7de5",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "label": "Continuation token",
+            "name": "continuation_token",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "table_id": "39026"
+        },
+        "keyword": "action",
+        "name": "get_records",
+        "number": 4,
+        "provider": "workato_db_table",
+        "title": null,
+        "uuid": "get-queue-006"
+      },
+      {
+        "as": "plan_queue",
+        "comment": "Builds one queue row per Product Gap unless that gap already has a queued recalculation (no duplicates from quick edits). The request id is cfg|gap|key|minute so it is deterministic. A chunk number (fixed chunk size of 50 Product Gaps) is stamped in the reason.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlan the queue rows to add\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "gaps_json",
+                    "name": "gaps_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "queue_json",
+                    "name": "queue_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "param_key",
+                    "name": "param_key",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stamp",
+                    "name": "stamp",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "label": "rows",
+                "name": "rows",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "request_id",
+                    "name": "request_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_gap_key",
+                    "name": "product_gap_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "reason",
+                    "name": "reason",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "calc_run_id",
+                    "name": "calc_run_id",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "count",
+                "name": "count",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "const COLS = {\"c023cfaa_0da3_4585_8c04_4fd473f29265\": \"param_key\", \"7f42048c_f188_454b_b9c4_df43836a3bcb\": \"value\"};\nconst toRows = (txt) =\u003e (JSON.parse(txt || \"[]\")).map(r =\u003e { const o = {id: r[\"11fbe9a6_a16d_4d7e_86ea_afe42ec03005\"]}; for (const k in COLS) o[COLS[k]] = r[k]; return o; });\nconst QCOLS = {\"18ebff68_6004_4948_bce3_f3cf9b3efb79\": \"request_id\", \"ecd30a10_6339_4cbb_9f88_23e3d96b2dad\": \"status\", \"a84f0ccf_b3c4_4b60_bc80_0aa4de0bc337\": \"product_gap_key\", \"b3c119ff_7a04_4984_a6b9_6ccc6092c9e7\": \"kind\"};\nconst toQRows = (txt) =\u003e (JSON.parse(txt || \"[]\")).map(r =\u003e { const o = {}; for (const k in QCOLS) o[QCOLS[k]] = r[k]; return o; });\n\n// One recalculation request per Product Gap that has none queued yet. Deterministic request id, so a re-delivered trigger never adds a duplicate.\nexports.main = ({gaps_json, queue_json, param_key, stamp}) =\u003e {\n  const g = JSON.parse(gaps_json || '{}');\n  const gaps = (g.gaps || []).map(x =\u003e x.key);\n  const q = toQRows(queue_json);\n  const existing = new Set(q.map(r =\u003e r.request_id));\n  const pending = new Set(q.filter(r =\u003e r.kind === 'recalc' \u0026\u0026 r.status === 'queued').map(r =\u003e r.product_gap_key));\n  const size = 50; // fixed chunk size (no configuration key): 50 Product Gaps per chunk\n  const rows = [];\n  gaps.forEach((k, i) =\u003e {\n    const id = 'cfg|' + k + '|' + stamp;\n    if (existing.has(id) || pending.has(k)) return;\n    const chunk = size \u003e 0 ? Math.floor(i / size) + 1 : 1;\n    rows.push({ request_id: id, product_gap_key: k, reason: 'config_changed ' + param_key + ' chunk ' + chunk, calc_run_id: 'cfg-' + param_key });\n  });\n  return { rows: rows, count: String(rows.length) };\n};\n",
+          "code_input": {
+            "data": {
+              "gaps_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"get_product_gaps\",\"path\":[\"result\",\"data_json\"]}')}",
+              "param_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"param_key\"]}')}",
+              "queue_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_queue\",\"path\":[\"records\"]}').to_json",
+              "stamp": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event\",\"path\":[\"output\",\"stamp\"]}')}"
+            },
+            "schema": "[{\"name\": \"gaps_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gaps_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"queue_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"queue_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"param_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"stamp\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"stamp\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"rows\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"label\": \"rows\", \"properties\": [{\"name\": \"request_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"request_id\"}, {\"name\": \"product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"product_gap_key\"}, {\"name\": \"reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"reason\"}, {\"name\": \"calc_run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"calc_run_id\"}]}, {\"name\": \"count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"count\"}]",
+          "name": "Plan the queue rows to add"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 5,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "plan-queue-007"
+      },
+      {
+        "as": "enqueue_each",
+        "block": [
+          {
+            "as": "add_queue_row",
+            "comment": "Appends the recalculation request to the queue with status queued, kind recalc and the id of the config_changed event as source; the single worker (P2) picks it up.",
+            "description": "Create a new record in \u003cspan class=\"provider\"\u003e[PEP] Recalculation queue\u003c/span\u003e",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Recalculation queue"
+            },
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "request_id",
+                    "name": "18ebff68_6004_4948_bce3_f3cf9b3efb79",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_gap_key",
+                    "name": "a84f0ccf_b3c4_4b60_bc80_0aa4de0bc337",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "kind",
+                    "name": "b3c119ff_7a04_4984_a6b9_6ccc6092c9e7",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "reason",
+                    "name": "86dc8c3e_7dc6_4512_9ad0_8319822bd4d2",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "source_event_id",
+                    "name": "5dcf0ef4_23e2_4186_98ac_3abe067c0c64",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "ecd30a10_6339_4cbb_9f88_23e3d96b2dad",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "attempts",
+                    "name": "35436183_4441_4f0e_bd6c_171832bad442",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "date_time",
+                    "label": "enqueued_at",
+                    "name": "a3b43d0a_2be9_4c2e_9c5a_37c0fe71b6c4",
+                    "optional": true,
+                    "parse_output": "date_time_conversion",
+                    "render_input": "date_time_conversion",
+                    "type": "date_time"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "calc_run_id",
+                    "name": "44ddae60_3e0b_42d6_9415_5f20ff8d7de5",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "parameters": {
+                "18ebff68_6004_4948_bce3_f3cf9b3efb79": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"enqueue_each\",\"path\":[\"request_id\"]}')}",
+                "35436183_4441_4f0e_bd6c_171832bad442": "=0",
+                "44ddae60_3e0b_42d6_9415_5f20ff8d7de5": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"enqueue_each\",\"path\":[\"calc_run_id\"]}')}",
+                "5dcf0ef4_23e2_4186_98ac_3abe067c0c64": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"log_config_changed\",\"path\":[\"result\",\"event_id\"]}')}",
+                "86dc8c3e_7dc6_4512_9ad0_8319822bd4d2": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"enqueue_each\",\"path\":[\"reason\"]}')}",
+                "a3b43d0a_2be9_4c2e_9c5a_37c0fe71b6c4": "=now",
+                "a84f0ccf_b3c4_4b60_bc80_0aa4de0bc337": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"enqueue_each\",\"path\":[\"product_gap_key\"]}')}",
+                "b3c119ff_7a04_4984_a6b9_6ccc6092c9e7": "recalc",
+                "ecd30a10_6339_4cbb_9f88_23e3d96b2dad": "queued"
+              },
+              "table_id": "39026"
+            },
+            "keyword": "action",
+            "name": "add_record",
+            "number": 7,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "add-queue-row-009"
+          }
+        ],
+        "clear_scope": "false",
+        "comment": "For each planned request.",
+        "input": {},
+        "keyword": "foreach",
+        "number": 6,
+        "repeat_mode": "simple",
+        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_queue\",\"path\":[\"output\",\"rows\"]}')}",
+        "uuid": "enqueue-each-008"
+      }
+    ],
+    "comment": "Fires for every configuration row that is new or changed (the owner edits values directly; there is no draft or active state). Runs one at a time (concurrency 1).",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Configuration"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "since": "2026-12-09T13:30:00.000+01:00",
+      "table_id": "39024"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "cfg-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_cfg_watch). Watches the configuration table '[PEP] Configuration' (columns param_key, value and description; recipes read only param_key and value). Whenever the process owner adds or changes a row it logs a config_changed event with the key, the old value and the new value (through the Log event function), then queues one recalculation request per Product Gap in '[PEP] Recalculation queue' (the list of Product Gaps comes from the Jira issue operations function, mock until the Jira admin confirms). There is no versioning and no activation step: a value takes effect when saved. The watcher validates nothing: an empty value is allowed here and the calculations fail closed on it (the item is not scored and the missing key is named in the log). A Product Gap that already has a queued recalculation gets no second one, so several quick edits do not pile up duplicates. A fixed chunk size of 50 Product Gaps only stamps a chunk number on the requests; the watcher reads no configuration value. Event ids are deterministic per change, so a retried run does not log twice. Nothing is written to Jira or Salesforce.",
+  "name": "[PEP] Config watcher: log each change, enqueue recalculations",
+  "private": false,
+  "version": 7
+}

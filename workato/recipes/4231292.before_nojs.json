@@ -1,0 +1,321 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "evaluate_qualification",
+            "comment": "The whole evaluation in one JavaScript step so it can be unit-tested: threshold, exceptions, fixed path order, never demotes. Pure. Fails closed on a missing config value.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eEvaluate qualification\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// FUNC | Evaluate qualification: a PURE function. Implements spec section 7 with the design decisions: no flagship exception (b2),\n// security/compliance counts only when an Ambassador confirmed it (a12). Never demotes. Exceptions do not change the score.\nconst SIZES = ['S', 'M', 'L', 'XL'];\nexports.main = ({args_json}) =\u003e {\n  const fail = (m, extra) =\u003e Object.assign({ success: false, error: m, result_json: '' }, extra || {});\n  let a = {};\n  try { a = JSON.parse(args_json || '{}'); } catch (e) { return fail('args_json is not valid JSON'); }\n  const cfg = a.config || {};\n  const missing = new Set();\n  const num = (k) =\u003e { const v = cfg[k]; if (v === undefined || v === null || String(v).trim() === '') return null; const n = Number(v); return isNaN(n) ? null : n; };\n  const need = (k) =\u003e { const v = num(k); if (v === null) missing.add(k); return v; };\n  const wr = Number(a.weighted_revenue);\n  if (a.weighted_revenue === undefined || a.weighted_revenue === null || isNaN(wr)) return fail('weighted_revenue required');\n  const T = need('revenue_threshold_T');\n  const gaps = (Array.isArray(a.opp_gaps) ? a.opp_gaps : []).filter(g =\u003e ['Open', 'Won', 'Lost'].includes(g.status));\n  const limit = gaps.length ? need('large_deal_limit') : null;\n  const effort = a.effort_size ? String(a.effort_size) : '';\n  let qmax = null, qbar = null;\n  if (effort) { const m = cfg.quick_win_max_size; if (m === undefined || m === null || String(m).trim() === '' || !SIZES.includes(String(m))) missing.add('quick_win_max_size'); else qmax = String(m); qbar = need('quick_win_bar'); if (!SIZES.includes(effort)) return fail('effort_size must be S, M, L or XL'); }\n  if (missing.size) return fail('missing or invalid configuration value(s): ' + Array.from(missing).join(', '), { missing_keys: Array.from(missing) });\n  const paths = [];\n  if (wr \u003e= T) paths.push('THRESHOLD');\n  if (a.strategic_theme \u0026\u0026 String(a.strategic_theme).trim() !== '') paths.push('STRATEGIC_THEME');\n  if (gaps.some(g =\u003e Number(g.arr_basis) \u003e limit)) paths.push('LARGE_DEAL');\n  if (a.security_compliance_confirmed === true) paths.push('SECURITY_COMPLIANCE');\n  if (effort \u0026\u0026 SIZES.indexOf(effort) \u003c= SIZES.indexOf(qmax) \u0026\u0026 wr \u003e= qbar) paths.push('QUICK_WIN');\n  const already = a.already_qualified === true;\n  const out = { qualified: already || paths.length \u003e 0, paths: paths, qualification_path: already \u0026\u0026 a.existing_path ? String(a.existing_path) : (paths[0] || ''), newly_qualified: !already \u0026\u0026 paths.length \u003e 0, demoted: false,\n    note: already ? 'already qualified: never demoted' : '' };\n  return { success: true, error: '', result_json: JSON.stringify(out) };\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}"
+                },
+                "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"label\": \"success\"}, {\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+              "name": "Evaluate qualification"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "evaluate-qualification-002"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns the result JSON (data_json) or the fail-closed error with the missing config keys named.",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"result_json\"]}')}",
+                "error_message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"error\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"error\"]}') : null",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"success\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 3,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-003"
+          },
+          {
+            "as": "fn_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message; nothing was changed.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"fn_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-005"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 4,
+            "provider": null,
+            "uuid": "fn-try-catch-004"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error message.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. The caller passes one JSON string (args_json) and gets success, data_json (JSON) and error_message back.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node r_qual). A PURE function: nothing is read or written outside its inputs. The caller passes one JSON string (args_json) with a configuration snapshot (revenue_threshold_T, large_deal_limit, quick_win_max_size, quick_win_bar), weighted_revenue, effort_size, strategic_theme, security_compliance_confirmed (true only when an Ambassador set it), the Opp-Gaps (status, arr_basis) and whether the gap is already qualified. A Product Gap qualifies when weighted_revenue \u0026gt;= T (THRESHOLD) or by an exception: strategic theme, large single deal (one attached opportunity ARR above large_deal_limit), security or compliance confirmed by an Ambassador, quick win (effort size at or below quick_win_max_size and weighted_revenue \u0026gt;= quick_win_bar). There is no flagship exception (decided b2). It returns all paths that apply and the recorded qualification_path by a fixed order: THRESHOLD, then strategic theme, large deal, security or compliance, quick win. It never demotes: an already qualified gap stays qualified. Exceptions do not change the score. Fails closed on a missing config value (success=false, keys named). Never writes anywhere.",
+  "name": "[PEP] FUNC | Evaluate qualification",
+  "private": false,
+  "version": 2
+}

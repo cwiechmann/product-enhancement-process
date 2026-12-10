@@ -1,0 +1,438 @@
+{
+  "code": {
+    "as": "cfg_row",
+    "block": [
+      {
+        "as": "list_product_gaps",
+        "comment": "Lists all Product Gaps through the typed Jira function Jira search issues (mock table today).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira search issues\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "issue_type",
+                "name": "issue_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "label": "statuses",
+                "name": "statuses",
+                "of": "string",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "parent_key",
+                "name": "parent_key",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "next_page_token",
+                "name": "next_page_token",
+                "type": "string"
+              },
+              {
+                "label": "issues",
+                "name": "issues",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_type",
+                    "name": "issue_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "previous_status",
+                    "name": "previous_status",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent_key",
+                    "name": "parent_key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "description",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_type",
+                    "name": "gap_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "account_id",
+                    "name": "account_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity",
+                    "name": "severity",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr_basis",
+                    "name": "arr_basis",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stage",
+                    "name": "stage",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "stage_probability",
+                    "name": "stage_probability",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "close_date",
+                    "name": "close_date",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "flagship",
+                    "name": "flagship",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "security_compliance_confirmed",
+                    "name": "security_compliance_confirmed",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "auto_attached",
+                    "name": "auto_attached",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "product_area",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "capability_type",
+                    "name": "capability_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision_reason",
+                    "name": "decision_reason",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ai_summary",
+                    "name": "ai_summary",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "created_at",
+                    "name": "created_at",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "updated_at",
+                    "name": "updated_at",
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231547",
+          "parameters": {
+            "issue_type": "Product Gap"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "list-product-gaps-001"
+      },
+      {
+        "as": "each_gap",
+        "block": [
+          {
+            "as": "request_recalculation",
+            "comment": "Requests a recalculation of this Product Gap through the function Request recalculation (it starts the worker and returns at once).",
+            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "product_gap_key",
+                    "name": "product_gap_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "kind",
+                    "name": "kind",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "requested",
+                    "name": "requested",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "flow_id": "4231416",
+              "parameters": {
+                "kind": "recalc",
+                "product_gap_key": "=_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"each_gap\",\"path\":[\"key\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "call_recipe",
+            "number": 3,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "request-recalculation-004"
+          }
+        ],
+        "clear_scope": "false",
+        "comment": "For each Product Gap: a configuration change can change every score, so every gap is recalculated.",
+        "input": {},
+        "keyword": "foreach",
+        "number": 2,
+        "repeat_mode": "simple",
+        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"list_product_gaps\",\"path\":[\"result\",\"issues\"]}')}",
+        "uuid": "each-gap-003"
+      }
+    ],
+    "comment": "Fires for every configuration row that is new or changed (the owner edits values directly; there is no draft or active state). Runs one at a time (concurrency 1).",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Configuration"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "param_key",
+            "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "value",
+            "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "since": "2026-12-09T13:30:00.000+01:00",
+      "table_id": "39024"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "cfg-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_cfg_watch), wired in P3. Watches the configuration table '[PEP] Configuration'. Whenever the process owner adds or changes a row it asks for a recalculation of every Product Gap through the function Request recalculation, which starts the Recalculation worker for each gap and returns at once (no queue table, no event log: Workato job history records every run). A value takes effect when saved; there is no versioning and no activation step. Nothing is written to Jira or Salesforce by this recipe. Kept stopped until you say it may run: when it runs, every change of a row recalculates all Product Gaps (the mock table today).",
+  "name": "[PEP] WF | Config watcher",
+  "private": false,
+  "version": 15
+}

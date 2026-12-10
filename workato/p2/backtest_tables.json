@@ -1,0 +1,208 @@
+{
+ "[PEP] Backtest golden set": {
+  "id": "f855d925-f526-454c-994d-827f98bf4dc0",
+  "numeric_id": 39066,
+  "name": "[PEP] Backtest golden set",
+  "schema": [
+   {
+    "type": "string",
+    "name": "case_id",
+    "optional": false,
+    "field_id": "7f48b50d-3679-4055-b028-720b53998d11",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "case_type",
+    "optional": false,
+    "field_id": "53516657-94f3-46ce-9efc-ab279b4f1cbd",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "request_summary",
+    "optional": true,
+    "field_id": "3c5dde3c-2701-45fd-a1ab-4ced4f661d90",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "request_description",
+    "optional": true,
+    "field_id": "0f9dde6c-cd49-4ff0-96c5-bb719da43e5b",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "gap_type",
+    "optional": true,
+    "field_id": "9ba38e19-2c19-466b-b288-30166ffdca25",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "product_area",
+    "optional": true,
+    "field_id": "558f6c8e-b32a-425a-b345-74a4f35f3f70",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "capability_type",
+    "optional": true,
+    "field_id": "ee63fd23-4d00-4945-877b-e8c3c6a240ec",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "expected_product_gap_key",
+    "optional": true,
+    "field_id": "757b8c51-5277-4064-8011-543f6c805c63",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "boolean",
+    "name": "is_duplicate",
+    "optional": true,
+    "field_id": "4dbd9117-a9ef-4575-b607-b1699cf9acf0",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "payload_json",
+    "optional": true,
+    "field_id": "21b76748-49c1-469a-8d0e-f02e66cfbec0",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "source",
+    "optional": true,
+    "field_id": "b52dbc78-bedd-4ae4-b7a9-7d0de3083fe7",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "decided_by",
+    "optional": true,
+    "field_id": "61f73418-d519-44cd-88e3-791f13ddf14b",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "date_time",
+    "name": "decided_at",
+    "optional": true,
+    "field_id": "2917866e-54b4-4d7c-9042-25fb143c6a04",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "note",
+    "optional": true,
+    "field_id": "08402c75-425b-4d4e-82ac-2cd1c9995a46",
+    "metadata": {},
+    "multivalue": false
+   }
+  ],
+  "project_id": 1498383,
+  "folder_id": 2410795,
+  "created_at": "2026-12-09T16:47:56.675+01:00",
+  "updated_at": "2026-12-09T16:47:56.675+01:00"
+ },
+ "[PEP] Backtest results": {
+  "id": "2a5113fe-8daf-4150-80b2-244bb39c8855",
+  "numeric_id": 39067,
+  "name": "[PEP] Backtest results",
+  "schema": [
+   {
+    "type": "string",
+    "name": "run_id",
+    "optional": false,
+    "field_id": "2020be28-1c41-408f-9447-65de8ca73224",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "case_id",
+    "optional": false,
+    "field_id": "97ef74c5-4535-4efd-8b35-d60b463f4ebf",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "case_type",
+    "optional": false,
+    "field_id": "c50c8be0-32be-40d4-8742-9bfa7f663acb",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "top_candidate_key",
+    "optional": true,
+    "field_id": "f02bfa1a-eca0-463e-b490-d3ea3e578f06",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "number",
+    "name": "top_score",
+    "optional": true,
+    "field_id": "27776fcf-8c6d-4dc2-8934-e81fc842ae93",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "expected_product_gap_key",
+    "optional": true,
+    "field_id": "54a45e6c-ebff-4802-9c3b-c73bd20813c2",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "boolean",
+    "name": "is_duplicate",
+    "optional": true,
+    "field_id": "aac4f9b1-1832-4e4d-8da1-1ae1cde791f6",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "string",
+    "name": "result_json",
+    "optional": true,
+    "field_id": "135d1548-b2e4-4681-a1aa-668c89de980d",
+    "metadata": {},
+    "multivalue": false
+   },
+   {
+    "type": "date_time",
+    "name": "run_at",
+    "optional": true,
+    "field_id": "a93d7aa8-19a1-4511-a216-89b652b4fa15",
+    "metadata": {},
+    "multivalue": false
+   }
+  ],
+  "project_id": 1498383,
+  "folder_id": 2410795,
+  "created_at": "2026-12-09T16:47:56.942+01:00",
+  "updated_at": "2026-12-09T16:47:56.942+01:00"
+ }
+}

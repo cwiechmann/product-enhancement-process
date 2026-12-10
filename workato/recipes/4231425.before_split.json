@@ -1,0 +1,1198 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_severity",
+        "comment": "Derives the severity with the function Derive severity (rule table, same answers give the same level).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Derive severity\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "gap_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "requirement",
+                "name": "requirement",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "workaround",
+                "name": "workaround",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "proceed",
+                "name": "proceed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "competitor_named",
+                "name": "competitor_named",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "severity_justification",
+                "name": "severity_justification",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "result",
+                "name": "result",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "severity",
+                "name": "severity",
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "label": "rule_no",
+                "name": "rule_no",
+                "type": "integer"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "needs_justification",
+                "name": "needs_justification",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "note",
+                "name": "note",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231417",
+          "parameters": {
+            "competitor_named": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"competitorNamed\"]}') == 'yes')",
+            "gap_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}')}",
+            "proceed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceProceed\"]}')}",
+            "requirement": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceRequirement\"]}')}",
+            "severity_justification": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severityJustification\"]}')}",
+            "workaround": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceWorkaround\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-severity-001"
+      },
+      {
+        "as": "call_sf",
+        "comment": "Reads the opportunity facts (ARR, stage, probability, close date, account, flagship) from Salesforce, read only. Revenue is never taken from the conversation.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get deal facts from Salesforce\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "operation",
+                "name": "operation",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "args_json",
+                "name": "args_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230532",
+          "parameters": {
+            "args_json": "={'opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}')}.to_json",
+            "operation": "get_opportunity"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-sf-002"
+      },
+      {
+        "as": "plan_opp_gap",
+        "comment": "Decides status and fields: HIGH with a derived severity is attached to the top candidate (Open), everything else is Pending review. Keeps the original text, the match suggestion, the pick and the candidates on the Opp-Gap. The submitter is the Slack-authenticated person. Why JavaScript: it builds the Opp-Gap fields and the candidate list as one object whose content depends on the choice made, which formulas cannot merge.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlan the Opp-Gap\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "p_json",
+                    "name": "p_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "sev_json",
+                    "name": "sev_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opp_json",
+                    "name": "opp_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "email",
+                    "name": "email",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "name",
+                    "name": "name",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "error",
+                "name": "error",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "create_args",
+                "name": "create_args",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "recalc",
+                "name": "recalc",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "recalc_key",
+                "name": "recalc_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "parent",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "note",
+                "name": "note",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// Decides the Opp-Gap: HIGH match with a derived severity is attached to the top candidate (Open); everything else waits for an ambassador (Pending review). The original text is kept as given.\nconst crypto = require('crypto');\nexports.main = ({p_json, sev_json, opp_json, email, name}) =\u003e {\n  const fail = (m) =\u003e ({ error: m, create_args: '', recalc: 'false', recalc_key: '', status: '', parent: '', note: '' });\n  let p = {}; try { p = JSON.parse(p_json || '{}'); } catch (e) { return fail('parameters are not valid'); }\n  const s = (x) =\u003e (x === undefined || x === null) ? '' : String(x).trim();\n  const types = ['NEW_LOGO', 'EXPANSION', 'CHURN_RISK', 'LOST_DEAL'];\n  if (!types.includes(s(p.gapType))) return fail('gapType must be one of ' + types.join(', '));\n  if (!s(p.summary) \u0026\u0026 !s(p.description)) return fail('a summary or description is required');\n  if (!s(p.opportunityId)) return fail('opportunityId is required');\n  if (!['HIGH', 'MEDIUM', 'LOW'].includes(s(p.matchBand))) return fail('matchBand must be HIGH, MEDIUM or LOW (from Search matching Product Gaps)');\n  let o = null; try { o = (JSON.parse(opp_json || 'null') || {}).opportunity; } catch (e) { o = null; }\n  if (!o || o.found !== true) return fail('the opportunity was not found in Salesforce: check it with Get opportunity details first');\n  let sev = { result: 'NO_RULE', severity: '', rule_no: null, needs_justification: false };\n  try { sev = JSON.parse(sev_json || 'null') || sev; } catch (e) { /* keep NO_RULE */ }\n  const isLost = s(p.gapType) === 'LOST_DEAL';\n  const sevOk = isLost || (sev.result === 'OK' \u0026\u0026 !sev.needs_justification);\n  const auto = s(p.matchBand) === 'HIGH' \u0026\u0026 s(p.topCandidateKey) !== '' \u0026\u0026 sevOk;\n  const status = auto ? 'Open' : 'Pending review';\n  const notes = [];\n  if (!auto \u0026\u0026 s(p.matchBand) === 'HIGH' \u0026\u0026 !sevOk) notes.push('HIGH match but the severity could not be derived (' + (sev.needs_justification ? 'BLOCKER needs a justification' : 'no rule') + '): an ambassador decides');\n  const summary = s(p.summary) || s(p.description).slice(0, 120);\n  const fields = { gap_type: s(p.gapType), opportunity_id: s(p.opportunityId), account_id: s(o.account_id), arr_basis: o.arr === undefined ? null : o.arr, stage: o.stage || null, stage_probability: o.stage_probability === undefined ? null : o.stage_probability, close_date: o.close_date || null, flagship: !!o.flagship,\n    severity: isLost ? '' : s(sev.severity), severity_rule_no: sev.rule_no === undefined ? null : sev.rule_no, severity_justification: s(p.severityJustification),\n    ev_stated_requirement: s(p.evidenceRequirement), ev_workaround: s(p.evidenceWorkaround), ev_proceeds_without: s(p.evidenceProceed), ev_competitor_named: s(p.competitorNamed),\n    match_band: s(p.matchBand), agent_top_candidate: s(p.topCandidateKey), submitter_pick: s(p.submitterPick), match_candidates: s(p.candidatesJson),\n    submitter_name: s(name), submitter_email: s(email), auto_attached: auto, submitted_at: new Date().toISOString() };\n  const idem = 'opp|' + crypto.createHash('sha1').update([s(p.opportunityId), s(p.gapType), summary, s(email)].join('|')).digest('hex').slice(0, 20);\n  const args = { issue_type: 'Opp-Gap', summary: summary, description: s(p.description), status: status, idempotency_key: idem, fields: fields };\n  if (auto) args.parent_product_gap = s(p.topCandidateKey);\n  return { error: '', create_args: JSON.stringify(args), recalc: String(auto), recalc_key: auto ? s(p.topCandidateKey) : '', status: status, parent: auto ? s(p.topCandidateKey) : '', note: notes.join('; ') };\n};\n",
+          "code_input": {
+            "data": {
+              "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"context\",\"user_email\"]}')}",
+              "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"context\",\"user_name\"]}')}",
+              "opp_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"data_json\"]}')}",
+              "p_json": "={'opportunityId' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}'), 'gapType' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}'), 'summary' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}'), 'description' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}'), 'evidenceRequirement' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceRequirement\"]}'), 'evidenceWorkaround' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceWorkaround\"]}'), 'evidenceProceed' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"evidenceProceed\"]}'), 'competitorNamed' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"competitorNamed\"]}'), 'severityJustification' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severityJustification\"]}'), 'matchBand' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"matchBand\"]}'), 'topCandidateKey' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"topCandidateKey\"]}'), 'submitterPick' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitterPick\"]}'), 'candidatesJson' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"candidatesJson\"]}')}.to_json",
+              "sev_json": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"success\"]}') ? {'result' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"result\"]}'), 'severity' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"severity\"]}'), 'rule_no' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"rule_no\"]}'), 'needs_justification' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_severity\",\"path\":[\"result\",\"needs_justification\"]}')}.to_json : '')"
+            },
+            "schema": "[{\"name\": \"p_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"p_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"sev_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sev_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opp_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opp_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"email\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"email\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"name\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"create_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"create_args\"}, {\"name\": \"recalc\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"recalc\"}, {\"name\": \"recalc_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"recalc_key\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\"}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\"}, {\"name\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"note\"}]",
+          "name": "Plan the Opp-Gap"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 3,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "plan-opp-gap-003"
+      },
+      {
+        "as": "plan_valid",
+        "block": [
+          {
+            "as": "create_opp_gap",
+            "comment": "Creates the Opp-Gap through the Jira issue operations function (mock table today); a repeated submission returns the same Opp-Gap (idempotency key).",
+            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "operation",
+                    "name": "operation",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "args_json",
+                    "name": "args_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "mock",
+                    "name": "mock",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "flow_id": "4230531",
+              "parameters": {
+                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"create_args\"]}')}",
+                "operation": "create_issue"
+              }
+            },
+            "keyword": "action",
+            "name": "call_recipe",
+            "number": 5,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "create-opp-gap-005"
+          },
+          {
+            "as": "attached_now",
+            "block": [
+              {
+                "as": "request_recalculation",
+                "comment": "Requests the recalculation of the Product Gap (starts the worker and returns at once).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231416",
+                  "parameters": {
+                    "args_json": "={'product_gap_key' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"recalc_key\"]}'), 'kind' =\u003e 'recalc'}.to_json"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 7,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "request-recalculation-007"
+              }
+            ],
+            "comment": "Only an automatic attach starts a recalculation.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"recalc\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "true",
+                  "uuid": "attached_now-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 6,
+            "uuid": "attached-now-006"
+          },
+          {
+            "as": "shape_answer",
+            "comment": "Builds what the Genie tells the person: key, status, parent. Why JavaScript: it combines several optional results into one answer with the right wording for each case.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the answer\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "ok",
+                        "name": "ok",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "create_json",
+                        "name": "create_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "status",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent",
+                        "name": "parent",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "err",
+                        "name": "err",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "created",
+                    "name": "created",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent",
+                    "name": "parent",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "message",
+                    "name": "message",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Builds the answer for the Genie after the Opp-Gap was created.\nexports.main = ({ok, create_json, status, parent, note, err}) =\u003e {\n  let d = null; try { d = JSON.parse(create_json || 'null'); } catch (e) { d = null; }\n  if (String(ok) !== 'true' || !d || !d.key) return { created: 'false', key: '', status: '', parent: '', message: 'The Opp-Gap could not be created: ' + String(err || 'no answer') + '. Tell the person nothing was saved.' };\n  const msg = (d.created === false ? 'This Opp-Gap was already submitted: ' : '') + d.key + ' is ' + status + (parent ? ' and attached to ' + parent + ' (strong match, no confirmation needed)' : ': an ambassador will review it and decide the Product Gap') + '.' + (note ? ' ' + note + '.' : '');\n  return { created: 'true', key: String(d.key), status: String(status), parent: String(parent), message: msg };\n};\n",
+              "code_input": {
+                "data": {
+                  "create_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"data_json\"]}')}",
+                  "err": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"error_message\"]}')}",
+                  "note": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"note\"]}')}",
+                  "ok": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"create_opp_gap\",\"path\":[\"result\",\"success\"]}')}",
+                  "parent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"parent\"]}')}",
+                  "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"status\"]}')}"
+                },
+                "schema": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"create_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"create_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"note\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"err\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"err\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"created\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"created\"}, {\"name\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"key\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\"}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\"}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"message\"}]",
+              "name": "Build the answer"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 8,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "shape-answer-008"
+          }
+        ],
+        "comment": "Only a valid submission is created.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"error\"]}')}",
+              "operand": "blank",
+              "uuid": "plan_valid-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 4,
+        "uuid": "plan-valid-004"
+      },
+      {
+        "as": "final_answer",
+        "comment": "Returns the created Opp-Gap, or the reason nothing was created. Why JavaScript: it combines several optional results into the final answer object.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eFinal answer\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "created",
+                    "name": "created",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent",
+                    "name": "parent",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "message",
+                    "name": "message",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "created",
+                "name": "created",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "parent",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// The answer for the Genie: the created Opp-Gap, or the reason nothing was created.\nexports.main = ({error, created, key, status, parent, message}) =\u003e String(error || '') !== '' ? { created: 'false', key: '', status: '', parent: '', message: 'Nothing was created: ' + error } : { created: String(created || 'false'), key: String(key || ''), status: String(status || ''), parent: String(parent || ''), message: String(message || '') };\n",
+          "code_input": {
+            "data": {
+              "created": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_answer\",\"path\":[\"output\",\"created\"]}')}",
+              "error": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_opp_gap\",\"path\":[\"output\",\"error\"]}')}",
+              "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_answer\",\"path\":[\"output\",\"key\"]}')}",
+              "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_answer\",\"path\":[\"output\",\"message\"]}')}",
+              "parent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_answer\",\"path\":[\"output\",\"parent\"]}')}",
+              "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_answer\",\"path\":[\"output\",\"status\"]}')}"
+            },
+            "schema": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"created\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"created\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"message\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"created\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"created\"}, {\"name\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"key\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\"}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\"}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"message\"}]",
+          "name": "Final answer"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 9,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "final-answer-009"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the key and status, or the reason nothing was created.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "true or false",
+                "label": "Created",
+                "name": "created",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Give this to the person as the link.",
+                "label": "Opp-Gap key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Open or Pending review",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product Gap key when attached",
+                "label": "Attached to",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Tell the person this.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "true or false",
+                "label": "Created",
+                "name": "created",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Give this to the person as the link.",
+                "label": "Opp-Gap key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Open or Pending review",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product Gap key when attached",
+                "label": "Attached to",
+                "name": "parent",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Tell the person this.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "created": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"final_answer\",\"path\":[\"output\",\"created\"]}')}",
+            "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"final_answer\",\"path\":[\"output\",\"key\"]}')}",
+            "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"final_answer\",\"path\":[\"output\",\"message\"]}')}",
+            "parent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"final_answer\",\"path\":[\"output\",\"parent\"]}')}",
+            "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"final_answer\",\"path\":[\"output\",\"status\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 10,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-010"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills the parameters from the conversation.",
+    "description": "Start \u003cspan class=\"provider\"\u003eSubmit Opp-Gap\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "From Get opportunity details.",
+            "label": "Opportunity id",
+            "name": "opportunityId",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL",
+            "label": "Gap type",
+            "name": "gapType",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The missing capability in one plain sentence.",
+            "label": "Summary",
+            "name": "summary",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The person's own words, unchanged.",
+            "label": "Description",
+            "name": "description",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "must_have, important or nice_to_have (normalised from the answer)",
+            "label": "Stated requirement",
+            "name": "evidenceRequirement",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "none, costly or cheap (normalised)",
+            "label": "Workaround",
+            "name": "evidenceWorkaround",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "no, maybe or yes (normalised)",
+            "label": "Would proceed without it",
+            "name": "evidenceProceed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "yes or no",
+            "label": "Competitor named",
+            "name": "competitorNamed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "One line, required when the severity turns out to be BLOCKER.",
+            "label": "Severity justification",
+            "name": "severityJustification",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "HIGH, MEDIUM or LOW from Search matching Product Gaps.",
+            "label": "Match band",
+            "name": "matchBand",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "From Search matching Product Gaps.",
+            "label": "Top candidate",
+            "name": "topCandidateKey",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "The candidate the person picked, if any.",
+            "label": "Submitter pick",
+            "name": "submitterPick",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "Pass the value from Search matching Product Gaps unchanged.",
+            "label": "Candidates",
+            "name": "candidatesJson",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nSubmits an Opp-Gap: a missing capability that blocks, delays or risks one Salesforce opportunity. It derives the severity from the three evidence answers with a fixed rule table, checks the opportunity in Salesforce, and creates the Opp-Gap. A strong match (band HIGH) is attached to the top Product Gap straight away; everything else waits in Pending review for an ambassador. The original wording is never changed.\n\nWHEN TO USE\n- After Get opportunity details and Search matching Product Gaps, once the three evidence answers are collected and sorted into the fixed categories.\n\nWHEN NOT TO USE\n- Before the opportunity is checked or the match search was done.\n- To ask for or set revenue: it comes from Salesforce only.",
+      "parameters_schema_json": "[{\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"From Get opportunity details.\"}, {\"name\": \"gapType\", \"label\": \"Gap type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL\"}, {\"name\": \"summary\", \"label\": \"Summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The missing capability in one plain sentence.\"}, {\"name\": \"description\", \"label\": \"Description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The person's own words, unchanged.\"}, {\"name\": \"evidenceRequirement\", \"label\": \"Stated requirement\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"must_have, important or nice_to_have (normalised from the answer)\"}, {\"name\": \"evidenceWorkaround\", \"label\": \"Workaround\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"none, costly or cheap (normalised)\"}, {\"name\": \"evidenceProceed\", \"label\": \"Would proceed without it\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"no, maybe or yes (normalised)\"}, {\"name\": \"competitorNamed\", \"label\": \"Competitor named\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"yes or no\"}, {\"name\": \"severityJustification\", \"label\": \"Severity justification\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"One line, required when the severity turns out to be BLOCKER.\"}, {\"name\": \"matchBand\", \"label\": \"Match band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"HIGH, MEDIUM or LOW from Search matching Product Gaps.\"}, {\"name\": \"topCandidateKey\", \"label\": \"Top candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"From Search matching Product Gaps.\"}, {\"name\": \"submitterPick\", \"label\": \"Submitter pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The candidate the person picked, if any.\"}, {\"name\": \"candidatesJson\", \"label\": \"Candidates\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Pass the value from Search matching Product Gaps unchanged.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"created\", \"label\": \"Created\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"true or false\"}, {\"name\": \"key\", \"label\": \"Opp-Gap key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Give this to the person as the link.\"}, {\"name\": \"status\", \"label\": \"Status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Open or Pending review\"}, {\"name\": \"parent\", \"label\": \"Attached to\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Product Gap key when attached\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Tell the person this.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nSubmits an Opp-Gap: a missing capability that blocks, delays or risks one Salesforce opportunity. It derives the severity from the three evidence answers with a fixed rule table, checks the opportunity in Salesforce, and creates the Opp-Gap. A strong match (band HIGH) is attached to the top Product Gap straight away; everything else waits in Pending review for an ambassador. The original wording is never changed.\n\nWHEN TO USE\n- After Get opportunity details and Search matching Product Gaps, once the three evidence answers are collected and sorted into the fixed categories.\n\nWHEN NOT TO USE\n- Before the opportunity is checked or the match search was done.\n- To ask for or set revenue: it comes from Salesforce only.",
+  "name": "Submit Opp-Gap",
+  "private": false,
+  "version": 3
+}

@@ -1,0 +1,1809 @@
+{
+  "code": {
+    "as": "api_trigger",
+    "block": [
+      {
+        "as": "get_golden",
+        "comment": "Reads the golden set: the cases a person loaded and confirmed.",
+        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Backtest golden set\u003c/span\u003e data table",
+        "dynamicPickListSelection": {
+          "table_id": "[PEP] Backtest golden set"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Records",
+            "name": "records",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Record ID",
+                "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "case_id",
+                "name": "7f48b50d_3679_4055_b028_720b53998d11",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "case_type",
+                "name": "53516657_94f3_46ce_9efc_ab279b4f1cbd",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "request_summary",
+                "name": "3c5dde3c_2701_45fd_a1ab_4ced4f661d90",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "request_description",
+                "name": "0f9dde6c_cd49_4ff0_96c5_bb719da43e5b",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "9ba38e19_2c19_466b_b288_30166ffdca25",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "product_area",
+                "name": "558f6c8e_b32a_425a_b345_74a4f35f3f70",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "capability_type",
+                "name": "ee63fd23_4d00_4945_877b_e8c3c6a240ec",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "expected_product_gap_key",
+                "name": "757b8c51_5277_4064_8011_543f6c805c63",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_duplicate",
+                "name": "4dbd9117_a9ef_4575_b607_b1699cf9acf0",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "payload_json",
+                "name": "21b76748_49c1_469a_8d0e_f02e66cfbec0",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "source",
+                "name": "b52dbc78_bedd_4ae4_b7a9_7d0de3083fe7",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decided_by",
+                "name": "61f73418_d519_44cd_88e3_791f13ddf14b",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "date_time",
+                "label": "decided_at",
+                "name": "2917866e_54b4_4d7c_9042_25fb143c6a04",
+                "optional": true,
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              },
+              {
+                "control_type": "text",
+                "label": "note",
+                "name": "08402c75_425b_4d4e_82ac_2cd1c9995a46",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "label": "Continuation token",
+            "name": "continuation_token",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "table_id": "39066"
+        },
+        "keyword": "action",
+        "name": "get_records",
+        "number": 1,
+        "provider": "workato_db_table",
+        "title": null,
+        "uuid": "get-golden-001"
+      },
+      {
+        "as": "get_config",
+        "comment": "Reads the configuration, used as the configuration snapshot of the score replay.",
+        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e data table",
+        "dynamicPickListSelection": {
+          "table_id": "[PEP] Configuration"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Records",
+            "name": "records",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Record ID",
+                "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "row_id",
+                "name": "de9881c6_287f_4979_955c_62bb99fdabe7",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "config_key",
+                "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sub_key",
+                "name": "ce0e4f44_a986_4125_b1a8_b98012e1ac42",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "value_number",
+                "name": "4f22e00c_69cd_435e_92a3_2bb8aef6ba15",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "value_text",
+                "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "label": "config_version",
+                "name": "2411557c_688b_41c2_86d6_08734a2c24cc",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "c022bcea_850c_4663_addc_daf115fdfe4a",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "date_time",
+                "label": "valid_from",
+                "name": "9a650948_edd7_4703_a838_7da2fdd01d1f",
+                "optional": true,
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              },
+              {
+                "control_type": "text",
+                "label": "owner",
+                "name": "b7ec71f8_9e88_4c05_ab7b_9f3ba601bda1",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "change_reason",
+                "name": "cbcaf796_f77c_4506_8a61_252b6b055ad0",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "spec_tag",
+                "name": "dc915176_5c92_4b89_b52c_acf9e4c827cb",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "required",
+                "name": "e9ce24db_c5a3_44a9_b3a0_4e518705632e",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "description",
+                "name": "ab5dc79c_c1ab_477e_9088_acd7fe38d3a2",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "label": "Continuation token",
+            "name": "continuation_token",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "table_id": "39024"
+        },
+        "keyword": "action",
+        "name": "get_records",
+        "number": 2,
+        "provider": "workato_db_table",
+        "title": null,
+        "uuid": "get-config-002"
+      },
+      {
+        "as": "plan",
+        "comment": "Picks the cases of the right type and builds the function arguments for each. Invents nothing; an empty golden set means no cases. Why JavaScript: it builds the function arguments for every golden-set case in one pass, which needs a map over a list that formulas cannot do.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlan the run\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "operation",
+                    "name": "operation",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "dry_run",
+                    "name": "dry_run",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "run_id",
+                    "name": "run_id",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "max_cases",
+                    "name": "max_cases",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "hi",
+                    "name": "hi",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "lo",
+                    "name": "lo",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "golden_json",
+                    "name": "golden_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "config_json",
+                    "name": "config_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "ok",
+                "name": "ok",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error",
+                "name": "error",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "run_id",
+                "name": "run_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "count",
+                "name": "count",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "label": "cases",
+                "name": "cases",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "case_id",
+                    "name": "case_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "case_type",
+                    "name": "case_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "args_json",
+                    "name": "args_json",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "expected_key",
+                    "name": "expected_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "is_duplicate",
+                    "name": "is_duplicate",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "summary_json",
+                "name": "summary_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// Plans the run: picks the golden-set cases of the right type and builds the arguments for each function call.\n// Nothing is invented: it only uses the cases a person put into the golden set. match_sweep runs the Product Gap matching on each match case and stores the best score; score_replay re-runs the score function on each score case with the current configuration.\nconst F = {\"case_id\": \"7f48b50d_3679_4055_b028_720b53998d11\", \"case_type\": \"53516657_94f3_46ce_9efc_ab279b4f1cbd\", \"request_summary\": \"3c5dde3c_2701_45fd_a1ab_4ced4f661d90\", \"request_description\": \"0f9dde6c_cd49_4ff0_96c5_bb719da43e5b\", \"gap_type\": \"9ba38e19_2c19_466b_b288_30166ffdca25\", \"product_area\": \"558f6c8e_b32a_425a_b345_74a4f35f3f70\", \"capability_type\": \"ee63fd23_4d00_4945_877b_e8c3c6a240ec\", \"expected_product_gap_key\": \"757b8c51_5277_4064_8011_543f6c805c63\", \"is_duplicate\": \"4dbd9117_a9ef_4575_b607_b1699cf9acf0\", \"payload_json\": \"21b76748_49c1_469a_8d0e_f02e66cfbec0\", \"source\": \"b52dbc78_bedd_4ae4_b7a9_7d0de3083fe7\", \"decided_by\": \"61f73418_d519_44cd_88e3_791f13ddf14b\", \"decided_at\": \"2917866e_54b4_4d7c_9042_25fb143c6a04\", \"note\": \"08402c75_425b_4d4e_82ac_2cd1c9995a46\"};\nexports.main = ({operation, dry_run, run_id, max_cases, hi, lo, golden_json, config_json}) =\u003e {\n  const out = { ok: 'false', error: '', run_id: '', count: '0', cases: [], summary_json: '' };\n  const op = String(operation || '').trim();\n  if (!['match_sweep', 'score_replay'].includes(op)) { out.error = 'operation must be match_sweep or score_replay'; out.summary_json = JSON.stringify({ ok: false, error: out.error }); return out; }\n  const want = op === 'match_sweep' ? 'match' : 'score';\n  const rid = String(run_id || '').trim() || ('run-' + new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14));\n  let gold = [], cfgRows = [];\n  try { gold = JSON.parse(golden_json || '[]'); cfgRows = JSON.parse(config_json || '[]'); } catch (e) { out.error = 'tables could not be read'; out.summary_json = JSON.stringify({ ok: false, error: out.error }); return out; }\n  const cfg = {};\n  cfgRows.forEach(r =\u003e { const k = r['c023cfaa_0da3_4585_8c04_4fd473f29265']; const v = r['7f42048c_f188_454b_b9c4_df43836a3bcb']; if (k !== undefined \u0026\u0026 k !== null \u0026\u0026 String(v).trim() !== '' \u0026\u0026 !isNaN(Number(v))) cfg[k] = Number(v); });\n  const s = (x) =\u003e (x === undefined || x === null) ? '' : String(x);\n  const cap = Number(max_cases) \u003e 0 ? Number(max_cases) : 1000;\n  const cases = [];\n  gold.filter(r =\u003e s(r[F.case_type]) === want).sort((a, b) =\u003e s(a[F.case_id]).localeCompare(s(b[F.case_id]))).slice(0, cap).forEach(r =\u003e {\n    let args;\n    if (want === 'match') {\n      args = { summary: s(r[F.request_summary]), description: s(r[F.request_description]), gap_type: s(r[F.gap_type]), product_area: s(r[F.product_area]), capability_type: s(r[F.capability_type]) };\n      if (s(hi) !== '') args.match_high_cutoff = Number(hi);\n      if (s(lo) !== '') args.match_low_cutoff = Number(lo);\n    } else {\n      try { args = JSON.parse(s(r[F.payload_json])); } catch (e) { args = null; }\n      if (!args) { out.error = 'case ' + s(r[F.case_id]) + ': payload_json is not valid JSON'; return; }\n      if (!args.config) args.config = cfg;\n    }\n    cases.push({ case_id: s(r[F.case_id]), case_type: want, args_json: JSON.stringify(args), expected_key: s(r[F.expected_product_gap_key]), is_duplicate: s(r[F.is_duplicate]) === 'true' ? 'true' : 'false' });\n  });\n  if (out.error) { out.summary_json = JSON.stringify({ ok: false, error: out.error }); return out; }\n  out.ok = 'true'; out.run_id = rid; out.count = String(cases.length); out.cases = cases;\n  const dry = String(dry_run || '').toLowerCase() === 'true';\n  out.summary_json = JSON.stringify({ ok: true, operation: op, run_id: rid, dry_run: dry, cases_found: cases.length, case_ids: cases.map(c =\u003e c.case_id),\n    note: cases.length ? (dry ? 'Dry run: nothing was called or written.' : '') : 'The golden set has no ' + want + ' cases yet: nothing to run. Load cases with the seeder first.' });\n  return out;\n};\n",
+          "code_input": {
+            "data": {
+              "config_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_config\",\"path\":[\"records\"]}').to_json",
+              "dry_run": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"dry_run\"]}')}",
+              "golden_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_golden\",\"path\":[\"records\"]}').to_json",
+              "hi": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"match_high_cutoff\"]}')}",
+              "lo": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"match_low_cutoff\"]}')}",
+              "max_cases": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"max_cases\"]}')}",
+              "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"operation\"]}')}",
+              "run_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"run_id\"]}')}"
+            },
+            "schema": "[{\"name\": \"operation\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"operation\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"dry_run\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"dry_run\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"run_id\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"max_cases\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"max_cases\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"hi\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"hi\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"lo\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"lo\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"golden_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"golden_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"config_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"config_json\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\"}, {\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"run_id\"}, {\"name\": \"count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"count\"}, {\"name\": \"cases\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"label\": \"cases\", \"properties\": [{\"name\": \"case_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"case_id\"}, {\"name\": \"case_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"case_type\"}, {\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\"}, {\"name\": \"expected_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"expected_key\"}, {\"name\": \"is_duplicate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"is_duplicate\"}]}, {\"name\": \"summary_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary_json\"}]",
+          "name": "Plan the run"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 3,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "plan-003"
+      },
+      {
+        "as": "plan_ok",
+        "block": [
+          {
+            "as": "is_dry",
+            "block": [
+              {
+                "as": "return_dry",
+                "comment": "Returns the plan: how many cases would run.",
+                "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "http_status_code": "200",
+                  "response": {
+                    "result_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"summary_json\"]}')}"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_response",
+                "number": 6,
+                "provider": "workato_api_platform",
+                "title": null,
+                "uuid": "return-dry-006"
+              },
+              {
+                "as": "is_dry_else",
+                "block": [
+                  {
+                    "as": "is_match",
+                    "block": [
+                      {
+                        "as": "loop_m",
+                        "block": [
+                          {
+                            "as": "call_m",
+                            "comment": "Calls Match Product Gaps with the case text and (if given) the cut-offs of this run.",
+                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Match Product Gaps\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "label": "Parameters",
+                                "name": "parameters",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "args_json",
+                                    "name": "args_json",
+                                    "optional": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "data_json",
+                                    "name": "data_json",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_message",
+                                    "name": "error_message",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "flow_id": "4231293",
+                              "parameters": {
+                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_m\",\"path\":[\"args_json\"]}')}"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "call_recipe",
+                            "number": 10,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "call-m-010"
+                          },
+                          {
+                            "as": "shape_m",
+                            "comment": "Keeps the best candidate and its score. Why JavaScript: it picks the best candidate per case from a list, which needs sort and find that formulas cannot do.",
+                            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eShape the result\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "control_type": "form-schema-builder",
+                                "label": "Input fields",
+                                "name": "code_input",
+                                "optional": true,
+                                "override": true,
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "extends_schema": true,
+                                    "label": "Schema",
+                                    "name": "schema",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "label": "Data",
+                                    "name": "data",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "ok",
+                                        "name": "ok",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "data_json",
+                                        "name": "data_json",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "err",
+                                        "name": "err",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "kind",
+                                        "name": "kind",
+                                        "optional": true,
+                                        "parent": [
+                                          "code_input",
+                                          "data"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "sticky": true,
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Output",
+                                "name": "output",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "top_key",
+                                    "name": "top_key",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "top_score",
+                                    "name": "top_score",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "result_json",
+                                    "name": "result_json",
+                                    "optional": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "code": "// Reads the function result of one case and keeps what the report needs.\nexports.main = ({ok, data_json, err, kind}) =\u003e {\n  let d = null; try { d = JSON.parse(data_json || 'null'); } catch (e) { d = null; }\n  const success = String(ok) === 'true' \u0026\u0026 d !== null;\n  if (kind === 'match') return { top_key: success \u0026\u0026 d.top_candidate_key ? String(d.top_candidate_key) : '', top_score: success ? Number(d.confidence || 0) : 0, result_json: success ? JSON.stringify({ band: d.band, confidence: d.confidence, top_candidate_key: d.top_candidate_key, candidates: (d.candidates || []).slice(0, 5).map(c =\u003e ({ key: c.key, score: c.score })), fallback_to_unfiltered_used: d.fallback_to_unfiltered_used }) : JSON.stringify({ error: String(err || 'function failed') }) };\n  return { top_key: '', top_score: success \u0026\u0026 d.score !== undefined \u0026\u0026 d.score !== null ? Number(d.score) : 0, result_json: success ? JSON.stringify(d) : JSON.stringify({ error: String(err || 'function failed') }) };\n};\n",
+                              "code_input": {
+                                "data": {
+                                  "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_m\",\"path\":[\"result\",\"data_json\"]}')}",
+                                  "err": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_m\",\"path\":[\"result\",\"error_message\"]}')}",
+                                  "kind": "m",
+                                  "ok": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_m\",\"path\":[\"result\",\"success\"]}')}"
+                                },
+                                "schema": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"data_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"data_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"err\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"err\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"kind\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"kind\", \"parent\": [\"code_input\", \"data\"]}]"
+                              },
+                              "code_output_schema_json": "[{\"name\": \"top_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"top_key\"}, {\"name\": \"top_score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"label\": \"top_score\"}, {\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+                              "name": "Shape the result"
+                            },
+                            "keyword": "action",
+                            "name": "invoke_custom_js_code",
+                            "number": 11,
+                            "provider": "js_eval",
+                            "title": null,
+                            "uuid": "shape-m-011"
+                          },
+                          {
+                            "as": "write_result_m",
+                            "comment": "Stores the result of the case under the run id (a new row each run).",
+                            "description": "Create a new record in \u003cspan class=\"provider\"\u003e[PEP] Backtest results\u003c/span\u003e",
+                            "dynamicPickListSelection": {
+                              "table_id": "[PEP] Backtest results"
+                            },
+                            "extended_input_schema": [
+                              {
+                                "label": "Parameters",
+                                "name": "parameters",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "run_id",
+                                    "name": "2020be28_1c41_408f_9447_65de8ca73224",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "case_id",
+                                    "name": "97ef74c5_4535_4efd_8b35_d60b463f4ebf",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "case_type",
+                                    "name": "c50c8be0_32be_40d4_8742_9bfa7f663acb",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "top_candidate_key",
+                                    "name": "f02bfa1a_eca0_463e_b490_d3ea3e578f06",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "top_score",
+                                    "name": "27776fcf_8c6d_4dc2_8934_e81fc842ae93",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "expected_product_gap_key",
+                                    "name": "54a45e6c_ebff_4802_9c3b_c73bd20813c2",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "is_duplicate",
+                                    "name": "aac4f9b1_1832_4e4d_8da1_1ae1cde791f6",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "result_json",
+                                    "name": "135d1548_b2e4_4681_a1aa_668c89de980d",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "date_time",
+                                    "label": "run_at",
+                                    "name": "a93d7aa8_19a1_4511_a216_89b652b4fa15",
+                                    "optional": true,
+                                    "parse_output": "date_time_conversion",
+                                    "render_input": "date_time_conversion",
+                                    "type": "date_time"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "parameters": {
+                                "135d1548_b2e4_4681_a1aa_668c89de980d": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_m\",\"path\":[\"output\",\"result_json\"]}')}",
+                                "2020be28_1c41_408f_9447_65de8ca73224": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"run_id\"]}')}",
+                                "27776fcf_8c6d_4dc2_8934_e81fc842ae93": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_m\",\"path\":[\"output\",\"top_score\"]}')",
+                                "54a45e6c_ebff_4802_9c3b_c73bd20813c2": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_m\",\"path\":[\"expected_key\"]}')}",
+                                "97ef74c5_4535_4efd_8b35_d60b463f4ebf": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_m\",\"path\":[\"case_id\"]}')}",
+                                "a93d7aa8_19a1_4511_a216_89b652b4fa15": "=now",
+                                "aac4f9b1_1832_4e4d_8da1_1ae1cde791f6": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_m\",\"path\":[\"is_duplicate\"]}') == 'true')",
+                                "c50c8be0_32be_40d4_8742_9bfa7f663acb": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_m\",\"path\":[\"case_type\"]}')}",
+                                "f02bfa1a_eca0_463e_b490_d3ea3e578f06": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_m\",\"path\":[\"output\",\"top_key\"]}')}"
+                              },
+                              "table_id": "39067"
+                            },
+                            "keyword": "action",
+                            "name": "add_record",
+                            "number": 12,
+                            "provider": "workato_db_table",
+                            "title": null,
+                            "uuid": "write-result-m-012"
+                          }
+                        ],
+                        "clear_scope": "false",
+                        "comment": "For each match case.",
+                        "input": {},
+                        "keyword": "foreach",
+                        "number": 9,
+                        "repeat_mode": "simple",
+                        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"cases\"]}')}",
+                        "uuid": "loop-m-009"
+                      },
+                      {
+                        "as": "is_match_else",
+                        "block": [
+                          {
+                            "as": "loop_s",
+                            "block": [
+                              {
+                                "as": "call_s",
+                                "comment": "Calls Calculate score with the stored payload and the current configuration.",
+                                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Calculate score\u003c/span\u003e",
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Parameters",
+                                    "name": "parameters",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "args_json",
+                                        "name": "args_json",
+                                        "optional": true,
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "data_json",
+                                        "name": "data_json",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_message",
+                                        "name": "error_message",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "flow_id": "4231291",
+                                  "parameters": {
+                                    "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_s\",\"path\":[\"args_json\"]}')}"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "call_recipe",
+                                "number": 15,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "call-s-015"
+                              },
+                              {
+                                "as": "shape_s",
+                                "comment": "Keeps the score. Why JavaScript: it picks the best score per case from a list, which needs sort and find that formulas cannot do.",
+                                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eShape the result\u003c/span\u003e",
+                                "extended_input_schema": [
+                                  {
+                                    "control_type": "form-schema-builder",
+                                    "label": "Input fields",
+                                    "name": "code_input",
+                                    "optional": true,
+                                    "override": true,
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "extends_schema": true,
+                                        "label": "Schema",
+                                        "name": "schema",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "label": "Data",
+                                        "name": "data",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "ok",
+                                            "name": "ok",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "err",
+                                            "name": "err",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "kind",
+                                            "name": "kind",
+                                            "optional": true,
+                                            "parent": [
+                                              "code_input",
+                                              "data"
+                                            ],
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "sticky": true,
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Output",
+                                    "name": "output",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "top_key",
+                                        "name": "top_key",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "number",
+                                        "label": "top_score",
+                                        "name": "top_score",
+                                        "optional": true,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "result_json",
+                                        "name": "result_json",
+                                        "optional": true,
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "code": "// Reads the function result of one case and keeps what the report needs.\nexports.main = ({ok, data_json, err, kind}) =\u003e {\n  let d = null; try { d = JSON.parse(data_json || 'null'); } catch (e) { d = null; }\n  const success = String(ok) === 'true' \u0026\u0026 d !== null;\n  if (kind === 'match') return { top_key: success \u0026\u0026 d.top_candidate_key ? String(d.top_candidate_key) : '', top_score: success ? Number(d.confidence || 0) : 0, result_json: success ? JSON.stringify({ band: d.band, confidence: d.confidence, top_candidate_key: d.top_candidate_key, candidates: (d.candidates || []).slice(0, 5).map(c =\u003e ({ key: c.key, score: c.score })), fallback_to_unfiltered_used: d.fallback_to_unfiltered_used }) : JSON.stringify({ error: String(err || 'function failed') }) };\n  return { top_key: '', top_score: success \u0026\u0026 d.score !== undefined \u0026\u0026 d.score !== null ? Number(d.score) : 0, result_json: success ? JSON.stringify(d) : JSON.stringify({ error: String(err || 'function failed') }) };\n};\n",
+                                  "code_input": {
+                                    "data": {
+                                      "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_s\",\"path\":[\"result\",\"data_json\"]}')}",
+                                      "err": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_s\",\"path\":[\"result\",\"error_message\"]}')}",
+                                      "kind": "s",
+                                      "ok": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_s\",\"path\":[\"result\",\"success\"]}')}"
+                                    },
+                                    "schema": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"data_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"data_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"err\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"err\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"kind\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"kind\", \"parent\": [\"code_input\", \"data\"]}]"
+                                  },
+                                  "code_output_schema_json": "[{\"name\": \"top_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"top_key\"}, {\"name\": \"top_score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"label\": \"top_score\"}, {\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+                                  "name": "Shape the result"
+                                },
+                                "keyword": "action",
+                                "name": "invoke_custom_js_code",
+                                "number": 16,
+                                "provider": "js_eval",
+                                "title": null,
+                                "uuid": "shape-s-016"
+                              },
+                              {
+                                "as": "write_result_s",
+                                "comment": "Stores the result of the case under the run id.",
+                                "description": "Create a new record in \u003cspan class=\"provider\"\u003e[PEP] Backtest results\u003c/span\u003e",
+                                "dynamicPickListSelection": {
+                                  "table_id": "[PEP] Backtest results"
+                                },
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Parameters",
+                                    "name": "parameters",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "run_id",
+                                        "name": "2020be28_1c41_408f_9447_65de8ca73224",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "case_id",
+                                        "name": "97ef74c5_4535_4efd_8b35_d60b463f4ebf",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "case_type",
+                                        "name": "c50c8be0_32be_40d4_8742_9bfa7f663acb",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "top_candidate_key",
+                                        "name": "f02bfa1a_eca0_463e_b490_d3ea3e578f06",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "number",
+                                        "label": "top_score",
+                                        "name": "27776fcf_8c6d_4dc2_8934_e81fc842ae93",
+                                        "optional": true,
+                                        "type": "number"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "expected_product_gap_key",
+                                        "name": "54a45e6c_ebff_4802_9c3b_c73bd20813c2",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "is_duplicate",
+                                        "name": "aac4f9b1_1832_4e4d_8da1_1ae1cde791f6",
+                                        "optional": true,
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "result_json",
+                                        "name": "135d1548_b2e4_4681_a1aa_668c89de980d",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "date_time",
+                                        "label": "run_at",
+                                        "name": "a93d7aa8_19a1_4511_a216_89b652b4fa15",
+                                        "optional": true,
+                                        "parse_output": "date_time_conversion",
+                                        "render_input": "date_time_conversion",
+                                        "type": "date_time"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "parameters": {
+                                    "135d1548_b2e4_4681_a1aa_668c89de980d": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_s\",\"path\":[\"output\",\"result_json\"]}')}",
+                                    "2020be28_1c41_408f_9447_65de8ca73224": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"run_id\"]}')}",
+                                    "27776fcf_8c6d_4dc2_8934_e81fc842ae93": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_s\",\"path\":[\"output\",\"top_score\"]}')",
+                                    "54a45e6c_ebff_4802_9c3b_c73bd20813c2": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_s\",\"path\":[\"expected_key\"]}')}",
+                                    "97ef74c5_4535_4efd_8b35_d60b463f4ebf": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_s\",\"path\":[\"case_id\"]}')}",
+                                    "a93d7aa8_19a1_4511_a216_89b652b4fa15": "=now",
+                                    "aac4f9b1_1832_4e4d_8da1_1ae1cde791f6": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_s\",\"path\":[\"is_duplicate\"]}') == 'true')",
+                                    "c50c8be0_32be_40d4_8742_9bfa7f663acb": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"loop_s\",\"path\":[\"case_type\"]}')}",
+                                    "f02bfa1a_eca0_463e_b490_d3ea3e578f06": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_s\",\"path\":[\"output\",\"top_key\"]}')}"
+                                  },
+                                  "table_id": "39067"
+                                },
+                                "keyword": "action",
+                                "name": "add_record",
+                                "number": 17,
+                                "provider": "workato_db_table",
+                                "title": null,
+                                "uuid": "write-result-s-017"
+                              }
+                            ],
+                            "clear_scope": "false",
+                            "comment": "For each score case.",
+                            "input": {},
+                            "keyword": "foreach",
+                            "number": 14,
+                            "repeat_mode": "simple",
+                            "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"cases\"]}')}",
+                            "uuid": "loop-s-014"
+                          }
+                        ],
+                        "comment": "Score replay: runs Calculate score for each score case.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 13,
+                        "uuid": "is-match-else-013"
+                      }
+                    ],
+                    "comment": "Match sweep: runs Match Product Gaps for each match case.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"operation\"]}')}",
+                          "operand": "equals_to",
+                          "rhs": "match_sweep",
+                          "uuid": "is_match-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 8,
+                    "uuid": "is-match-008"
+                  },
+                  {
+                    "as": "get_results",
+                    "comment": "Reads the stored results.",
+                    "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Backtest results\u003c/span\u003e data table",
+                    "dynamicPickListSelection": {
+                      "table_id": "[PEP] Backtest results"
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Records",
+                        "name": "records",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Record ID",
+                            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "run_id",
+                            "name": "2020be28_1c41_408f_9447_65de8ca73224",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "case_id",
+                            "name": "97ef74c5_4535_4efd_8b35_d60b463f4ebf",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "case_type",
+                            "name": "c50c8be0_32be_40d4_8742_9bfa7f663acb",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "top_candidate_key",
+                            "name": "f02bfa1a_eca0_463e_b490_d3ea3e578f06",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "top_score",
+                            "name": "27776fcf_8c6d_4dc2_8934_e81fc842ae93",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "expected_product_gap_key",
+                            "name": "54a45e6c_ebff_4802_9c3b_c73bd20813c2",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "is_duplicate",
+                            "name": "aac4f9b1_1832_4e4d_8da1_1ae1cde791f6",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "result_json",
+                            "name": "135d1548_b2e4_4681_a1aa_668c89de980d",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "date_time",
+                            "label": "run_at",
+                            "name": "a93d7aa8_19a1_4511_a216_89b652b4fa15",
+                            "optional": true,
+                            "parse_output": "date_time_conversion",
+                            "render_input": "date_time_conversion",
+                            "type": "date_time"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "Continuation token",
+                        "name": "continuation_token",
+                        "type": "string"
+                      }
+                    ],
+                    "input": {
+                      "table_id": "39067"
+                    },
+                    "keyword": "action",
+                    "name": "get_records",
+                    "number": 18,
+                    "provider": "workato_db_table",
+                    "title": null,
+                    "uuid": "get-results-018"
+                  },
+                  {
+                    "as": "summarize",
+                    "comment": "Builds the report: for match_sweep a table of cut-offs with found, missed and wrong duplicates, precision and recall; a warning if every best score is 1.0. Why JavaScript: it computes precision, recall and the confusion counts over all cases, which needs grouping and counting that formulas cannot do.",
+                    "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the report\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "control_type": "form-schema-builder",
+                        "label": "Input fields",
+                        "name": "code_input",
+                        "optional": true,
+                        "override": true,
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "extends_schema": true,
+                            "label": "Schema",
+                            "name": "schema",
+                            "type": "string"
+                          },
+                          {
+                            "label": "Data",
+                            "name": "data",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "operation",
+                                "name": "operation",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "run_id",
+                                "name": "run_id",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "results_json",
+                                "name": "results_json",
+                                "optional": true,
+                                "parent": [
+                                  "code_input",
+                                  "data"
+                                ],
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "sticky": true,
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Output",
+                        "name": "output",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "summary_json",
+                            "name": "summary_json",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "code": "// Builds the report of the run from the stored results: for match_sweep it tries a range of confidence cut-offs and shows, for each, how many known duplicates were found and how many wrong ones were reported.\nexports.main = ({operation, run_id, results_json}) =\u003e {\n  const KEY = {\"run_id\": \"2020be28_1c41_408f_9447_65de8ca73224\", \"case_id\": \"97ef74c5_4535_4efd_8b35_d60b463f4ebf\", \"top_candidate_key\": \"f02bfa1a_eca0_463e_b490_d3ea3e578f06\", \"top_score\": \"27776fcf_8c6d_4dc2_8934_e81fc842ae93\", \"expected\": \"54a45e6c_ebff_4802_9c3b_c73bd20813c2\", \"is_duplicate\": \"aac4f9b1_1832_4e4d_8da1_1ae1cde791f6\"};\n  let rows = []; try { rows = JSON.parse(results_json || '[]'); } catch (e) { rows = []; }\n  const s = (x) =\u003e (x === undefined || x === null) ? '' : String(x);\n  const mine = rows.filter(r =\u003e s(r[KEY.run_id]) === s(run_id)).map(r =\u003e ({ id: s(r[KEY.case_id]), top: s(r[KEY.top_candidate_key]), score: Number(r[KEY.top_score] || 0), exp: s(r[KEY.expected]), dup: r[KEY.is_duplicate] === true || s(r[KEY.is_duplicate]) === 'true' }));\n  const out = { ok: true, operation: operation, run_id: run_id, cases_run: mine.length };\n  if (operation === 'match_sweep') {\n    const grid = [];\n    for (let c = 0.3; c \u003c= 1.0001; c += 0.05) {\n      const cut = Math.round(c * 100) / 100; let tp = 0, fp = 0, fn = 0, tn = 0;\n      mine.forEach(m =\u003e { const pred = m.score \u003e= cut \u0026\u0026 m.top !== ''; const right = pred \u0026\u0026 m.dup \u0026\u0026 m.top === m.exp;\n        if (m.dup) { if (right) tp++; else fn++; if (pred \u0026\u0026 !right) fp++; } else { if (pred) fp++; else tn++; } });\n      grid.push({ cutoff: cut, found_duplicates: tp, missed_duplicates: fn, wrong_reports: fp, correct_no_match: tn, precision: tp + fp ? Math.round(tp / (tp + fp) * 100) / 100 : null, recall: tp + fn ? Math.round(tp / (tp + fn) * 100) / 100 : null });\n    }\n    out.sweep = grid;\n    out.cases_with_top_score_exactly_1 = mine.filter(m =\u003e m.score \u003e= 1).length;\n    out.warning = mine.length \u0026\u0026 out.cases_with_top_score_exactly_1 === mine.length ? 'every best score is 1.0: the knowledge base score may be relative, not an absolute confidence; read the cut-offs with care' : '';\n  } else { out.scores = mine.map(m =\u003e ({ case_id: m.id, score: m.score })); }\n  return { summary_json: JSON.stringify(out) };\n};\n",
+                      "code_input": {
+                        "data": {
+                          "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"operation\"]}')}",
+                          "results_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_results\",\"path\":[\"records\"]}').to_json",
+                          "run_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"run_id\"]}')}"
+                        },
+                        "schema": "[{\"name\": \"operation\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"operation\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"run_id\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"results_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"results_json\", \"parent\": [\"code_input\", \"data\"]}]"
+                      },
+                      "code_output_schema_json": "[{\"name\": \"summary_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary_json\"}]",
+                      "name": "Build the report"
+                    },
+                    "keyword": "action",
+                    "name": "invoke_custom_js_code",
+                    "number": 19,
+                    "provider": "js_eval",
+                    "title": null,
+                    "uuid": "summarize-019"
+                  },
+                  {
+                    "as": "return_report",
+                    "comment": "Returns the report.",
+                    "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "change_on_blur": true,
+                        "control_type": "select",
+                        "extends_schema": true,
+                        "label": "Response",
+                        "name": "http_status_code",
+                        "pick_list": [
+                          [
+                            "Success",
+                            "200"
+                          ],
+                          [
+                            "Bad Request",
+                            "400"
+                          ],
+                          [
+                            "Server Error",
+                            "500"
+                          ]
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "Response body",
+                        "name": "response",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "result_json",
+                            "name": "result_json",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "change_on_blur": true,
+                        "control_type": "select",
+                        "extends_schema": true,
+                        "label": "Response",
+                        "name": "http_status_code",
+                        "pick_list": [
+                          [
+                            "Success",
+                            "200"
+                          ],
+                          [
+                            "Bad Request",
+                            "400"
+                          ],
+                          [
+                            "Server Error",
+                            "500"
+                          ]
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "Response body",
+                        "name": "response",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "result_json",
+                            "name": "result_json",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "http_status_code": "200",
+                      "response": {
+                        "result_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"summarize\",\"path\":[\"output\",\"summary_json\"]}')}"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_response",
+                    "number": 20,
+                    "provider": "workato_api_platform",
+                    "title": null,
+                    "uuid": "return-report-020"
+                  }
+                ],
+                "comment": "A real run: call the function for each case and store the result.",
+                "input": {},
+                "keyword": "else",
+                "number": 7,
+                "uuid": "is-dry-else-007"
+              }
+            ],
+            "comment": "A dry run only reports the plan.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"dry_run\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "true",
+                  "uuid": "is_dry-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 5,
+            "uuid": "is-dry-005"
+          },
+          {
+            "as": "plan_ok_else",
+            "block": [
+              {
+                "as": "return_rejected",
+                "comment": "Returns 400 with the reason.",
+                "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eBad Request\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "http_status_code": "400",
+                  "response": {
+                    "result_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"summary_json\"]}')}"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_response",
+                "number": 22,
+                "provider": "workato_api_platform",
+                "title": null,
+                "uuid": "return-rejected-022"
+              }
+            ],
+            "comment": "The request or a case is not valid.",
+            "input": {},
+            "keyword": "else",
+            "number": 21,
+            "uuid": "plan-ok-else-021"
+          }
+        ],
+        "comment": "Stops with a 400 when the request or a case is not valid.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan\",\"path\":[\"output\",\"ok\"]}')}",
+              "operand": "equals_to",
+              "rhs": "true",
+              "uuid": "plan_ok-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 4,
+        "uuid": "plan-ok-004"
+      }
+    ],
+    "comment": "API endpoint, called by hand with curl. operation = match_sweep or score_replay; dry_run=true only plans; run_id names the run; max_cases limits the number of cases; match_high_cutoff and match_low_cutoff try other cut-offs for this run only.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Request",
+        "name": "request",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "operation",
+            "name": "operation",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "dry_run",
+            "name": "dry_run",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "run_id",
+            "name": "run_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "max_cases",
+            "name": "max_cases",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "match_high_cutoff",
+            "name": "match_high_cutoff",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "match_low_cutoff",
+            "name": "match_low_cutoff",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "request": {
+        "content_type": "json"
+      },
+      "response": {
+        "content_type": "json",
+        "responses": [
+          {
+            "http_status_code": "200",
+            "name": "Success"
+          },
+          {
+            "http_status_code": "400",
+            "name": "Bad Request"
+          },
+          {
+            "http_status_code": "500",
+            "name": "Server Error"
+          }
+        ]
+      }
+    },
+    "keyword": "trigger",
+    "name": "receive_request",
+    "number": 0,
+    "provider": "workato_api_platform",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_api_platform",
+      "provider": "workato_api_platform",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node m_backtest). Called by hand on an API endpoint with curl. operation=match_sweep runs Match Product Gaps on every match case of '[PEP] Backtest golden set' and stores the best candidate and score in '[PEP] Backtest results' under a run id; the report then shows, for a range of confidence cut-offs, how many known duplicates were found, missed and wrongly reported, with precision and recall, so the HIGH and MEDIUM cut-offs can be chosen from evidence (a warning appears if every best score is 1.0, because knowledge base scores may be relative). operation=score_replay runs Calculate score on every score case with the current configuration. dry_run=true only reports which cases would run, calls nothing and writes nothing. It reads the knowledge base and the golden set and writes only to the results table: nothing goes to Jira or Salesforce. An empty golden set gives no cases. It has not been run with real cases: it waits for the golden set.",
+  "name": "[PEP] ENGINE | Backtest runner",
+  "private": false,
+  "version": 3
+}

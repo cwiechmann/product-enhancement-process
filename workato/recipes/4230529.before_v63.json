@@ -1,0 +1,807 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "build_event_id",
+            "comment": "Builds the deterministic event id (hash of event_type + dedupe_key, or of the full content when no dedupe_key is given). Same logical event gives the same id, so the next step upserts instead of duplicating.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild deterministic event id\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "event_type",
+                        "name": "event_type",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "opp_gap_key",
+                        "name": "opp_gap_key",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "product_gap_key",
+                        "name": "product_gap_key",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "dedupe_key",
+                        "name": "dedupe_key",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "actor_type",
+                        "name": "actor_type",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "match_band",
+                        "name": "match_band",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "candidate_keys",
+                        "name": "candidate_keys",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "agent_top_candidate",
+                        "name": "agent_top_candidate",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "submitter_pick",
+                        "name": "submitter_pick",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision",
+                        "name": "decision",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "reason",
+                        "name": "reason",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "score",
+                        "name": "score",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "weighted_revenue",
+                        "name": "weighted_revenue",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "config_version",
+                        "name": "config_version",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "payload",
+                        "name": "payload",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "calc_run_id",
+                        "name": "calc_run_id",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "event_id",
+                    "name": "event_id",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Deterministic event id: same logical event (event_type + dedupe_key, or the full content when no dedupe_key) =\u003e same id =\u003e upsert, never a duplicate.\nconst crypto = require('crypto');\nexports.main = (i) =\u003e {\n  const n = (v) =\u003e (v === undefined || v === null) ? '' : String(v);\n  const basis = n(i.dedupe_key) !== ''\n    ? [i.event_type, i.dedupe_key]\n    : [i.event_type, i.opp_gap_key, i.product_gap_key, i.actor_type, i.decision, i.reason, i.score, i.weighted_revenue, i.config_version, i.payload, i.calc_run_id];\n  const h = crypto.createHash('sha256').update(basis.map(n).join('|')).digest('hex').slice(0, 40);\n  return { event_id: 'evt-' + h };\n};\n",
+              "code_input": {
+                "data": {
+                  "actor_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"actor_type\"]}')}",
+                  "agent_top_candidate": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}')}",
+                  "calc_run_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_run_id\"]}')}",
+                  "candidate_keys": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"candidate_keys\"]}')}",
+                  "config_version": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config_version\"]}')}",
+                  "decision": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}')}",
+                  "dedupe_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"dedupe_key\"]}')}",
+                  "event_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"event_type\"]}')}",
+                  "match_band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}')}",
+                  "opp_gap_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}')}",
+                  "payload": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"payload\"]}')}",
+                  "product_gap_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}')}",
+                  "reason": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"reason\"]}')}",
+                  "score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}')}",
+                  "submitter_pick": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}')}",
+                  "weighted_revenue": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"weighted_revenue\"]}')}"
+                },
+                "schema": "[{\"name\": \"event_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"event_type\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opp_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opp_gap_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"product_gap_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"dedupe_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"dedupe_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"actor_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"actor_type\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"match_band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"match_band\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"candidate_keys\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"candidate_keys\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"agent_top_candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"agent_top_candidate\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"submitter_pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"submitter_pick\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"decision\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"reason\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"score\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"score\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"weighted_revenue\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"weighted_revenue\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"config_version\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"config_version\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"payload\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"payload\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"calc_run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"calc_run_id\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"event_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"event_id\"}]",
+              "name": "Build deterministic event id"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "build-event-id-002"
+          },
+          {
+            "as": "upsert_event",
+            "comment": "Upserts the event row in [PEP] Event log keyed by event_id. Empty optional fields are skipped; number fields are converted from text; timestamp is occurred_at or now.",
+            "description": "Upsert \u003cspan class=\"provider\"\u003erecord\u003c/span\u003e in \u003cspan class=\"provider\"\u003e[PEP] Event log\u003c/span\u003e",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Event log"
+            },
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "event_id",
+                    "name": "7c236aec_623e_4698_afa2_c99400e9430b",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "date_time",
+                    "label": "timestamp",
+                    "name": "efe65abd_72b5_4e54_9758_e3c6c0707aab",
+                    "optional": true,
+                    "parse_output": "date_time_conversion",
+                    "render_input": "date_time_conversion",
+                    "type": "date_time"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "event_type",
+                    "name": "0ff43f3f_bcf2_4e65_8d2f_1918382925db",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opp_gap_key",
+                    "name": "60552592_d75a_4442_a7a1_c8de11a48a2a",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_gap_key",
+                    "name": "ddf119a1_2d43_484b_aa14_af87506ce8be",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "actor_type",
+                    "name": "c15f065c_8206_4e60_8643_585aae6c8936",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "match_band",
+                    "name": "fad7c5c4_3a82_45bc_af34_dadff9f30f1a",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "candidate_keys",
+                    "name": "5d861e3d_3d7b_484f_8e29_8a5697cea1d1",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "agent_top_candidate",
+                    "name": "d2569605_6029_411e_a3bf_d41b5e2c7ac5",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter_pick",
+                    "name": "aa12ffee_96d8_4c70_a5b4_ecd7350472f3",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "d553b790_2bd9_4b9a_b595_7cc13e92df4e",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "reason",
+                    "name": "732f2d95_9f5d_4d8d_ad43_516e5f6cfed9",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "payload",
+                    "name": "eb2b29df_3220_4de9_b969_6c5e687c7dc0",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "calc_run_id",
+                    "name": "1978698a_95ff_420a_bc0f_6d65b5d2b053",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "f493f01f_47a4_4c5f_b4b2_1a756bf1d6fd",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "weighted_revenue",
+                    "name": "31c0695e_d3d6_43ef_939c_6a046fb742cb",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "config_version",
+                    "name": "c85a0e0d_7875_441a_b770_ad101ac4ccf1",
+                    "optional": true,
+                    "type": "integer"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "parameters": {
+                "0ff43f3f_bcf2_4e65_8d2f_1918382925db": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"event_type\"]}')}",
+                "1978698a_95ff_420a_bc0f_6d65b5d2b053": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_run_id\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_run_id\"]}') : skip",
+                "31c0695e_d3d6_43ef_939c_6a046fb742cb": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"weighted_revenue\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"weighted_revenue\"]}').to_f : skip",
+                "5d861e3d_3d7b_484f_8e29_8a5697cea1d1": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"candidate_keys\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"candidate_keys\"]}') : skip",
+                "60552592_d75a_4442_a7a1_c8de11a48a2a": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}') : skip",
+                "732f2d95_9f5d_4d8d_ad43_516e5f6cfed9": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"reason\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"reason\"]}') : skip",
+                "7c236aec_623e_4698_afa2_c99400e9430b": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event_id\",\"path\":[\"output\",\"event_id\"]}')}",
+                "aa12ffee_96d8_4c70_a5b4_ecd7350472f3": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}') : skip",
+                "c15f065c_8206_4e60_8643_585aae6c8936": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"actor_type\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"actor_type\"]}') : skip",
+                "c85a0e0d_7875_441a_b770_ad101ac4ccf1": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config_version\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config_version\"]}').to_i : skip",
+                "d2569605_6029_411e_a3bf_d41b5e2c7ac5": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}') : skip",
+                "d553b790_2bd9_4b9a_b595_7cc13e92df4e": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}') : skip",
+                "ddf119a1_2d43_484b_aa14_af87506ce8be": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}') : skip",
+                "eb2b29df_3220_4de9_b969_6c5e687c7dc0": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"payload\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"payload\"]}') : skip",
+                "efe65abd_72b5_4e54_9758_e3c6c0707aab": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"occurred_at\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"occurred_at\"]}').to_time : now",
+                "f493f01f_47a4_4c5f_b4b2_1a756bf1d6fd": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}').to_f : skip",
+                "fad7c5c4_3a82_45bc_af34_dadff9f30f1a": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}') : skip"
+              },
+              "primary_field_id": "7c236aec-623e-4698-afa2-c99400e9430b",
+              "table_id": "39025"
+            },
+            "keyword": "action",
+            "name": "upsert_record",
+            "number": 3,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "upsert-event-003"
+          },
+          {
+            "as": "return_ok",
+            "comment": "Returns success=true, the event id and whether a new row was created (false means an existing event was updated).",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "event_id",
+                    "name": "event_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "created",
+                    "name": "created",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "event_id",
+                    "name": "event_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "created",
+                    "name": "created",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "created": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"upsert_event\",\"path\":[\"created\"]}')",
+                "error_message": "=null",
+                "event_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_event_id\",\"path\":[\"output\",\"event_id\"]}')}",
+                "success": "true"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 4,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-ok-004"
+          },
+          {
+            "as": "log_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message so the caller can log and retry; never throws into the caller.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "event_id",
+                        "name": "event_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "created",
+                        "name": "created",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "event_id",
+                        "name": "event_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "created",
+                        "name": "created",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "created": "false",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"log_try_catch\",\"path\":[\"message\"]}')}",
+                    "event_id": "=null",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 6,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-006"
+              }
+            ],
+            "comment": "Catches any error from the steps above; no retry here, the caller decides.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 5,
+            "provider": null,
+            "uuid": "log-try-catch-005"
+          }
+        ],
+        "comment": "Wrap the write so that a failure is returned to the caller as a result instead of failing the caller.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. The caller passes the event fields as text; only event_type is required. dedupe_key makes retries idempotent.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "event_type",
+            "name": "event_type",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "opp_gap_key",
+            "name": "opp_gap_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "product_gap_key",
+            "name": "product_gap_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "dedupe_key",
+            "name": "dedupe_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "actor_type",
+            "name": "actor_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "match_band",
+            "name": "match_band",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "candidate_keys",
+            "name": "candidate_keys",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "agent_top_candidate",
+            "name": "agent_top_candidate",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "submitter_pick",
+            "name": "submitter_pick",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision",
+            "name": "decision",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "reason",
+            "name": "reason",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "score",
+            "name": "score",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "weighted_revenue",
+            "name": "weighted_revenue",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "config_version",
+            "name": "config_version",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "payload",
+            "name": "payload",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "calc_run_id",
+            "name": "calc_run_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "occurred_at",
+            "name": "occurred_at",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"event_type\", \"label\": \"event_type\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"opp_gap_key\", \"label\": \"opp_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"product_gap_key\", \"label\": \"product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"dedupe_key\", \"label\": \"dedupe_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"actor_type\", \"label\": \"actor_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"match_band\", \"label\": \"match_band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"candidate_keys\", \"label\": \"candidate_keys\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"agent_top_candidate\", \"label\": \"agent_top_candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"submitter_pick\", \"label\": \"submitter_pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision\", \"label\": \"decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"reason\", \"label\": \"reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"weighted_revenue\", \"label\": \"weighted_revenue\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"config_version\", \"label\": \"config_version\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"payload\", \"label\": \"payload\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"calc_run_id\", \"label\": \"calc_run_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"occurred_at\", \"label\": \"occurred_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"event_id\", \"label\": \"event_id\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"created\", \"label\": \"created\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_log_fn). The single writer for the PEP event log. Other recipes call this function to record a decision or change (submission, match, ambassador decision, recalculation, qualification, release, config change) so the KPIs can be built later. Triggered only by a call from another recipe. Reads nothing. Writes one row to the data table '[PEP] Event log' by upsert: the event id is a hash of the event type plus the caller's dedupe key (or of the whole content if no dedupe key), so a retry updates the same row instead of adding a duplicate. It never raises an error into the caller: on failure it returns success=false with the error text, and the caller's error handler decides about a retry.",
+  "name": "[PEP] FUNC | Log event (idempotent upsert)",
+  "private": false,
+  "version": 3
+}

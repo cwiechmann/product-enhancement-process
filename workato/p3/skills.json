@@ -1,0 +1,17 @@
+[
+ {
+  "handle": "skl-AccQNFtz-MGCYFR-CE",
+  "name": "Get opportunity details",
+  "recipe_id": 4231423
+ },
+ {
+  "handle": "skl-AccQNGKG-oMf68F-CE",
+  "name": "Search matching Product Gaps",
+  "recipe_id": 4231424
+ },
+ {
+  "handle": "skl-AccQNGhw-6WK9ap-CE",
+  "name": "Submit Opp-Gap",
+  "recipe_id": 4231425
+ }
+]

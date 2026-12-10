@@ -1,0 +1,574 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_match",
+        "comment": "Calls the function Match Product Gaps (knowledge base search, cut-offs from the configuration).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Match Product Gaps\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "summary",
+                "name": "summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "gap_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "product_area",
+                "name": "product_area",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "capability_type",
+                "name": "capability_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_high_cutoff",
+                "name": "match_high_cutoff",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_low_cutoff",
+                "name": "match_low_cutoff",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "label": "exclude_keys",
+                "name": "exclude_keys",
+                "of": "string",
+                "optional": true,
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "band",
+                "name": "band",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "confidence",
+                "name": "confidence",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "top_candidate_key",
+                "name": "top_candidate_key",
+                "type": "string"
+              },
+              {
+                "label": "candidates",
+                "name": "candidates",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "title",
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "product_area",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "capability_type",
+                    "name": "capability_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "matching_text",
+                    "name": "matching_text",
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "filter_used",
+                "name": "filter_used",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "fallback_to_unfiltered_used",
+                "name": "fallback_to_unfiltered_used",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "number",
+                "label": "cutoff_high",
+                "name": "cutoff_high",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "cutoff_low",
+                "name": "cutoff_low",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "proposed_severity",
+                "name": "proposed_severity",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "proposed_gap_type",
+                "name": "proposed_gap_type",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "proposed_summary_for_new_gap",
+                "name": "proposed_summary_for_new_gap",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231293",
+          "parameters": {
+            "capability_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"capabilityType\"]}')}",
+            "description": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}')}",
+            "gap_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gapType\"]}')}",
+            "product_area": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"productArea\"]}')}",
+            "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-match-001"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the band, the candidates and what to say.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "HIGH, MEDIUM or LOW",
+                "label": "Band",
+                "name": "band",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "best score",
+                "label": "Confidence",
+                "name": "confidence",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Top candidate",
+                "name": "topCandidateKey",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "hint": "List: key, summary, status, decision, score, matchingText. Show the matching text, not the score. Pass this list unchanged to Submit Opp-Gap.",
+                "label": "Candidates",
+                "name": "candidates",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "matchingText",
+                    "name": "matchingText",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "hint": "What to tell the person.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "HIGH, MEDIUM or LOW",
+                "label": "Band",
+                "name": "band",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "best score",
+                "label": "Confidence",
+                "name": "confidence",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Top candidate",
+                "name": "topCandidateKey",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "hint": "List: key, summary, status, decision, score, matchingText. Show the matching text, not the score. Pass this list unchanged to Submit Opp-Gap.",
+                "label": "Candidates",
+                "name": "candidates",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "matchingText",
+                    "name": "matchingText",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "hint": "What to tell the person.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"band\"]}')}",
+            "candidates": {
+              "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\"]}')}",
+              "decision": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"decision\"]}')}",
+              "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"key\"]}')}",
+              "matchingText": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"matching_text\"]}')}",
+              "score": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"score\"]}')",
+              "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"status\"]}')}",
+              "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"candidates\",{\"path_element_type\":\"current_item\"},\"title\"]}')}"
+            },
+            "confidence": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"success\"]}') == true) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"confidence\"]}') : nil)",
+            "message": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"success\"]}') == true) ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"band\"]}') == 'HIGH' ? 'Strong match: it will be attached to ' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"top_candidate_key\"]}').to_s + ' without asking; tell the person.' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"band\"]}') == 'MEDIUM' ? 'Possible matches: show them with the matching text and ask which fits; the choice is a proposal for an ambassador.' : 'No close match: say that an ambassador will decide whether to create a new Product Gap.')) : 'The search failed: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"error_code\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"error_code\"]}').to_s : 'no answer') + '. Tell the person and continue without a match (the Opp-Gap goes to review).')",
+            "topCandidateKey": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"top_candidate_key\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 2,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-003"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills the parameters from the conversation.",
+    "description": "Start \u003cspan class=\"provider\"\u003eSearch matching Product Gaps\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "The missing capability in one plain sentence, no customer names.",
+            "label": "Summary",
+            "name": "summary",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "More detail in plain words, no customer names or deal details.",
+            "label": "Description",
+            "name": "description",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL",
+            "label": "Gap type",
+            "name": "gapType",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "Optional",
+            "label": "Product area",
+            "name": "productArea",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "hint": "Optional",
+            "label": "Capability type",
+            "name": "capabilityType",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nFinds existing Product Gaps that match a described missing capability and returns a confidence band (HIGH, MEDIUM, LOW), the best candidates with their matching text and their status. Read only: it never attaches anything.\n\nWHEN TO USE\n- After the person described the missing capability in plain words.\n- Before submitting an Opp-Gap.\n\nWHEN NOT TO USE\n- To create or attach an Opp-Gap (Submit Opp-Gap does that).\n- Do not include customer names or deal details in the text.",
+      "parameters_schema_json": "[{\"name\": \"summary\", \"label\": \"Summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The missing capability in one plain sentence, no customer names.\"}, {\"name\": \"description\", \"label\": \"Description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"More detail in plain words, no customer names or deal details.\"}, {\"name\": \"gapType\", \"label\": \"Gap type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"NEW_LOGO, EXPANSION, CHURN_RISK or LOST_DEAL\"}, {\"name\": \"productArea\", \"label\": \"Product area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Optional\"}, {\"name\": \"capabilityType\", \"label\": \"Capability type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Optional\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"band\", \"label\": \"Band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"HIGH, MEDIUM or LOW\"}, {\"name\": \"confidence\", \"label\": \"Confidence\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"best score\"}, {\"name\": \"topCandidateKey\", \"label\": \"Top candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"candidates\", \"label\": \"Candidates\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"summary\", \"label\": \"summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision\", \"label\": \"decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"matchingText\", \"label\": \"matchingText\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}], \"hint\": \"List: key, summary, status, decision, score, matchingText. Show the matching text, not the score. Pass this list unchanged to Submit Opp-Gap.\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"What to tell the person.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nFinds existing Product Gaps that match a described missing capability and returns a confidence band (HIGH, MEDIUM, LOW), the best candidates with their matching text and their status. Read only: it never attaches anything.\n\nWHEN TO USE\n- After the person described the missing capability in plain words.\n- Before submitting an Opp-Gap.\n\nWHEN NOT TO USE\n- To create or attach an Opp-Gap (Submit Opp-Gap does that).\n- Do not include customer names or deal details in the text.",
+  "name": "Search matching Product Gaps",
+  "private": false,
+  "version": 4
+}

@@ -1,0 +1,539 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_sf",
+        "comment": "Reads the opportunity facts through the typed function Get opportunity facts (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get opportunity facts\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "found",
+                "name": "found",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr",
+                "name": "arr",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "stage",
+                "name": "stage",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "stage_probability",
+                "name": "stage_probability",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "close_date",
+                "name": "close_date",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_type",
+                "name": "opportunity_type",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_closed",
+                "name": "is_closed",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_won",
+                "name": "is_won",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231497",
+          "parameters": {
+            "opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call_sf-001"
+      },
+      {
+        "as": "call_account",
+        "comment": "Reads the account facts (annual ARR and flagship flag) through the typed function Get account facts (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get account facts\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "found",
+                "name": "found",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "account_annual_arr",
+                "name": "account_annual_arr",
+                "type": "number"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "flagship",
+                "name": "flagship",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231499",
+          "parameters": {
+            "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"account_id\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call_account-001"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the opportunity facts and the account object, or a message.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true when the opportunity exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Opportunity id",
+                "name": "opportunityId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "ARR of the opportunity from Salesforce. Show it, never ask the person for it.",
+                "label": "ARR",
+                "name": "arr",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "hint": "The account of the opportunity.",
+                "label": "Account",
+                "name": "account",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Account id",
+                    "name": "accountId",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "Annual ARR of the account from Salesforce. Show it, never ask the person for it.",
+                    "label": "Account annual ARR",
+                    "name": "annualArr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "hint": "true or false",
+                    "label": "Flagship account",
+                    "name": "isFlagship",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Stage",
+                "name": "stage",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "0 to 1",
+                "label": "Probability",
+                "name": "probability",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Close date",
+                "name": "closeDate",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "for example Renewal with Churn",
+                "label": "Opportunity type",
+                "name": "opportunityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the opportunity was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true when the opportunity exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Opportunity id",
+                "name": "opportunityId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "ARR of the opportunity from Salesforce. Show it, never ask the person for it.",
+                "label": "ARR",
+                "name": "arr",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "hint": "The account of the opportunity.",
+                "label": "Account",
+                "name": "account",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Account id",
+                    "name": "accountId",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "Annual ARR of the account from Salesforce. Show it, never ask the person for it.",
+                    "label": "Account annual ARR",
+                    "name": "annualArr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "hint": "true or false",
+                    "label": "Flagship account",
+                    "name": "isFlagship",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Stage",
+                "name": "stage",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "0 to 1",
+                "label": "Probability",
+                "name": "probability",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Close date",
+                "name": "closeDate",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "for example Renewal with Churn",
+                "label": "Opportunity type",
+                "name": "opportunityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the opportunity was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "account": {
+              "accountId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"account_id\"]}')}",
+              "annualArr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_account\",\"path\":[\"result\",\"account_annual_arr\"]}') : nil)",
+              "isFlagship": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_account\",\"path\":[\"result\",\"flagship\"]}') : nil)"
+            },
+            "arr": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"arr\"]}') : nil)",
+            "closeDate": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"close_date\"]}')}",
+            "found": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true)",
+            "message": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true) ? 'Opportunity found.' : 'No opportunity with this id exists. Ask the person for the correct opportunity id (15 or 18 characters).') : 'The opportunity could not be checked: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s : 'Salesforce did not answer'))",
+            "opportunityId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"opportunity_id\"]}')}",
+            "opportunityType": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"opportunity_type\"]}')}",
+            "probability": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_code\"]}').to_s == '') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"found\"]}') == true) ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"stage_probability\"]}') : nil)",
+            "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"stage\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 3,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-003"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills the parameters from the conversation.",
+    "description": "Start \u003cspan class=\"provider\"\u003eGet opportunity details\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "The opportunityId of the chosen match from Find opportunities. Never ask the person for it. Only the id is sent to Salesforce.",
+            "label": "Opportunity id",
+            "name": "opportunityId",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nChecks that a Salesforce opportunity exists and returns its ARR, stage, probability, close date, account, flagship flag and type. Read only.\n\nWHEN TO USE\n- After Find opportunities: the opportunity id comes from Find opportunities (the chosen match) and is passed internally. The person never types or sees an id.\n- Before submitting an Opp-Gap, to check the opportunity exists.\n\nWHEN NOT TO USE\n- Never ask the person for an opportunity id: use Find opportunities with the name.\n- To change anything in Salesforce.\n- To ask the person for revenue: the revenue always comes from Salesforce.",
+      "parameters_schema_json": "[{\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"The opportunityId of the chosen match from Find opportunities. Never ask the person for it. Only the id is sent to Salesforce.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"found\", \"label\": \"Found\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"hint\": \"true when the opportunity exists\"}, {\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"arr\", \"label\": \"ARR\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"ARR of the opportunity from Salesforce. Show it, never ask the person for it.\"}, {\"name\": \"account\", \"label\": \"Account\", \"type\": \"object\", \"optional\": true, \"properties\": [{\"name\": \"accountId\", \"label\": \"Account id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"annualArr\", \"label\": \"Account annual ARR\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"Annual ARR of the account from Salesforce. Show it, never ask the person for it.\"}, {\"name\": \"isFlagship\", \"label\": \"Flagship account\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"hint\": \"true or false\"}], \"hint\": \"The account of the opportunity.\"}, {\"name\": \"stage\", \"label\": \"Stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"probability\", \"label\": \"Probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"0 to 1\"}, {\"name\": \"closeDate\", \"label\": \"Close date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"opportunityType\", \"label\": \"Opportunity type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"for example Renewal with Churn\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Say this to the person if the opportunity was not found.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nChecks that a Salesforce opportunity exists and returns its ARR, stage, probability, close date, account, flagship flag and type. Read only.\n\nWHEN TO USE\n- After Find opportunities: the opportunity id comes from Find opportunities (the chosen match) and is passed internally. The person never types or sees an id.\n- Before submitting an Opp-Gap, to check the opportunity exists.\n\nWHEN NOT TO USE\n- Never ask the person for an opportunity id: use Find opportunities with the name.\n- To change anything in Salesforce.\n- To ask the person for revenue: the revenue always comes from Salesforce.",
+  "name": "Get opportunity details",
+  "private": false,
+  "version": 7
+}

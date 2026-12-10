@@ -1,0 +1,1366 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "input_ok",
+            "block": [
+              {
+                "as": "not_self",
+                "block": [
+                  {
+                    "as": "child_row",
+                    "comment": "MOCK Jira: reads the Opp-Gap row (Field name to value). Read only.",
+                    "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                    "dynamicPickListSelection": {
+                      "table_id": "[PEP] Mock Jira issues"
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Records",
+                        "name": "records",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Record ID",
+                            "name": "Record ID",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_type",
+                            "name": "issue_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "previous_status",
+                            "name": "previous_status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "parent_key",
+                            "name": "parent_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "summary",
+                            "name": "summary",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "description",
+                            "name": "description",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "fields",
+                            "name": "fields",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "comments",
+                            "name": "comments",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "date_time",
+                            "label": "created_at",
+                            "name": "created_at",
+                            "optional": true,
+                            "parse_output": "date_time_conversion",
+                            "render_input": "date_time_conversion",
+                            "type": "date_time"
+                          },
+                          {
+                            "control_type": "date_time",
+                            "label": "updated_at",
+                            "name": "updated_at",
+                            "optional": true,
+                            "parse_output": "date_time_conversion",
+                            "render_input": "date_time_conversion",
+                            "type": "date_time"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "gap_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "account_id",
+                            "name": "account_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity",
+                            "name": "severity",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "stage_probability",
+                            "name": "stage_probability",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "flagship",
+                            "name": "flagship",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "security_compliance_confirmed",
+                            "name": "security_compliance_confirmed",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "auto_attached",
+                            "name": "auto_attached",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "product_area",
+                            "name": "product_area",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "capability_type",
+                            "name": "capability_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision",
+                            "name": "decision",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision_reason",
+                            "name": "decision_reason",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ai_summary",
+                            "name": "ai_summary",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "idempotency_key",
+                            "name": "idempotency_key",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "Continuation token",
+                        "name": "continuation_token",
+                        "type": "string"
+                      }
+                    ],
+                    "input": {
+                      "filters": [
+                        {
+                          "field_id": "87b6bb5e-a477-47a4-8d6f-e7f066434182",
+                          "op_default": "eq",
+                          "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}').to_s.strip)"
+                        }
+                      ],
+                      "limit": "1",
+                      "order_direction": "asc",
+                      "output_format": "field_name_to_value",
+                      "table_id": "39053"
+                    },
+                    "keyword": "action",
+                    "name": "get_records",
+                    "number": 4,
+                    "provider": "workato_db_table",
+                    "title": null,
+                    "uuid": "child-row-004"
+                  },
+                  {
+                    "as": "child_found",
+                    "block": [
+                      {
+                        "as": "parent_row",
+                        "comment": "MOCK Jira: reads the Product Gap row (Field name to value). Read only.",
+                        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                        "dynamicPickListSelection": {
+                          "table_id": "[PEP] Mock Jira issues"
+                        },
+                        "extended_output_schema": [
+                          {
+                            "label": "Records",
+                            "name": "records",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "Record ID",
+                                "name": "Record ID",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_key",
+                                "name": "issue_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "fields",
+                                "name": "fields",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comments",
+                                "name": "comments",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "idempotency_key",
+                                "name": "idempotency_key",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "label": "Continuation token",
+                            "name": "continuation_token",
+                            "type": "string"
+                          }
+                        ],
+                        "input": {
+                          "filters": [
+                            {
+                              "field_id": "87b6bb5e-a477-47a4-8d6f-e7f066434182",
+                              "op_default": "eq",
+                              "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)"
+                            }
+                          ],
+                          "limit": "1",
+                          "order_direction": "asc",
+                          "output_format": "field_name_to_value",
+                          "table_id": "39053"
+                        },
+                        "keyword": "action",
+                        "name": "get_records",
+                        "number": 6,
+                        "provider": "workato_db_table",
+                        "title": null,
+                        "uuid": "parent-row-006"
+                      },
+                      {
+                        "as": "parent_found",
+                        "block": [
+                          {
+                            "as": "not_linked_yet",
+                            "block": [
+                              {
+                                "as": "write_row",
+                                "comment": "MOCK Jira write: sets the parent of the Opp-Gap (previous_status = status before this change, updated_at now).",
+                                "description": "Update a record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+                                "dynamicPickListSelection": {
+                                  "table_id": "[PEP] Mock Jira issues"
+                                },
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Parameters",
+                                    "name": "parameters",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "parent_key",
+                                        "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "previous_status",
+                                        "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                                        "optional": true,
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "date_time",
+                                        "label": "updated_at",
+                                        "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                                        "optional": true,
+                                        "parse_output": "date_time_conversion",
+                                        "render_input": "date_time_conversion",
+                                        "type": "date_time"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "parameters": {
+                                    "6e03cc16_78ba_4ff4_8c35_272c0ad95039": "=now",
+                                    "9314f98a_3eae_46ef_81fb_a127c66c0baf": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)",
+                                    "adef4054_275d_4b01_b14b_cdd6f689b12f": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"child_row\",\"path\":[\"records\"]}') || []).first || {})['status']).to_s"
+                                  },
+                                  "record_id": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"child_row\",\"path\":[\"records\"]}') || []).first || {})['Record ID'])",
+                                  "table_id": "39053"
+                                },
+                                "keyword": "action",
+                                "name": "update_record",
+                                "number": 9,
+                                "provider": "workato_db_table",
+                                "title": null,
+                                "uuid": "write-row-009"
+                              },
+                              {
+                                "as": "return_linked",
+                                "comment": "Returns applied=true.",
+                                "description": null,
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "result": {
+                                    "applied": "true",
+                                    "error_code": "=''",
+                                    "success": "true"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "return_result",
+                                "number": 10,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "return-linked-010"
+                              },
+                              {
+                                "as": "not_linked_yet_else",
+                                "block": [
+                                  {
+                                    "as": "return_already",
+                                    "comment": "Returns applied=false: already linked.",
+                                    "description": null,
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "applied",
+                                            "name": "applied",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "applied",
+                                            "name": "applied",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "result": {
+                                        "applied": "false",
+                                        "error_code": "=''",
+                                        "success": "true"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_result",
+                                    "number": 12,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "return-already-012"
+                                  }
+                                ],
+                                "comment": "Already linked.",
+                                "input": {},
+                                "keyword": "else",
+                                "number": 11,
+                                "uuid": "not-linked-yet-else-011"
+                              }
+                            ],
+                            "comment": "A repeated link writes nothing.",
+                            "input": {
+                              "conditions": [
+                                {
+                                  "lhs": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"child_row\",\"path\":[\"records\"]}') || []).first || {})['parent_key']).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)",
+                                  "operand": "is_true",
+                                  "uuid": "not_linked_yet-c0"
+                                }
+                              ],
+                              "operand": "and",
+                              "type": "compound"
+                            },
+                            "keyword": "if",
+                            "number": 8,
+                            "uuid": "not-linked-yet-008"
+                          },
+                          {
+                            "as": "parent_found_else",
+                            "block": [
+                              {
+                                "as": "return_parent_missing",
+                                "comment": "Returns success=false: parent_not_found.",
+                                "description": null,
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "result": {
+                                    "applied": "false",
+                                    "error_code": "='parent_not_found: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)",
+                                    "success": "false"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "return_result",
+                                "number": 14,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "return-parent-missing-014"
+                              }
+                            ],
+                            "comment": "No such Product Gap.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 13,
+                            "uuid": "parent-found-else-013"
+                          }
+                        ],
+                        "comment": "The Product Gap exists.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"parent_row\",\"path\":[\"records\"]}') || []).size \u003e 0",
+                              "operand": "is_true",
+                              "uuid": "parent_found-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 7,
+                        "uuid": "parent-found-007"
+                      },
+                      {
+                        "as": "child_found_else",
+                        "block": [
+                          {
+                            "as": "return_child_missing",
+                            "comment": "Returns success=false: issue_not_found.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "applied": "false",
+                                "error_code": "='issue_not_found: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}').to_s.strip)",
+                                "success": "false"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 16,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-child-missing-016"
+                          }
+                        ],
+                        "comment": "No such Opp-Gap.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 15,
+                        "uuid": "child-found-else-015"
+                      }
+                    ],
+                    "comment": "The Opp-Gap exists.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"child_row\",\"path\":[\"records\"]}') || []).size \u003e 0",
+                          "operand": "is_true",
+                          "uuid": "child_found-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 5,
+                    "uuid": "child-found-005"
+                  },
+                  {
+                    "as": "not_self_else",
+                    "block": [
+                      {
+                        "as": "return_self",
+                        "comment": "Returns success=false.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "applied",
+                                "name": "applied",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "applied",
+                                "name": "applied",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "applied": "false",
+                            "error_code": "an issue cannot be its own parent",
+                            "success": "false"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 18,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-self-018"
+                      }
+                    ],
+                    "comment": "Same key twice.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 17,
+                    "uuid": "not-self-else-017"
+                  }
+                ],
+                "comment": "An issue cannot be linked to itself.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}').to_s.strip) != (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)",
+                      "operand": "is_true",
+                      "uuid": "not_self-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 3,
+                "uuid": "not-self-003"
+              },
+              {
+                "as": "input_ok_else",
+                "block": [
+                  {
+                    "as": "return_no_key",
+                    "comment": "Returns success=false: key missing.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "applied",
+                            "name": "applied",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "applied",
+                            "name": "applied",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "applied": "false",
+                        "error_code": "opp_gap_key and product_gap_key required",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 20,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-no-key-020"
+                  }
+                ],
+                "comment": "A key is missing.",
+                "input": {},
+                "keyword": "else",
+                "number": 19,
+                "uuid": "input-ok-else-019"
+              }
+            ],
+            "comment": "Both keys are required.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_key\"]}').to_s.strip) != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip) != ''",
+                  "operand": "is_true",
+                  "uuid": "input_ok-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "input-ok-002"
+          },
+          {
+            "as": "link_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "applied",
+                        "name": "applied",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "applied",
+                        "name": "applied",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "applied": "false",
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"link_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 22,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-022"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 21,
+            "provider": null,
+            "uuid": "link-try-catch-021"
+          }
+        ],
+        "comment": "Any failure is returned as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: opp_gap_key, product_gap_key, link_type (optional, unused in the mock: real Jira will use PARENT or ISSUE_LINK). Typed output: success, applied, error_code. MOCK today: [PEP] Mock Jira issues.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "opp_gap_key",
+            "name": "opp_gap_key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "product_gap_key",
+            "name": "product_gap_key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "link_type",
+            "name": "link_type",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"opp_gap_key\", \"label\": \"opp_gap_key\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"product_gap_key\", \"label\": \"product_gap_key\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"link_type\", \"label\": \"link_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"applied\", \"label\": \"applied\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "Links an Opp-Gap to a Product Gap (the mock sets the parent key; real Jira: parent or issue link, link_type). A repeated link writes nothing. MOCK branch until Jira is connected. Replaces the operation link of the old Jira issue operations function. No JavaScript.",
+  "name": "[PEP] FUNC | Jira link issues",
+  "private": false,
+  "version": 2
+}

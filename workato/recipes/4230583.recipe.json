@@ -1,0 +1,1218 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "find_opp_gaps",
+        "comment": "Reads all Opp-Gaps in Open, Won or Lost through the typed Jira function Jira search issues. MOCK today: the mock Jira issues table.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira search issues\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "issue_type",
+                "name": "issue_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "label": "statuses",
+                "name": "statuses",
+                "of": "string",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "parent_key",
+                "name": "parent_key",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "next_page_token",
+                "name": "next_page_token",
+                "type": "string"
+              },
+              {
+                "label": "issues",
+                "name": "issues",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_type",
+                    "name": "issue_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "previous_status",
+                    "name": "previous_status",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent_key",
+                    "name": "parent_key",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "description",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_type",
+                    "name": "gap_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "account_id",
+                    "name": "account_id",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity",
+                    "name": "severity",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr_basis",
+                    "name": "arr_basis",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stage",
+                    "name": "stage",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "stage_probability",
+                    "name": "stage_probability",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "close_date",
+                    "name": "close_date",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "flagship",
+                    "name": "flagship",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "security_compliance_confirmed",
+                    "name": "security_compliance_confirmed",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "auto_attached",
+                    "name": "auto_attached",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "product_area",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "capability_type",
+                    "name": "capability_type",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision",
+                    "name": "decision",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "decision_reason",
+                    "name": "decision_reason",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ai_summary",
+                    "name": "ai_summary",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "created_at",
+                    "name": "created_at",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "updated_at",
+                    "name": "updated_at",
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231547",
+          "parameters": {
+            "issue_type": "Opp-Gap",
+            "statuses": "=['Open', 'Won', 'Lost']"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "find-opp-gaps-001"
+      },
+      {
+        "as": "read_sf_facts",
+        "comment": "Reads the opportunity facts in one batch through the typed function Get opportunity facts in batch (read only: Forecast_ARR__c, account ARR and the flagship field).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get opportunity facts in batch\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "label": "opportunity_ids",
+                "name": "opportunity_ids",
+                "of": "string",
+                "optional": true,
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "label": "opportunities",
+                "name": "opportunities",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "found",
+                    "name": "found",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "account_id",
+                    "name": "account_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr",
+                    "name": "arr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stage",
+                    "name": "stage",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "stage_probability",
+                    "name": "stage_probability",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "close_date",
+                    "name": "close_date",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_type",
+                    "name": "opportunity_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "is_closed",
+                    "name": "is_closed",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "is_won",
+                    "name": "is_won",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "account_annual_arr",
+                    "name": "account_annual_arr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "flagship",
+                    "name": "flagship",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "label": "not_found_ids",
+                "name": "not_found_ids",
+                "of": "string",
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231500",
+          "parameters": {
+            "opportunity_ids": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"find_opp_gaps\",\"path\":[\"result\",\"issues\"]}')) || []).pluck('opportunity_id') - ['', nil]).uniq"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "read_sf_facts-001"
+      },
+      {
+        "as": "apply_each",
+        "block": [
+          {
+            "as": "has_facts",
+            "block": [
+              {
+                "as": "update_opp_gap",
+                "comment": "Writes the changed fields in one call through the typed Jira function Jira update issue fields; fields that already have the same value are not written (applied=false). MOCK today: the mock Jira issues table.",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira update issue fields\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "optional": false,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "description",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent_key",
+                        "name": "parent_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "gap_type",
+                        "name": "gap_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "opportunity_id",
+                        "name": "opportunity_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "account_id",
+                        "name": "account_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "arr_basis",
+                        "name": "arr_basis",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "stage",
+                        "name": "stage",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "stage_probability",
+                        "name": "stage_probability",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "close_date",
+                        "name": "close_date",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "flagship",
+                        "name": "flagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "security_compliance_confirmed",
+                        "name": "security_compliance_confirmed",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "auto_attached",
+                        "name": "auto_attached",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "product_area",
+                        "name": "product_area",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "capability_type",
+                        "name": "capability_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision",
+                        "name": "decision",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision_reason",
+                        "name": "decision_reason",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ai_summary",
+                        "name": "ai_summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "submitted_at",
+                        "name": "submitted_at",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "match_band",
+                        "name": "match_band",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "agent_top_candidate",
+                        "name": "agent_top_candidate",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "submitter_pick",
+                        "name": "submitter_pick",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "match_candidates",
+                        "name": "match_candidates",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "submitter_name",
+                        "name": "submitter_name",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "submitter_email",
+                        "name": "submitter_email",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "severity_rule_no",
+                        "name": "severity_rule_no",
+                        "optional": true,
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity_justification",
+                        "name": "severity_justification",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ev_stated_requirement",
+                        "name": "ev_stated_requirement",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ev_workaround",
+                        "name": "ev_workaround",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ev_proceeds_without",
+                        "name": "ev_proceeds_without",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ev_competitor_named",
+                        "name": "ev_competitor_named",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decided_by",
+                        "name": "decided_by",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decided_at",
+                        "name": "decided_at",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision_note",
+                        "name": "decision_note",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "rejection_reason",
+                        "name": "rejection_reason",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "rejection_text",
+                        "name": "rejection_text",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "security_justification",
+                        "name": "security_justification",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "security_set_by",
+                        "name": "security_set_by",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "security_set_at",
+                        "name": "security_set_at",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "created_from",
+                        "name": "created_from",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "effort_size",
+                        "name": "effort_size",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "strategic_theme_confirmed",
+                        "name": "strategic_theme_confirmed",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "revenue_impact",
+                        "name": "revenue_impact",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "revenue_split_pipeline",
+                        "name": "revenue_split_pipeline",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "revenue_split_installed",
+                        "name": "revenue_split_installed",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "revenue_split_lost",
+                        "name": "revenue_split_lost",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "opp_gap_count",
+                        "name": "opp_gap_count",
+                        "optional": true,
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "account_count",
+                        "name": "account_count",
+                        "optional": true,
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "flagship_account_count",
+                        "name": "flagship_account_count",
+                        "optional": true,
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "score",
+                        "name": "score",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "strategic_multiplier",
+                        "name": "strategic_multiplier",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "qualification_path",
+                        "name": "qualification_path",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "calc_input_hash",
+                        "name": "calc_input_hash",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "calc_at",
+                        "name": "calc_at",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "calc_stale",
+                        "name": "calc_stale",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "remove_parent",
+                        "name": "remove_parent",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "applied",
+                        "name": "applied",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231542",
+                  "parameters": {
+                    "arr_basis": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['arr']",
+                    "close_date": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['close_date']",
+                    "flagship": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['flagship'] == true)",
+                    "issue_key": "=_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"key\"]}')",
+                    "stage": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['stage']",
+                    "stage_probability": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['stage_probability']"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "update-opp-gap-005"
+              },
+              {
+                "as": "needs_transition",
+                "block": [
+                  {
+                    "as": "transition_opp_gap",
+                    "comment": "Moves the Opp-Gap from Open to Won or Lost through the typed Jira function Jira change status (MOCK today: the mock Jira issues table).",
+                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira change status\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "label": "Parameters",
+                        "name": "parameters",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "optional": false,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "target_status",
+                            "name": "target_status",
+                            "optional": false,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "applied",
+                            "name": "applied",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "from_status",
+                            "name": "from_status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "flow_id": "4231543",
+                      "parameters": {
+                        "issue_key": "=_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"key\"]}')",
+                        "target_status": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['is_won'] == true ? 'Won' : 'Lost')"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "call_recipe",
+                    "number": 7,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "transition-opp-gap-007"
+                  }
+                ],
+                "comment": "Only when the opportunity closed while the Opp-Gap is still Open.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['is_closed'] == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"status\"]}') == 'Open')",
+                      "operand": "is_true",
+                      "uuid": "needs_transition-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 6,
+                "uuid": "needs-transition-006"
+              },
+              {
+                "as": "needs_enqueue",
+                "block": [
+                  {
+                    "as": "request_recalculation",
+                    "comment": "Requests a recalculation of the parent Product Gap through the function Request recalculation (starts the worker and returns at once; the worker skips the write when nothing changed).",
+                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "label": "Parameters",
+                        "name": "parameters",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "product_gap_key",
+                            "name": "product_gap_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "kind",
+                            "name": "kind",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "requested",
+                            "name": "requested",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "flow_id": "4231416",
+                      "parameters": {
+                        "kind": "recalc",
+                        "product_gap_key": "=_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"parent_key\"]}')"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "call_recipe",
+                    "number": 9,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "request-recalculation-010"
+                  }
+                ],
+                "comment": "Only when something changed and the Opp-Gap has a parent Product Gap: then its recalculation is requested.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"parent_key\"]}') != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"update_opp_gap\",\"path\":[\"result\",\"applied\"]}') == true || _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"transition_opp_gap\",\"path\":[\"result\",\"applied\"]}') == true))",
+                      "operand": "is_true",
+                      "uuid": "needs_enqueue-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 8,
+                "uuid": "needs-enqueue-008"
+              }
+            ],
+            "comment": "Only when the opportunity was found in Salesforce: nothing is invented.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"opportunities\"]}')) || []).where('opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"opportunity_id\"]}')).first || {})['found'] == true",
+                  "operand": "is_true",
+                  "uuid": "has_facts-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 4,
+            "uuid": "has-facts-004"
+          }
+        ],
+        "clear_scope": "false",
+        "comment": "For each Opp-Gap read from Jira.",
+        "input": {},
+        "keyword": "foreach",
+        "number": 3,
+        "repeat_mode": "simple",
+        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"find_opp_gaps\",\"path\":[\"result\",\"issues\"]}')}",
+        "uuid": "apply-each-003"
+      }
+    ],
+    "comment": "Scheduled trigger, every 60 minutes (a recipe setting, minimum 5). Kept stopped until the functions are real or a mock run is wanted.",
+    "description": "\u003cspan class=\"provider\"\u003eTrigger\u003c/span\u003e every 60 minutes",
+    "dynamicPickListSelection": {
+      "time_unit": "Minutes"
+    },
+    "extended_input_schema": [
+      {
+        "control_type": "integer",
+        "default": "5",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Define repeating schedule. Enter whole numbers only. This field can be set to a minimum of 5 minutes.",
+        "label": "Trigger every",
+        "name": "trigger_every",
+        "optional": false,
+        "suffix": {
+          "text": "minutes"
+        },
+        "type": "string"
+      },
+      {
+        "control_type": "select",
+        "hint": "Select the timezone to use. Leave it blank to use the account default.",
+        "label": "Timezone",
+        "name": "timezone",
+        "optional": true,
+        "pick_list": "timezone_id_global_pick_list",
+        "pick_list_connection_less": true,
+        "type": "string"
+      },
+      {
+        "control_type": "date_time",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "ignore_timezone": true,
+        "label": "Start after",
+        "name": "start_after",
+        "optional": true,
+        "parse_output": "date_time_conversion",
+        "render_input": "date_time_conversion",
+        "since_field": true,
+        "type": "date_time"
+      }
+    ],
+    "input": {
+      "time_unit": "minutes",
+      "trigger_every": "60"
+    },
+    "keyword": "trigger",
+    "name": "scheduled_event",
+    "number": 0,
+    "provider": "clock",
+    "title": null,
+    "unfinished": false,
+    "uuid": "trigger-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "clock",
+      "provider": "clock",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_sfsync). Keeps the revenue facts on every Opp-Gap current. On a schedule (every 60 minutes here; minimum 5 minutes) it finds the Opp-Gaps in status Open, Won or Lost through the Jira issue operations function, reads the matching opportunities through the Get deal facts from Salesforce function (read only), and for every Opp-Gap whose Salesforce facts differ it updates arr_basis, stage, stage_probability, close_date and flagship in one call and moves an Open Opp-Gap to Won or Lost when its opportunity has closed. It then requests a recalculation of the parent Product Gap through the function Request recalculation, which starts the Recalculation worker and returns at once: there is no queue table. Today the Jira function works on the mock table: nothing is written to real Jira or Salesforce. Kept stopped until P3. Typed Jira functions (search, update, change status); no JavaScript: the diff is done by the update function, which writes only changed fields.",
+  "name": "[PEP] Salesforce sync: scheduled refresh of revenue facts on Opp-Gaps",
+  "private": false,
+  "version": 13
+}

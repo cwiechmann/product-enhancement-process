@@ -1,0 +1,427 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "get_rules",
+            "comment": "Reads the rule table [PEP] Severity rules (read only).",
+            "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Severity rules\u003c/span\u003e data table",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Severity rules"
+            },
+            "extended_output_schema": [
+              {
+                "label": "Records",
+                "name": "records",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "Record ID",
+                    "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "rule_no",
+                    "name": "20b72069_7245_4855_92f0_46345497dee3",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "requirement",
+                    "name": "a4fc2b61_bbee_404b_bad2_1e8f96df424f",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "workaround",
+                    "name": "2c270933_c934_4063_b67a_a66ae78f0f1e",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "proceed",
+                    "name": "cd1dad6b_8a7d_49fd_87de_5366e89b90a7",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "competitor_named",
+                    "name": "dad6bead_9b8e_4f6b_851a_6bd2d5172469",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity",
+                    "name": "c52e76be_8985_4ce8_b1e5_d3483fd6f631",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "1fdf5a21_1c18_4542_bf52_26cd27918469",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "label": "Continuation token",
+                "name": "continuation_token",
+                "type": "string"
+              }
+            ],
+            "input": {
+              "table_id": "39078"
+            },
+            "keyword": "action",
+            "name": "get_records",
+            "number": 2,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "get-rules-002"
+          },
+          {
+            "as": "derive",
+            "comment": "Finds the first matching rule: the same answers always give the same severity. NO_RULE when nothing matches; not applicable for LOST_DEAL; BLOCKER asks for a justification.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eDerive the severity\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "rules_json",
+                        "name": "rules_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Derives the severity from the three normalised evidence answers with the rule table [PEP] Severity rules: the first matching rule (lowest rule_no) wins; a cell may list alternatives with | and 'any' matches everything.\n// The same answers always give the same level. Without a matching rule the answer is NO_RULE and the severity stays empty (the Opp-Gap goes to Pending review).\nconst COLS = {\"rule_no\": \"20b72069_7245_4855_92f0_46345497dee3\", \"requirement\": \"a4fc2b61_bbee_404b_bad2_1e8f96df424f\", \"workaround\": \"2c270933_c934_4063_b67a_a66ae78f0f1e\", \"proceed\": \"cd1dad6b_8a7d_49fd_87de_5366e89b90a7\", \"competitor_named\": \"dad6bead_9b8e_4f6b_851a_6bd2d5172469\", \"severity\": \"c52e76be_8985_4ce8_b1e5_d3483fd6f631\"};\nconst REQ = ['must_have', 'important', 'nice_to_have'], WA = ['none', 'costly', 'cheap'], PR = ['no', 'maybe', 'yes'];\nexports.main = ({args_json, rules_json}) =\u003e {\n  const fail = (m) =\u003e ({ success: false, error: m, result_json: '' });\n  let a = {}; try { a = JSON.parse(args_json || '{}'); } catch (e) { return fail('args_json is not valid JSON'); }\n  if (a.gap_type === 'LOST_DEAL') return { success: true, error: '', result_json: JSON.stringify({ result: 'NOT_APPLICABLE', severity: '', rule_no: null, needs_justification: false, note: 'severity does not apply to LOST_DEAL' }) };\n  const req = String(a.requirement || ''), wa = String(a.workaround || ''), pr = String(a.proceed || '');\n  if (!REQ.includes(req)) return fail('requirement must be one of ' + REQ.join(', '));\n  if (!WA.includes(wa)) return fail('workaround must be one of ' + WA.join(', '));\n  if (!PR.includes(pr)) return fail('proceed must be one of ' + PR.join(', '));\n  const comp = (a.competitor_named === true || String(a.competitor_named).toLowerCase() === 'true') ? 'yes' : 'no';\n  const rules = (JSON.parse(rules_json || '[]')).map(r =\u003e { const o = {}; for (const k in COLS) o[k] = r[COLS[k]]; return o; }).sort((x, y) =\u003e Number(x.rule_no) - Number(y.rule_no));\n  const m = (cell, v) =\u003e { const c = String(cell === undefined || cell === null ? '' : cell).trim(); return c === 'any' || c.split('|').map(s =\u003e s.trim()).includes(v); };\n  const hit = rules.find(r =\u003e m(r.requirement, req) \u0026\u0026 m(r.workaround, wa) \u0026\u0026 m(r.proceed, pr) \u0026\u0026 m(r.competitor_named, comp));\n  if (!hit) return { success: true, error: '', result_json: JSON.stringify({ result: 'NO_RULE', severity: '', rule_no: null, needs_justification: false, note: 'no matching rule: a person sets the severity' }) };\n  const sev = String(hit.severity);\n  const need = sev === 'BLOCKER' \u0026\u0026 String(a.severity_justification || '').trim() === '';\n  return { success: true, error: '', result_json: JSON.stringify({ result: 'OK', severity: sev, rule_no: Number(hit.rule_no), needs_justification: need, note: need ? 'BLOCKER needs a one-line justification' : '' }) };\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                  "rules_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rules\",\"path\":[\"records\"]}').to_json"
+                },
+                "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"rules_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"rules_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"label\": \"success\"}, {\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+              "name": "Derive the severity"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 3,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "derive-003"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns result, severity, rule number and whether a justification is missing.",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"derive\",\"path\":[\"output\",\"result_json\"]}')}",
+                "error_message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"derive\",\"path\":[\"output\",\"error\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"derive\",\"path\":[\"output\",\"error\"]}') : null",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"derive\",\"path\":[\"output\",\"success\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 4,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-004"
+          },
+          {
+            "as": "sev_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"sev_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 6,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-006"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 5,
+            "provider": null,
+            "uuid": "sev-try-catch-005"
+          }
+        ],
+        "comment": "Any failure is returned as success=false.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. args_json: requirement (must_have, important, nice_to_have), workaround (none, costly, cheap), proceed (no, maybe, yes), competitor_named, severity_justification, gap_type.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (node s_evidence). Turns the three evidence answers, already sorted into fixed categories by the Genie (stated requirement, workaround, would it proceed without it, and whether a competitor was named), into one of the four severity levels with the rule table '[PEP] Severity rules'. The first matching rule wins, a cell may list alternatives with |, 'any' matches everything, so the same answers always give the same level. The rule number is returned as the trace. Without a matching rule the answer is NO_RULE and the severity stays empty (the Opp-Gap goes to Pending review for a person). Severity does not apply to LOST_DEAL. A BLOCKER asks for a one-line justification. Pure apart from reading the rule table.",
+  "name": "[PEP] FUNC | Derive severity",
+  "private": false,
+  "version": 1
+}

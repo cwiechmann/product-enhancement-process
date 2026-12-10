@@ -1,0 +1,779 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "evaluate_qualification",
+            "comment": "Why JS: ordered rules over two lists",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eEvaluate qualification\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "label": "config",
+                        "name": "config",
+                        "of": "object",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "param_key",
+                            "name": "param_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "value",
+                            "name": "value",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "weighted_revenue",
+                        "name": "weighted_revenue",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "effort_size",
+                        "name": "effort_size",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "strategic_theme",
+                        "name": "strategic_theme",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "security_compliance_confirmed",
+                        "name": "security_compliance_confirmed",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "already_qualified",
+                        "name": "already_qualified",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "existing_path",
+                        "name": "existing_path",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "opp_gaps",
+                        "name": "opp_gaps",
+                        "of": "object",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "optional": true,
+                            "type": "number"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "optional": true,
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "qualified",
+                    "name": "qualified",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "label": "paths",
+                    "name": "paths",
+                    "of": "string",
+                    "optional": true,
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "qualification_path",
+                    "name": "qualification_path",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "newly_qualified",
+                    "name": "newly_qualified",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "demoted",
+                    "name": "demoted",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "note",
+                    "name": "note",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// FUNC | Evaluate qualification (pure function, no Jira, no Salesforce, no tables).\n// Why JS: the paths are decided by one fixed order of rules over a list of Opp-Gaps\n// and a configuration list; formulas cannot loop over the rules without a step per rule.\n// Rules: no flagship exception (decision b2), security/compliance counts only when an\n// Ambassador confirmed it (decision a12), never demotes, exceptions do not change the score.\n\nconst SIZES = ['S', 'M', 'L', 'XL'];\nconst COUNTING_STATUSES = ['Open', 'Won', 'Lost'];\n\nexports.main = ({\n  config,\n  weighted_revenue,\n  effort_size,\n  strategic_theme,\n  security_compliance_confirmed,\n  already_qualified,\n  existing_path,\n  opp_gaps\n}) =\u003e {\n  const fail = (message, missingKeys) =\u003e ({\n    success: false,\n    error_code: message,\n    missing_keys: missingKeys || [],\n    qualified: false,\n    paths: [],\n    qualification_path: '',\n    newly_qualified: false,\n    demoted: false,\n    note: ''\n  });\n\n  // Configuration rows (param_key, value) become a lookup by key.\n  const cfg = {};\n  (config || []).forEach((row) =\u003e {\n    const value = row.value;\n    const present = value !== undefined \u0026\u0026 value !== null \u0026\u0026 String(value).trim() !== '';\n    if (present) {\n      cfg[row.param_key] = String(value).trim();\n    }\n  });\n\n  const missing = new Set();\n\n  // A numeric configuration value, or null when it is absent or not a number.\n  const readNumber = (key) =\u003e {\n    const value = cfg[key];\n    if (value === undefined) {\n      return null;\n    }\n    const number = Number(value);\n    return isNaN(number) ? null : number;\n  };\n\n  // Same, and remember the key when it is missing (fail closed).\n  const needNumber = (key) =\u003e {\n    const number = readNumber(key);\n    if (number === null) {\n      missing.add(key);\n    }\n    return number;\n  };\n\n  if (weighted_revenue === undefined || weighted_revenue === null || isNaN(Number(weighted_revenue))) {\n    return fail('weighted_revenue required');\n  }\n  const revenue = Number(weighted_revenue);\n\n  const threshold = needNumber('revenue_threshold_T');\n\n  const countingGaps = (opp_gaps || []).filter((gap) =\u003e COUNTING_STATUSES.includes(gap.status));\n  const largeDealLimit = countingGaps.length ? needNumber('large_deal_limit') : null;\n\n  const effort = effort_size ? String(effort_size) : '';\n  let quickWinMaxSize = null;\n  let quickWinBar = null;\n  if (effort) {\n    const configuredMax = cfg.quick_win_max_size;\n    if (configuredMax === undefined || !SIZES.includes(configuredMax)) {\n      missing.add('quick_win_max_size');\n    } else {\n      quickWinMaxSize = configuredMax;\n    }\n    quickWinBar = needNumber('quick_win_bar');\n    if (!SIZES.includes(effort)) {\n      return fail('effort_size must be S, M, L or XL');\n    }\n  }\n\n  if (missing.size) {\n    const keys = Array.from(missing);\n    return fail('missing or invalid configuration value(s): ' + keys.join(', '), keys);\n  }\n\n  // The paths, in their fixed order: the first one is the qualification path.\n  const paths = [];\n  if (revenue \u003e= threshold) {\n    paths.push('THRESHOLD');\n  }\n  if (strategic_theme \u0026\u0026 String(strategic_theme).trim() !== '') {\n    paths.push('STRATEGIC_THEME');\n  }\n  if (countingGaps.some((gap) =\u003e Number(gap.arr_basis) \u003e largeDealLimit)) {\n    paths.push('LARGE_DEAL');\n  }\n  if (security_compliance_confirmed === true) {\n    paths.push('SECURITY_COMPLIANCE');\n  }\n  if (effort \u0026\u0026 SIZES.indexOf(effort) \u003c= SIZES.indexOf(quickWinMaxSize) \u0026\u0026 revenue \u003e= quickWinBar) {\n    paths.push('QUICK_WIN');\n  }\n\n  const alreadyQualified = already_qualified === true;\n  const keepsOldPath = alreadyQualified \u0026\u0026 existing_path;\n\n  return {\n    success: true,\n    error_code: '',\n    missing_keys: [],\n    qualified: alreadyQualified || paths.length \u003e 0,\n    paths: paths,\n    qualification_path: keepsOldPath ? String(existing_path) : (paths[0] || ''),\n    newly_qualified: !alreadyQualified \u0026\u0026 paths.length \u003e 0,\n    demoted: false,\n    note: alreadyQualified ? 'already qualified: never demoted' : ''\n  };\n};\n",
+              "code_input": {
+                "data": {
+                  "already_qualified": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"already_qualified\"]}')",
+                  "config": {
+                    "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\"]}')}",
+                    "param_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\",{\"path_element_type\":\"current_item\"},\"param_key\"]}')}",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\",{\"path_element_type\":\"current_item\"},\"value\"]}')}"
+                  },
+                  "effort_size": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')",
+                  "existing_path": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"existing_path\"]}')",
+                  "opp_gaps": {
+                    "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\"]}')}",
+                    "arr_basis": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"arr_basis\"]}')}",
+                    "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"key\"]}')}",
+                    "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"status\"]}')}"
+                  },
+                  "security_compliance_confirmed": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_compliance_confirmed\"]}')",
+                  "strategic_theme": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_theme\"]}')",
+                  "weighted_revenue": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"weighted_revenue\"]}')"
+                },
+                "schema": "[{\"name\": \"config\", \"label\": \"config\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"param_key\", \"label\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"value\", \"label\": \"value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}], \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"weighted_revenue\", \"label\": \"weighted_revenue\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"effort_size\", \"label\": \"effort_size\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"strategic_theme\", \"label\": \"strategic_theme\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"security_compliance_confirmed\", \"label\": \"security_compliance_confirmed\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"already_qualified\", \"label\": \"already_qualified\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"existing_path\", \"label\": \"existing_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opp_gaps\", \"label\": \"opp_gaps\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}], \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"missing_keys\", \"label\": \"missing_keys\", \"type\": \"array\", \"optional\": true, \"of\": \"string\"}, {\"name\": \"qualified\", \"label\": \"qualified\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"paths\", \"label\": \"paths\", \"type\": \"array\", \"optional\": true, \"of\": \"string\"}, {\"name\": \"qualification_path\", \"label\": \"qualification_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"newly_qualified\", \"label\": \"newly_qualified\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"demoted\", \"label\": \"demoted\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"note\", \"label\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+              "name": "Evaluate qualification"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "evaluate-qualification-002"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns the typed result, or the fail-closed error with the missing configuration keys named.",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "qualified",
+                    "name": "qualified",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "label": "paths",
+                    "name": "paths",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "qualification_path",
+                    "name": "qualification_path",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "newly_qualified",
+                    "name": "newly_qualified",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "demoted",
+                    "name": "demoted",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "note",
+                    "name": "note",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "qualified",
+                    "name": "qualified",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "label": "paths",
+                    "name": "paths",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "qualification_path",
+                    "name": "qualification_path",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "newly_qualified",
+                    "name": "newly_qualified",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "demoted",
+                    "name": "demoted",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "note",
+                    "name": "note",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "demoted": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"demoted\"]}')",
+                "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"error_code\"]}')}",
+                "missing_keys": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"missing_keys\"]}')",
+                "newly_qualified": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"newly_qualified\"]}')",
+                "note": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"note\"]}')}",
+                "paths": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"paths\"]}')",
+                "qualification_path": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"qualification_path\"]}')}",
+                "qualified": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"qualified\"]}')",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"evaluate_qualification\",\"path\":[\"output\",\"success\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 3,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-003"
+          },
+          {
+            "as": "fn_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text; nothing was changed.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "missing_keys",
+                        "name": "missing_keys",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "qualified",
+                        "name": "qualified",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "label": "paths",
+                        "name": "paths",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "qualification_path",
+                        "name": "qualification_path",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "newly_qualified",
+                        "name": "newly_qualified",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "demoted",
+                        "name": "demoted",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "missing_keys",
+                        "name": "missing_keys",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "qualified",
+                        "name": "qualified",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "label": "paths",
+                        "name": "paths",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "qualification_path",
+                        "name": "qualification_path",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "newly_qualified",
+                        "name": "newly_qualified",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "demoted",
+                        "name": "demoted",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "demoted": "false",
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"fn_try_catch\",\"path\":[\"message\"]}')}",
+                    "missing_keys": "=[]",
+                    "newly_qualified": "false",
+                    "note": "=''",
+                    "paths": "=[]",
+                    "qualification_path": "=''",
+                    "qualified": "false",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-005"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 4,
+            "provider": null,
+            "uuid": "fn-try-catch-004"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function (pure). Typed input: config (list of param_key and value), weighted_revenue, effort_size, strategic_theme, security_compliance_confirmed, already_qualified, existing_path, opp_gaps (list of key, status, arr_basis). Typed output: success, error_code, missing_keys, qualified, paths, qualification_path, newly_qualified, demoted, note.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "label": "config",
+            "name": "config",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "param_key",
+                "name": "param_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "value",
+                "name": "value",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "control_type": "number",
+            "label": "weighted_revenue",
+            "name": "weighted_revenue",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "effort_size",
+            "name": "effort_size",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "strategic_theme",
+            "name": "strategic_theme",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "security_compliance_confirmed",
+            "name": "security_compliance_confirmed",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "already_qualified",
+            "name": "already_qualified",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "text",
+            "label": "existing_path",
+            "name": "existing_path",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "label": "opp_gaps",
+            "name": "opp_gaps",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr_basis",
+                "name": "arr_basis",
+                "optional": true,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"config\", \"label\": \"config\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"param_key\", \"label\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"value\", \"label\": \"value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}, {\"name\": \"weighted_revenue\", \"label\": \"weighted_revenue\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"effort_size\", \"label\": \"effort_size\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"strategic_theme\", \"label\": \"strategic_theme\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"security_compliance_confirmed\", \"label\": \"security_compliance_confirmed\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"already_qualified\", \"label\": \"already_qualified\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"existing_path\", \"label\": \"existing_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"opp_gaps\", \"label\": \"opp_gaps\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}]}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"missing_keys\", \"label\": \"missing_keys\", \"type\": \"array\", \"of\": \"string\"}, {\"name\": \"qualified\", \"label\": \"qualified\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"paths\", \"label\": \"paths\", \"type\": \"array\", \"of\": \"string\"}, {\"name\": \"qualification_path\", \"label\": \"qualification_path\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"newly_qualified\", \"label\": \"newly_qualified\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"demoted\", \"label\": \"demoted\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"note\", \"label\": \"note\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "Pure function (no Jira, Salesforce or tables): decides whether a Product Gap qualifies and by which path (threshold, strategic theme, large deal, security/compliance, quick win), never demotes. Typed input and output (lists of objects), no JSON text. One Code step remains: the rules run in a fixed order over the configuration list and the Opp-Gap list, which formulas cannot express. Fails closed and names missing configuration keys.",
+  "name": "[PEP] FUNC | Evaluate qualification",
+  "private": false,
+  "version": 5
+}

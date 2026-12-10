@@ -1,0 +1,1909 @@
+{
+  "code": {
+    "as": "api_trigger",
+    "block": [
+      {
+        "as": "is_apply",
+        "block": [
+          {
+            "as": "call_apply",
+            "comment": "Calls the ambassador decision function with the test arguments.",
+            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Apply ambassador decision\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "args_json",
+                    "name": "args_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "flow_id": "4231420",
+              "parameters": {
+                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+              }
+            },
+            "keyword": "action",
+            "name": "call_recipe",
+            "number": 2,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "call-apply-002"
+          },
+          {
+            "as": "return_apply",
+            "comment": "Returns the function result as JSON text.",
+            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "change_on_blur": true,
+                "control_type": "select",
+                "extends_schema": true,
+                "label": "Response",
+                "name": "http_status_code",
+                "pick_list": [
+                  [
+                    "Success",
+                    "200"
+                  ],
+                  [
+                    "Bad Request",
+                    "400"
+                  ],
+                  [
+                    "Server Error",
+                    "500"
+                  ]
+                ],
+                "type": "string"
+              },
+              {
+                "label": "Response body",
+                "name": "response",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "change_on_blur": true,
+                "control_type": "select",
+                "extends_schema": true,
+                "label": "Response",
+                "name": "http_status_code",
+                "pick_list": [
+                  [
+                    "Success",
+                    "200"
+                  ],
+                  [
+                    "Bad Request",
+                    "400"
+                  ],
+                  [
+                    "Server Error",
+                    "500"
+                  ]
+                ],
+                "type": "string"
+              },
+              {
+                "label": "Response body",
+                "name": "response",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "http_status_code": "200",
+              "response": {
+                "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_apply\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_apply\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_apply\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+              }
+            },
+            "keyword": "action",
+            "name": "return_response",
+            "number": 3,
+            "provider": "workato_api_platform",
+            "title": null,
+            "uuid": "return-apply-003"
+          },
+          {
+            "as": "is_apply_else",
+            "block": [
+              {
+                "as": "is_sev",
+                "block": [
+                  {
+                    "as": "call_sev",
+                    "comment": "Calls the severity function with the test arguments.",
+                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Derive severity\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "label": "Parameters",
+                        "name": "parameters",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "args_json",
+                            "name": "args_json",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "flow_id": "4231417",
+                      "parameters": {
+                        "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "call_recipe",
+                    "number": 6,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "call-sev-002"
+                  },
+                  {
+                    "as": "return_sev",
+                    "comment": "Returns the function result as JSON text.",
+                    "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                    "extended_input_schema": [
+                      {
+                        "change_on_blur": true,
+                        "control_type": "select",
+                        "extends_schema": true,
+                        "label": "Response",
+                        "name": "http_status_code",
+                        "pick_list": [
+                          [
+                            "Success",
+                            "200"
+                          ],
+                          [
+                            "Bad Request",
+                            "400"
+                          ],
+                          [
+                            "Server Error",
+                            "500"
+                          ]
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "Response body",
+                        "name": "response",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "result_json",
+                            "name": "result_json",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "change_on_blur": true,
+                        "control_type": "select",
+                        "extends_schema": true,
+                        "label": "Response",
+                        "name": "http_status_code",
+                        "pick_list": [
+                          [
+                            "Success",
+                            "200"
+                          ],
+                          [
+                            "Bad Request",
+                            "400"
+                          ],
+                          [
+                            "Server Error",
+                            "500"
+                          ]
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "Response body",
+                        "name": "response",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "result_json",
+                            "name": "result_json",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "http_status_code": "200",
+                      "response": {
+                        "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sev\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sev\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sev\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_response",
+                    "number": 7,
+                    "provider": "workato_api_platform",
+                    "title": null,
+                    "uuid": "return-sev-003"
+                  },
+                  {
+                    "as": "is_sev_else",
+                    "block": [
+                      {
+                        "as": "is_request",
+                        "block": [
+                          {
+                            "as": "call_request",
+                            "comment": "Calls the request with the test arguments.",
+                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "label": "Parameters",
+                                "name": "parameters",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "args_json",
+                                    "name": "args_json",
+                                    "optional": true,
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "data_json",
+                                    "name": "data_json",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_message",
+                                    "name": "error_message",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "flow_id": "4231416",
+                              "parameters": {
+                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "call_recipe",
+                            "number": 10,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "call-request-002"
+                          },
+                          {
+                            "as": "return_request",
+                            "comment": "Returns the function result as JSON text.",
+                            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                            "extended_input_schema": [
+                              {
+                                "change_on_blur": true,
+                                "control_type": "select",
+                                "extends_schema": true,
+                                "label": "Response",
+                                "name": "http_status_code",
+                                "pick_list": [
+                                  [
+                                    "Success",
+                                    "200"
+                                  ],
+                                  [
+                                    "Bad Request",
+                                    "400"
+                                  ],
+                                  [
+                                    "Server Error",
+                                    "500"
+                                  ]
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "label": "Response body",
+                                "name": "response",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "result_json",
+                                    "name": "result_json",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "change_on_blur": true,
+                                "control_type": "select",
+                                "extends_schema": true,
+                                "label": "Response",
+                                "name": "http_status_code",
+                                "pick_list": [
+                                  [
+                                    "Success",
+                                    "200"
+                                  ],
+                                  [
+                                    "Bad Request",
+                                    "400"
+                                  ],
+                                  [
+                                    "Server Error",
+                                    "500"
+                                  ]
+                                ],
+                                "type": "string"
+                              },
+                              {
+                                "label": "Response body",
+                                "name": "response",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "result_json",
+                                    "name": "result_json",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "http_status_code": "200",
+                              "response": {
+                                "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_request\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_request\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_request\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_response",
+                            "number": 11,
+                            "provider": "workato_api_platform",
+                            "title": null,
+                            "uuid": "return-request-003"
+                          },
+                          {
+                            "as": "is_request_else",
+                            "block": [
+                              {
+                                "as": "is_worker",
+                                "block": [
+                                  {
+                                    "as": "call_worker",
+                                    "comment": "Calls the worker with the test arguments.",
+                                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] ENGINE | Recalculation worker\u003c/span\u003e",
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Parameters",
+                                        "name": "parameters",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "args_json",
+                                            "name": "args_json",
+                                            "optional": true,
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "data_json",
+                                            "name": "data_json",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_message",
+                                            "name": "error_message",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "flow_id": "4231415",
+                                      "parameters": {
+                                        "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "call_recipe",
+                                    "number": 14,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "call-worker-006"
+                                  },
+                                  {
+                                    "as": "return_worker",
+                                    "comment": "Returns the function result as JSON text.",
+                                    "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                    "extended_input_schema": [
+                                      {
+                                        "change_on_blur": true,
+                                        "control_type": "select",
+                                        "extends_schema": true,
+                                        "label": "Response",
+                                        "name": "http_status_code",
+                                        "pick_list": [
+                                          [
+                                            "Success",
+                                            "200"
+                                          ],
+                                          [
+                                            "Bad Request",
+                                            "400"
+                                          ],
+                                          [
+                                            "Server Error",
+                                            "500"
+                                          ]
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "label": "Response body",
+                                        "name": "response",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "result_json",
+                                            "name": "result_json",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "change_on_blur": true,
+                                        "control_type": "select",
+                                        "extends_schema": true,
+                                        "label": "Response",
+                                        "name": "http_status_code",
+                                        "pick_list": [
+                                          [
+                                            "Success",
+                                            "200"
+                                          ],
+                                          [
+                                            "Bad Request",
+                                            "400"
+                                          ],
+                                          [
+                                            "Server Error",
+                                            "500"
+                                          ]
+                                        ],
+                                        "type": "string"
+                                      },
+                                      {
+                                        "label": "Response body",
+                                        "name": "response",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "result_json",
+                                            "name": "result_json",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "http_status_code": "200",
+                                      "response": {
+                                        "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_worker\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_worker\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_worker\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_response",
+                                    "number": 15,
+                                    "provider": "workato_api_platform",
+                                    "title": null,
+                                    "uuid": "return-worker-007"
+                                  },
+                                  {
+                                    "as": "is_worker_else",
+                                    "block": [
+                                      {
+                                        "as": "is_jira",
+                                        "block": [
+                                          {
+                                            "as": "call_jira",
+                                            "comment": "Calls the Jira issue operations function (mock table) with the test arguments.",
+                                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+                                            "extended_input_schema": [
+                                              {
+                                                "label": "Parameters",
+                                                "name": "parameters",
+                                                "properties": [
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "operation",
+                                                    "name": "operation",
+                                                    "optional": true,
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "args_json",
+                                                    "name": "args_json",
+                                                    "optional": true,
+                                                    "type": "string"
+                                                  }
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ],
+                                            "extended_output_schema": [
+                                              {
+                                                "label": "Result",
+                                                "name": "result",
+                                                "properties": [
+                                                  {
+                                                    "control_type": "checkbox",
+                                                    "label": "success",
+                                                    "name": "success",
+                                                    "parse_output": "boolean_conversion",
+                                                    "render_input": "boolean_conversion",
+                                                    "type": "boolean"
+                                                  },
+                                                  {
+                                                    "control_type": "checkbox",
+                                                    "label": "mock",
+                                                    "name": "mock",
+                                                    "parse_output": "boolean_conversion",
+                                                    "render_input": "boolean_conversion",
+                                                    "type": "boolean"
+                                                  },
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "data_json",
+                                                    "name": "data_json",
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "error_message",
+                                                    "name": "error_message",
+                                                    "type": "string"
+                                                  }
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ],
+                                            "input": {
+                                              "flow_id": "4230531",
+                                              "parameters": {
+                                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}",
+                                                "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"operation\"]}')}"
+                                              }
+                                            },
+                                            "keyword": "action",
+                                            "name": "call_recipe",
+                                            "number": 18,
+                                            "provider": "workato_recipe_function",
+                                            "title": null,
+                                            "uuid": "call-jira-006"
+                                          },
+                                          {
+                                            "as": "return_jira",
+                                            "comment": "Returns the function result as JSON text.",
+                                            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                            "extended_input_schema": [
+                                              {
+                                                "change_on_blur": true,
+                                                "control_type": "select",
+                                                "extends_schema": true,
+                                                "label": "Response",
+                                                "name": "http_status_code",
+                                                "pick_list": [
+                                                  [
+                                                    "Success",
+                                                    "200"
+                                                  ],
+                                                  [
+                                                    "Bad Request",
+                                                    "400"
+                                                  ],
+                                                  [
+                                                    "Server Error",
+                                                    "500"
+                                                  ]
+                                                ],
+                                                "type": "string"
+                                              },
+                                              {
+                                                "label": "Response body",
+                                                "name": "response",
+                                                "properties": [
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "result_json",
+                                                    "name": "result_json",
+                                                    "type": "string"
+                                                  }
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ],
+                                            "extended_output_schema": [
+                                              {
+                                                "change_on_blur": true,
+                                                "control_type": "select",
+                                                "extends_schema": true,
+                                                "label": "Response",
+                                                "name": "http_status_code",
+                                                "pick_list": [
+                                                  [
+                                                    "Success",
+                                                    "200"
+                                                  ],
+                                                  [
+                                                    "Bad Request",
+                                                    "400"
+                                                  ],
+                                                  [
+                                                    "Server Error",
+                                                    "500"
+                                                  ]
+                                                ],
+                                                "type": "string"
+                                              },
+                                              {
+                                                "label": "Response body",
+                                                "name": "response",
+                                                "properties": [
+                                                  {
+                                                    "control_type": "text",
+                                                    "label": "result_json",
+                                                    "name": "result_json",
+                                                    "type": "string"
+                                                  }
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ],
+                                            "input": {
+                                              "http_status_code": "200",
+                                              "response": {
+                                                "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_jira\",\"path\":[\"result\",\"success\"]}'), 'mock' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_jira\",\"path\":[\"result\",\"mock\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_jira\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_jira\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                              }
+                                            },
+                                            "keyword": "action",
+                                            "name": "return_response",
+                                            "number": 19,
+                                            "provider": "workato_api_platform",
+                                            "title": null,
+                                            "uuid": "return-jira-007"
+                                          },
+                                          {
+                                            "as": "is_jira_else",
+                                            "block": [
+                                              {
+                                                "as": "is_sf",
+                                                "block": [
+                                                  {
+                                                    "as": "call_sf",
+                                                    "comment": "Calls the Get deal facts from Salesforce function (read only) with the test arguments.",
+                                                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get deal facts from Salesforce\u003c/span\u003e",
+                                                    "extended_input_schema": [
+                                                      {
+                                                        "label": "Parameters",
+                                                        "name": "parameters",
+                                                        "properties": [
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "operation",
+                                                            "name": "operation",
+                                                            "optional": true,
+                                                            "type": "string"
+                                                          },
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "args_json",
+                                                            "name": "args_json",
+                                                            "optional": true,
+                                                            "type": "string"
+                                                          }
+                                                        ],
+                                                        "type": "object"
+                                                      }
+                                                    ],
+                                                    "extended_output_schema": [
+                                                      {
+                                                        "label": "Result",
+                                                        "name": "result",
+                                                        "properties": [
+                                                          {
+                                                            "control_type": "checkbox",
+                                                            "label": "success",
+                                                            "name": "success",
+                                                            "parse_output": "boolean_conversion",
+                                                            "render_input": "boolean_conversion",
+                                                            "type": "boolean"
+                                                          },
+                                                          {
+                                                            "control_type": "checkbox",
+                                                            "label": "mock",
+                                                            "name": "mock",
+                                                            "parse_output": "boolean_conversion",
+                                                            "render_input": "boolean_conversion",
+                                                            "type": "boolean"
+                                                          },
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "data_json",
+                                                            "name": "data_json",
+                                                            "type": "string"
+                                                          },
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "error_message",
+                                                            "name": "error_message",
+                                                            "type": "string"
+                                                          }
+                                                        ],
+                                                        "type": "object"
+                                                      }
+                                                    ],
+                                                    "input": {
+                                                      "flow_id": "4230532",
+                                                      "parameters": {
+                                                        "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}",
+                                                        "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"operation\"]}')}"
+                                                      }
+                                                    },
+                                                    "keyword": "action",
+                                                    "name": "call_recipe",
+                                                    "number": 22,
+                                                    "provider": "workato_recipe_function",
+                                                    "title": null,
+                                                    "uuid": "call-sf-010"
+                                                  },
+                                                  {
+                                                    "as": "return_sf",
+                                                    "comment": "Returns the function result as JSON text.",
+                                                    "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                                    "extended_input_schema": [
+                                                      {
+                                                        "change_on_blur": true,
+                                                        "control_type": "select",
+                                                        "extends_schema": true,
+                                                        "label": "Response",
+                                                        "name": "http_status_code",
+                                                        "pick_list": [
+                                                          [
+                                                            "Success",
+                                                            "200"
+                                                          ],
+                                                          [
+                                                            "Bad Request",
+                                                            "400"
+                                                          ],
+                                                          [
+                                                            "Server Error",
+                                                            "500"
+                                                          ]
+                                                        ],
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "label": "Response body",
+                                                        "name": "response",
+                                                        "properties": [
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "result_json",
+                                                            "name": "result_json",
+                                                            "type": "string"
+                                                          }
+                                                        ],
+                                                        "type": "object"
+                                                      }
+                                                    ],
+                                                    "extended_output_schema": [
+                                                      {
+                                                        "change_on_blur": true,
+                                                        "control_type": "select",
+                                                        "extends_schema": true,
+                                                        "label": "Response",
+                                                        "name": "http_status_code",
+                                                        "pick_list": [
+                                                          [
+                                                            "Success",
+                                                            "200"
+                                                          ],
+                                                          [
+                                                            "Bad Request",
+                                                            "400"
+                                                          ],
+                                                          [
+                                                            "Server Error",
+                                                            "500"
+                                                          ]
+                                                        ],
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "label": "Response body",
+                                                        "name": "response",
+                                                        "properties": [
+                                                          {
+                                                            "control_type": "text",
+                                                            "label": "result_json",
+                                                            "name": "result_json",
+                                                            "type": "string"
+                                                          }
+                                                        ],
+                                                        "type": "object"
+                                                      }
+                                                    ],
+                                                    "input": {
+                                                      "http_status_code": "200",
+                                                      "response": {
+                                                        "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"success\"]}'), 'mock' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"mock\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                                      }
+                                                    },
+                                                    "keyword": "action",
+                                                    "name": "return_response",
+                                                    "number": 23,
+                                                    "provider": "workato_api_platform",
+                                                    "title": null,
+                                                    "uuid": "return-sf-011"
+                                                  },
+                                                  {
+                                                    "as": "is_sf_else",
+                                                    "block": [
+                                                      {
+                                                        "as": "is_score",
+                                                        "block": [
+                                                          {
+                                                            "as": "call_score",
+                                                            "comment": "Calls the score function with the test arguments.",
+                                                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Calculate score\u003c/span\u003e",
+                                                            "extended_input_schema": [
+                                                              {
+                                                                "label": "Parameters",
+                                                                "name": "parameters",
+                                                                "properties": [
+                                                                  {
+                                                                    "control_type": "text",
+                                                                    "label": "args_json",
+                                                                    "name": "args_json",
+                                                                    "optional": true,
+                                                                    "type": "string"
+                                                                  }
+                                                                ],
+                                                                "type": "object"
+                                                              }
+                                                            ],
+                                                            "extended_output_schema": [
+                                                              {
+                                                                "label": "Result",
+                                                                "name": "result",
+                                                                "properties": [
+                                                                  {
+                                                                    "control_type": "checkbox",
+                                                                    "label": "success",
+                                                                    "name": "success",
+                                                                    "parse_output": "boolean_conversion",
+                                                                    "render_input": "boolean_conversion",
+                                                                    "type": "boolean"
+                                                                  },
+                                                                  {
+                                                                    "control_type": "text",
+                                                                    "label": "data_json",
+                                                                    "name": "data_json",
+                                                                    "type": "string"
+                                                                  },
+                                                                  {
+                                                                    "control_type": "text",
+                                                                    "label": "error_message",
+                                                                    "name": "error_message",
+                                                                    "type": "string"
+                                                                  }
+                                                                ],
+                                                                "type": "object"
+                                                              }
+                                                            ],
+                                                            "input": {
+                                                              "flow_id": "4231291",
+                                                              "parameters": {
+                                                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                                                              }
+                                                            },
+                                                            "keyword": "action",
+                                                            "name": "call_recipe",
+                                                            "number": 26,
+                                                            "provider": "workato_recipe_function",
+                                                            "title": null,
+                                                            "uuid": "call-score-014"
+                                                          },
+                                                          {
+                                                            "as": "return_score",
+                                                            "comment": "Returns the function result as JSON text.",
+                                                            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                                            "extended_input_schema": [
+                                                              {
+                                                                "change_on_blur": true,
+                                                                "control_type": "select",
+                                                                "extends_schema": true,
+                                                                "label": "Response",
+                                                                "name": "http_status_code",
+                                                                "pick_list": [
+                                                                  [
+                                                                    "Success",
+                                                                    "200"
+                                                                  ],
+                                                                  [
+                                                                    "Bad Request",
+                                                                    "400"
+                                                                  ],
+                                                                  [
+                                                                    "Server Error",
+                                                                    "500"
+                                                                  ]
+                                                                ],
+                                                                "type": "string"
+                                                              },
+                                                              {
+                                                                "label": "Response body",
+                                                                "name": "response",
+                                                                "properties": [
+                                                                  {
+                                                                    "control_type": "text",
+                                                                    "label": "result_json",
+                                                                    "name": "result_json",
+                                                                    "type": "string"
+                                                                  }
+                                                                ],
+                                                                "type": "object"
+                                                              }
+                                                            ],
+                                                            "extended_output_schema": [
+                                                              {
+                                                                "change_on_blur": true,
+                                                                "control_type": "select",
+                                                                "extends_schema": true,
+                                                                "label": "Response",
+                                                                "name": "http_status_code",
+                                                                "pick_list": [
+                                                                  [
+                                                                    "Success",
+                                                                    "200"
+                                                                  ],
+                                                                  [
+                                                                    "Bad Request",
+                                                                    "400"
+                                                                  ],
+                                                                  [
+                                                                    "Server Error",
+                                                                    "500"
+                                                                  ]
+                                                                ],
+                                                                "type": "string"
+                                                              },
+                                                              {
+                                                                "label": "Response body",
+                                                                "name": "response",
+                                                                "properties": [
+                                                                  {
+                                                                    "control_type": "text",
+                                                                    "label": "result_json",
+                                                                    "name": "result_json",
+                                                                    "type": "string"
+                                                                  }
+                                                                ],
+                                                                "type": "object"
+                                                              }
+                                                            ],
+                                                            "input": {
+                                                              "http_status_code": "200",
+                                                              "response": {
+                                                                "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_score\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                                              }
+                                                            },
+                                                            "keyword": "action",
+                                                            "name": "return_response",
+                                                            "number": 27,
+                                                            "provider": "workato_api_platform",
+                                                            "title": null,
+                                                            "uuid": "return-score-015"
+                                                          },
+                                                          {
+                                                            "as": "is_score_else",
+                                                            "block": [
+                                                              {
+                                                                "as": "is_qual",
+                                                                "block": [
+                                                                  {
+                                                                    "as": "call_qual",
+                                                                    "comment": "Calls the qual function with the test arguments.",
+                                                                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Evaluate qualification\u003c/span\u003e",
+                                                                    "extended_input_schema": [
+                                                                      {
+                                                                        "label": "Parameters",
+                                                                        "name": "parameters",
+                                                                        "properties": [
+                                                                          {
+                                                                            "control_type": "text",
+                                                                            "label": "args_json",
+                                                                            "name": "args_json",
+                                                                            "optional": true,
+                                                                            "type": "string"
+                                                                          }
+                                                                        ],
+                                                                        "type": "object"
+                                                                      }
+                                                                    ],
+                                                                    "extended_output_schema": [
+                                                                      {
+                                                                        "label": "Result",
+                                                                        "name": "result",
+                                                                        "properties": [
+                                                                          {
+                                                                            "control_type": "checkbox",
+                                                                            "label": "success",
+                                                                            "name": "success",
+                                                                            "parse_output": "boolean_conversion",
+                                                                            "render_input": "boolean_conversion",
+                                                                            "type": "boolean"
+                                                                          },
+                                                                          {
+                                                                            "control_type": "text",
+                                                                            "label": "data_json",
+                                                                            "name": "data_json",
+                                                                            "type": "string"
+                                                                          },
+                                                                          {
+                                                                            "control_type": "text",
+                                                                            "label": "error_message",
+                                                                            "name": "error_message",
+                                                                            "type": "string"
+                                                                          }
+                                                                        ],
+                                                                        "type": "object"
+                                                                      }
+                                                                    ],
+                                                                    "input": {
+                                                                      "flow_id": "4231292",
+                                                                      "parameters": {
+                                                                        "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                                                                      }
+                                                                    },
+                                                                    "keyword": "action",
+                                                                    "name": "call_recipe",
+                                                                    "number": 30,
+                                                                    "provider": "workato_recipe_function",
+                                                                    "title": null,
+                                                                    "uuid": "call-qual-018"
+                                                                  },
+                                                                  {
+                                                                    "as": "return_qual",
+                                                                    "comment": "Returns the function result as JSON text.",
+                                                                    "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                                                    "extended_input_schema": [
+                                                                      {
+                                                                        "change_on_blur": true,
+                                                                        "control_type": "select",
+                                                                        "extends_schema": true,
+                                                                        "label": "Response",
+                                                                        "name": "http_status_code",
+                                                                        "pick_list": [
+                                                                          [
+                                                                            "Success",
+                                                                            "200"
+                                                                          ],
+                                                                          [
+                                                                            "Bad Request",
+                                                                            "400"
+                                                                          ],
+                                                                          [
+                                                                            "Server Error",
+                                                                            "500"
+                                                                          ]
+                                                                        ],
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "label": "Response body",
+                                                                        "name": "response",
+                                                                        "properties": [
+                                                                          {
+                                                                            "control_type": "text",
+                                                                            "label": "result_json",
+                                                                            "name": "result_json",
+                                                                            "type": "string"
+                                                                          }
+                                                                        ],
+                                                                        "type": "object"
+                                                                      }
+                                                                    ],
+                                                                    "extended_output_schema": [
+                                                                      {
+                                                                        "change_on_blur": true,
+                                                                        "control_type": "select",
+                                                                        "extends_schema": true,
+                                                                        "label": "Response",
+                                                                        "name": "http_status_code",
+                                                                        "pick_list": [
+                                                                          [
+                                                                            "Success",
+                                                                            "200"
+                                                                          ],
+                                                                          [
+                                                                            "Bad Request",
+                                                                            "400"
+                                                                          ],
+                                                                          [
+                                                                            "Server Error",
+                                                                            "500"
+                                                                          ]
+                                                                        ],
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "label": "Response body",
+                                                                        "name": "response",
+                                                                        "properties": [
+                                                                          {
+                                                                            "control_type": "text",
+                                                                            "label": "result_json",
+                                                                            "name": "result_json",
+                                                                            "type": "string"
+                                                                          }
+                                                                        ],
+                                                                        "type": "object"
+                                                                      }
+                                                                    ],
+                                                                    "input": {
+                                                                      "http_status_code": "200",
+                                                                      "response": {
+                                                                        "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_qual\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                                                      }
+                                                                    },
+                                                                    "keyword": "action",
+                                                                    "name": "return_response",
+                                                                    "number": 31,
+                                                                    "provider": "workato_api_platform",
+                                                                    "title": null,
+                                                                    "uuid": "return-qual-019"
+                                                                  },
+                                                                  {
+                                                                    "as": "is_qual_else",
+                                                                    "block": [
+                                                                      {
+                                                                        "as": "is_match",
+                                                                        "block": [
+                                                                          {
+                                                                            "as": "call_match",
+                                                                            "comment": "Calls the match function with the test arguments.",
+                                                                            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Match Product Gaps\u003c/span\u003e",
+                                                                            "extended_input_schema": [
+                                                                              {
+                                                                                "label": "Parameters",
+                                                                                "name": "parameters",
+                                                                                "properties": [
+                                                                                  {
+                                                                                    "control_type": "text",
+                                                                                    "label": "args_json",
+                                                                                    "name": "args_json",
+                                                                                    "optional": true,
+                                                                                    "type": "string"
+                                                                                  }
+                                                                                ],
+                                                                                "type": "object"
+                                                                              }
+                                                                            ],
+                                                                            "extended_output_schema": [
+                                                                              {
+                                                                                "label": "Result",
+                                                                                "name": "result",
+                                                                                "properties": [
+                                                                                  {
+                                                                                    "control_type": "checkbox",
+                                                                                    "label": "success",
+                                                                                    "name": "success",
+                                                                                    "parse_output": "boolean_conversion",
+                                                                                    "render_input": "boolean_conversion",
+                                                                                    "type": "boolean"
+                                                                                  },
+                                                                                  {
+                                                                                    "control_type": "text",
+                                                                                    "label": "data_json",
+                                                                                    "name": "data_json",
+                                                                                    "type": "string"
+                                                                                  },
+                                                                                  {
+                                                                                    "control_type": "text",
+                                                                                    "label": "error_message",
+                                                                                    "name": "error_message",
+                                                                                    "type": "string"
+                                                                                  }
+                                                                                ],
+                                                                                "type": "object"
+                                                                              }
+                                                                            ],
+                                                                            "input": {
+                                                                              "flow_id": "4231293",
+                                                                              "parameters": {
+                                                                                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"args_json\"]}')}"
+                                                                              }
+                                                                            },
+                                                                            "keyword": "action",
+                                                                            "name": "call_recipe",
+                                                                            "number": 34,
+                                                                            "provider": "workato_recipe_function",
+                                                                            "title": null,
+                                                                            "uuid": "call-match-022"
+                                                                          },
+                                                                          {
+                                                                            "as": "return_match",
+                                                                            "comment": "Returns the function result as JSON text.",
+                                                                            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+                                                                            "extended_input_schema": [
+                                                                              {
+                                                                                "change_on_blur": true,
+                                                                                "control_type": "select",
+                                                                                "extends_schema": true,
+                                                                                "label": "Response",
+                                                                                "name": "http_status_code",
+                                                                                "pick_list": [
+                                                                                  [
+                                                                                    "Success",
+                                                                                    "200"
+                                                                                  ],
+                                                                                  [
+                                                                                    "Bad Request",
+                                                                                    "400"
+                                                                                  ],
+                                                                                  [
+                                                                                    "Server Error",
+                                                                                    "500"
+                                                                                  ]
+                                                                                ],
+                                                                                "type": "string"
+                                                                              },
+                                                                              {
+                                                                                "label": "Response body",
+                                                                                "name": "response",
+                                                                                "properties": [
+                                                                                  {
+                                                                                    "control_type": "text",
+                                                                                    "label": "result_json",
+                                                                                    "name": "result_json",
+                                                                                    "type": "string"
+                                                                                  }
+                                                                                ],
+                                                                                "type": "object"
+                                                                              }
+                                                                            ],
+                                                                            "extended_output_schema": [
+                                                                              {
+                                                                                "change_on_blur": true,
+                                                                                "control_type": "select",
+                                                                                "extends_schema": true,
+                                                                                "label": "Response",
+                                                                                "name": "http_status_code",
+                                                                                "pick_list": [
+                                                                                  [
+                                                                                    "Success",
+                                                                                    "200"
+                                                                                  ],
+                                                                                  [
+                                                                                    "Bad Request",
+                                                                                    "400"
+                                                                                  ],
+                                                                                  [
+                                                                                    "Server Error",
+                                                                                    "500"
+                                                                                  ]
+                                                                                ],
+                                                                                "type": "string"
+                                                                              },
+                                                                              {
+                                                                                "label": "Response body",
+                                                                                "name": "response",
+                                                                                "properties": [
+                                                                                  {
+                                                                                    "control_type": "text",
+                                                                                    "label": "result_json",
+                                                                                    "name": "result_json",
+                                                                                    "type": "string"
+                                                                                  }
+                                                                                ],
+                                                                                "type": "object"
+                                                                              }
+                                                                            ],
+                                                                            "input": {
+                                                                              "http_status_code": "200",
+                                                                              "response": {
+                                                                                "result_json": "={'success' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"success\"]}'), 'data_json' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"data_json\"]}'), 'error_message' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_match\",\"path\":[\"result\",\"error_message\"]}')}.to_json"
+                                                                              }
+                                                                            },
+                                                                            "keyword": "action",
+                                                                            "name": "return_response",
+                                                                            "number": 35,
+                                                                            "provider": "workato_api_platform",
+                                                                            "title": null,
+                                                                            "uuid": "return-match-023"
+                                                                          },
+                                                                          {
+                                                                            "as": "is_match_else",
+                                                                            "block": [
+                                                                              {
+                                                                                "as": "return_bad",
+                                                                                "comment": "Returns 400 for an unknown target.",
+                                                                                "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eBad Request\u003c/span\u003e",
+                                                                                "extended_input_schema": [
+                                                                                  {
+                                                                                    "change_on_blur": true,
+                                                                                    "control_type": "select",
+                                                                                    "extends_schema": true,
+                                                                                    "label": "Response",
+                                                                                    "name": "http_status_code",
+                                                                                    "pick_list": [
+                                                                                      [
+                                                                                        "Success",
+                                                                                        "200"
+                                                                                      ],
+                                                                                      [
+                                                                                        "Bad Request",
+                                                                                        "400"
+                                                                                      ],
+                                                                                      [
+                                                                                        "Server Error",
+                                                                                        "500"
+                                                                                      ]
+                                                                                    ],
+                                                                                    "type": "string"
+                                                                                  },
+                                                                                  {
+                                                                                    "label": "Response body",
+                                                                                    "name": "response",
+                                                                                    "properties": [
+                                                                                      {
+                                                                                        "control_type": "text",
+                                                                                        "label": "result_json",
+                                                                                        "name": "result_json",
+                                                                                        "type": "string"
+                                                                                      }
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                  }
+                                                                                ],
+                                                                                "extended_output_schema": [
+                                                                                  {
+                                                                                    "change_on_blur": true,
+                                                                                    "control_type": "select",
+                                                                                    "extends_schema": true,
+                                                                                    "label": "Response",
+                                                                                    "name": "http_status_code",
+                                                                                    "pick_list": [
+                                                                                      [
+                                                                                        "Success",
+                                                                                        "200"
+                                                                                      ],
+                                                                                      [
+                                                                                        "Bad Request",
+                                                                                        "400"
+                                                                                      ],
+                                                                                      [
+                                                                                        "Server Error",
+                                                                                        "500"
+                                                                                      ]
+                                                                                    ],
+                                                                                    "type": "string"
+                                                                                  },
+                                                                                  {
+                                                                                    "label": "Response body",
+                                                                                    "name": "response",
+                                                                                    "properties": [
+                                                                                      {
+                                                                                        "control_type": "text",
+                                                                                        "label": "result_json",
+                                                                                        "name": "result_json",
+                                                                                        "type": "string"
+                                                                                      }
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                  }
+                                                                                ],
+                                                                                "input": {
+                                                                                  "http_status_code": "400",
+                                                                                  "response": {
+                                                                                    "result_json": "unknown target"
+                                                                                  }
+                                                                                },
+                                                                                "keyword": "action",
+                                                                                "name": "return_response",
+                                                                                "number": 37,
+                                                                                "provider": "workato_api_platform",
+                                                                                "title": null,
+                                                                                "uuid": "return-bad-025"
+                                                                              }
+                                                                            ],
+                                                                            "comment": "Not the match target: check the next target.",
+                                                                            "input": {},
+                                                                            "keyword": "else",
+                                                                            "number": 36,
+                                                                            "uuid": "is-match-else-024"
+                                                                          }
+                                                                        ],
+                                                                        "comment": "Route to the match function.",
+                                                                        "input": {
+                                                                          "conditions": [
+                                                                            {
+                                                                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                                                              "operand": "equals_to",
+                                                                              "rhs": "match",
+                                                                              "uuid": "is_match-c0"
+                                                                            }
+                                                                          ],
+                                                                          "operand": "and",
+                                                                          "type": "compound"
+                                                                        },
+                                                                        "keyword": "if",
+                                                                        "number": 33,
+                                                                        "uuid": "is-match-021"
+                                                                      }
+                                                                    ],
+                                                                    "comment": "Not the qual target: check the next target.",
+                                                                    "input": {},
+                                                                    "keyword": "else",
+                                                                    "number": 32,
+                                                                    "uuid": "is-qual-else-020"
+                                                                  }
+                                                                ],
+                                                                "comment": "Route to the qual function.",
+                                                                "input": {
+                                                                  "conditions": [
+                                                                    {
+                                                                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                                                      "operand": "equals_to",
+                                                                      "rhs": "qual",
+                                                                      "uuid": "is_qual-c0"
+                                                                    }
+                                                                  ],
+                                                                  "operand": "and",
+                                                                  "type": "compound"
+                                                                },
+                                                                "keyword": "if",
+                                                                "number": 29,
+                                                                "uuid": "is-qual-017"
+                                                              }
+                                                            ],
+                                                            "comment": "Not the score target: check the next target.",
+                                                            "input": {},
+                                                            "keyword": "else",
+                                                            "number": 28,
+                                                            "uuid": "is-score-else-016"
+                                                          }
+                                                        ],
+                                                        "comment": "Route to the score function.",
+                                                        "input": {
+                                                          "conditions": [
+                                                            {
+                                                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                                              "operand": "equals_to",
+                                                              "rhs": "score",
+                                                              "uuid": "is_score-c0"
+                                                            }
+                                                          ],
+                                                          "operand": "and",
+                                                          "type": "compound"
+                                                        },
+                                                        "keyword": "if",
+                                                        "number": 25,
+                                                        "uuid": "is-score-013"
+                                                      }
+                                                    ],
+                                                    "comment": "Not the sf target: check the next target.",
+                                                    "input": {},
+                                                    "keyword": "else",
+                                                    "number": 24,
+                                                    "uuid": "is-sf-else-012"
+                                                  }
+                                                ],
+                                                "comment": "Route to the Get deal facts from Salesforce function (read only).",
+                                                "input": {
+                                                  "conditions": [
+                                                    {
+                                                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                                      "operand": "equals_to",
+                                                      "rhs": "sf",
+                                                      "uuid": "is_sf-c0"
+                                                    }
+                                                  ],
+                                                  "operand": "and",
+                                                  "type": "compound"
+                                                },
+                                                "keyword": "if",
+                                                "number": 21,
+                                                "uuid": "is-sf-009"
+                                              }
+                                            ],
+                                            "comment": "Not the jira target: check the next target.",
+                                            "input": {},
+                                            "keyword": "else",
+                                            "number": 20,
+                                            "uuid": "is-jira-else-008"
+                                          }
+                                        ],
+                                        "comment": "Route to the Jira issue operations function (mock table).",
+                                        "input": {
+                                          "conditions": [
+                                            {
+                                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                              "operand": "equals_to",
+                                              "rhs": "jira",
+                                              "uuid": "is_jira-c0"
+                                            }
+                                          ],
+                                          "operand": "and",
+                                          "type": "compound"
+                                        },
+                                        "keyword": "if",
+                                        "number": 17,
+                                        "uuid": "is-jira-005"
+                                      }
+                                    ],
+                                    "comment": "Not this target: check the next target.",
+                                    "input": {},
+                                    "keyword": "else",
+                                    "number": 16,
+                                    "uuid": "is-worker-else-008"
+                                  }
+                                ],
+                                "comment": "Route to the worker function.",
+                                "input": {
+                                  "conditions": [
+                                    {
+                                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                                      "operand": "equals_to",
+                                      "rhs": "worker",
+                                      "uuid": "is_worker-c0"
+                                    }
+                                  ],
+                                  "operand": "and",
+                                  "type": "compound"
+                                },
+                                "keyword": "if",
+                                "number": 13,
+                                "uuid": "is-worker-005"
+                              }
+                            ],
+                            "comment": "Not this target: check the next target.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 12,
+                            "uuid": "is-request-else-004"
+                          }
+                        ],
+                        "comment": "Route to the request function.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                              "operand": "equals_to",
+                              "rhs": "request",
+                              "uuid": "is_request-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 9,
+                        "uuid": "is-request-001"
+                      }
+                    ],
+                    "comment": "Not this target: check the next target.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 8,
+                    "uuid": "is-sev-else-004"
+                  }
+                ],
+                "comment": "Route to the severity function.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+                      "operand": "equals_to",
+                      "rhs": "sev",
+                      "uuid": "is_sev-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 5,
+                "uuid": "is-sev-001"
+              }
+            ],
+            "comment": "Not this target: check the next target.",
+            "input": {},
+            "keyword": "else",
+            "number": 4,
+            "uuid": "is-apply-else-004"
+          }
+        ],
+        "comment": "Route to the ambassador decision function.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"target\"]}')}",
+              "operand": "equals_to",
+              "rhs": "apply",
+              "uuid": "is_apply-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 1,
+        "uuid": "is-apply-001"
+      }
+    ],
+    "comment": "API endpoint used only for testing; target picks which function to call.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Request",
+        "name": "request",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "target",
+            "name": "target",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "operation",
+            "name": "operation",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "event_type",
+            "name": "event_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "dedupe_key",
+            "name": "dedupe_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "actor_type",
+            "name": "actor_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "reason",
+            "name": "reason",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "payload",
+            "name": "payload",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "config_version",
+            "name": "config_version",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "request": {
+        "content_type": "json"
+      },
+      "response": {
+        "content_type": "json",
+        "responses": [
+          {
+            "http_status_code": "200",
+            "name": "Success"
+          },
+          {
+            "http_status_code": "400",
+            "name": "Bad Request"
+          },
+          {
+            "http_status_code": "500",
+            "name": "Server Error"
+          }
+        ]
+      }
+    },
+    "keyword": "trigger",
+    "name": "receive_request",
+    "number": 0,
+    "provider": "workato_api_platform",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_api_platform",
+      "provider": "workato_api_platform",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    }
+  ],
+  "description": "TEMPORARY test tool for phases P1 and P2 (not a design node). Lets the builder call the function recipes (Jira issue operations, Get deal facts from Salesforce and, from P2, Calculate score, Evaluate qualification, Match Product Gaps) through the API collection '[PEP] P1 build tools' to verify them, because function recipes cannot be called by hand. Triggered by a POST to the endpoint with a target and the arguments. Reads and writes whatever the called function reads and writes: Jira issue operations reads and writes '[PEP] Mock Jira issues', the Salesforce function only reads, score and qualification are pure, match only reads the knowledge base. Delete this recipe, its endpoint, the API client and key after testing.",
+  "name": "[PEP] TMP | P1 function test harness (delete after P1 testing)",
+  "private": false,
+  "version": 11
+}

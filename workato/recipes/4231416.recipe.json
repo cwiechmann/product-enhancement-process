@@ -1,0 +1,509 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "key_valid",
+            "block": [
+              {
+                "as": "kind_valid",
+                "block": [
+                  {
+                    "as": "start_worker",
+                    "comment": "Starts the Recalculation worker asynchronously (typed input: product_gap_key, kind): this function does not wait for the run. The worker has concurrency 1, so Workato runs the jobs one at a time.",
+                    "description": "Call \u003cspan class=\"provider\"\u003e[PEP] ENGINE | Recalculation worker\u003c/span\u003e (async)",
+                    "extended_input_schema": [
+                      {
+                        "label": "Parameters",
+                        "name": "parameters",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "product_gap_key",
+                            "name": "product_gap_key",
+                            "optional": false,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "kind",
+                            "name": "kind",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "force",
+                            "name": "force",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "flow_id": "4231415",
+                      "parameters": {
+                        "kind": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"kind\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"kind\"]}').strip : 'recalc')",
+                        "product_gap_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "call_recipe_async",
+                    "number": 4,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "start-worker-004"
+                  },
+                  {
+                    "as": "return_started",
+                    "comment": "Returns at once: the request was handed to the worker.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "requested",
+                            "name": "requested",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "requested",
+                            "name": "requested",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "=''",
+                        "requested": "true",
+                        "success": "true"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 5,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-started-005"
+                  },
+                  {
+                    "as": "kind_valid_else",
+                    "block": [
+                      {
+                        "as": "return_kind_invalid",
+                        "comment": "Returns success=false with the reason.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "requested",
+                                "name": "requested",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "requested",
+                                "name": "requested",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "error_code": "kind must be recalc, release or enrich",
+                            "requested": "false",
+                            "success": "false"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 7,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-kind-invalid-007"
+                      }
+                    ],
+                    "comment": "The kind is not valid.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 6,
+                    "uuid": "kind-valid-else-006"
+                  }
+                ],
+                "comment": "The kind must be recalc, release or enrich (empty means recalc).",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=['recalc', 'release', 'enrich'].include?((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"kind\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"kind\"]}').strip : 'recalc'))",
+                      "operand": "is_true",
+                      "uuid": "kind_valid-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 3,
+                "uuid": "kind-valid-003"
+              },
+              {
+                "as": "key_valid_else",
+                "block": [
+                  {
+                    "as": "return_key_invalid",
+                    "comment": "Returns success=false with the reason.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "requested",
+                            "name": "requested",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "requested",
+                            "name": "requested",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "product_gap_key must be a Jira key like ABC-12 or MOCK-PG-3",
+                        "requested": "false",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 9,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-key-invalid-009"
+                  }
+                ],
+                "comment": "The key is not valid.",
+                "input": {},
+                "keyword": "else",
+                "number": 8,
+                "uuid": "key-valid-else-008"
+              }
+            ],
+            "comment": "The Product Gap key must look like a Jira key.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip).match?(/^[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)*-\\d+$/)",
+                  "operand": "is_true",
+                  "uuid": "key_valid-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "key-valid-002"
+          },
+          {
+            "as": "request_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "requested",
+                        "name": "requested",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "requested",
+                        "name": "requested",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"request_try_catch\",\"path\":[\"message\"]}')}",
+                    "requested": "false",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 11,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-011"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 10,
+            "provider": null,
+            "uuid": "request-try-catch-010"
+          }
+        ],
+        "comment": "Any failure is returned as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: product_gap_key and kind (recalc, release or enrich; empty means recalc). Typed output: success, error_code, requested.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "product_gap_key",
+            "name": "product_gap_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "kind",
+            "name": "kind",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"product_gap_key\", \"label\": \"product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"kind\", \"label\": \"kind\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"requested\", \"label\": \"requested\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (node r_enqueue). Called by every source (an Opp-Gap attached or changed, a Salesforce change, an effort or theme change, a configuration change, a release). Typed input: product_gap_key and kind (recalc, release, enrich). It checks them, starts the Recalculation worker for that one Product Gap asynchronously and returns at once with success, error_code and requested. It never computes anything and never changes a counter. There is no queue table: the worker has concurrency 1, so Workato runs the requests one after the other. Several requests for one gap are harmless: the worker skips the write when nothing changed. No JavaScript.",
+  "name": "[PEP] FUNC | Request recalculation",
+  "private": false,
+  "version": 7
+}

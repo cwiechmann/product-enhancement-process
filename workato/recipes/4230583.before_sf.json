@@ -1,0 +1,748 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "find_opp_gaps",
+        "block": [],
+        "comment": "Asks the Jira issue operations function for all Opp-Gaps in Open, Won or Lost. MOCK today: canned issues, nothing read from Jira. The real function runs the JQL against Jira with no change here.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "operation",
+                "name": "operation",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "args_json",
+                "name": "args_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230531",
+          "parameters": {
+            "args_json": "{\"jql\":\"issuetype = \\\"Opp-Gap\\\" AND status in (Open, Won, Lost)\"}",
+            "operation": "search_jql"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "find-opp-gaps-001"
+      },
+      {
+        "as": "parse_issues",
+        "comment": "Parses the Opp-Gap list from the Jira function so the opportunity ids can be taken with a formula (no JavaScript needed for this).",
+        "description": null,
+        "extended_output_schema": [
+          {
+            "label": "Document",
+            "name": "document",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "label": "Issues",
+                "name": "issues",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "document": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"find_opp_gaps\",\"path\":[\"result\",\"data_json\"]}')}",
+          "sample_document": "{\"mock\": true, \"issues\": [{\"key\": \"MOCK-OG-1\", \"opportunity_id\": \"0067Q00000BckamQAB\", \"status\": \"Open\"}]}"
+        },
+        "keyword": "action",
+        "name": "parse_json_v2",
+        "number": 2,
+        "provider": "json_parser",
+        "title": null,
+        "uuid": "parse-issues-002"
+      },
+      {
+        "as": "read_sf_facts",
+        "block": [],
+        "comment": "Reads the opportunity facts in one batch from the Get deal facts from Salesforce function. MOCK today (canned facts, no Salesforce call); the real function will read Forecast_ARR__c, account ARR and the flagship field read-only.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get deal facts from Salesforce\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "operation",
+                "name": "operation",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "args_json",
+                "name": "args_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230532",
+          "parameters": {
+            "args_json": "=({'opportunity_ids' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_issues\",\"path\":[\"document\",\"issues\"]}') || []).pluck('opportunity_id') - ['', nil]).uniq}).to_json",
+            "operation": "batch_get_opportunities"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 3,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "read-sf-facts-003"
+      },
+      {
+        "as": "diff_facts",
+        "block": [],
+        "comment": "Compares each Opp-Gap with the facts and lists only real changes (new ARR, stage, probability, close date, flagship) and status moves to Won or Lost. An opportunity not found in Salesforce is skipped, never filled in. Why JavaScript: it compares every Opp-Gap with its Salesforce opportunity field by field and builds one update per changed Opp-Gap (a join and a diff over two lists), which formulas cannot do.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eFind what changed\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "issues_json",
+                    "name": "issues_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "facts_json",
+                    "name": "facts_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "label": "changes",
+                "name": "changes",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent",
+                    "name": "parent",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "to_status",
+                    "name": "to_status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "request_id",
+                    "name": "request_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "enqueue",
+                    "name": "enqueue",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "update_args",
+                    "name": "update_args",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "transition_args",
+                    "name": "transition_args",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "count",
+                "name": "count",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "const crypto = require('crypto');\n// Compares the Opp-Gap fields in Jira with the Salesforce facts. Only changed fields are written; Open Opp-Gaps whose opportunity closed are moved to Won or Lost.\nexports.main = ({issues_json, facts_json}) =\u003e {\n  const issues = (JSON.parse(issues_json || '{}').issues) || [];\n  const facts = {};\n  ((JSON.parse(facts_json || '{}').opportunities) || []).forEach(f =\u003e { if (f.found) facts[f.opportunity_id] = f; });\n  const changes = [];\n  issues.forEach(i =\u003e {\n    const f = facts[i.opportunity_id];\n    if (!f) return; // opportunity not found in Salesforce: nothing to sync, never invent values\n    const want = { arr_basis: f.arr, stage: f.stage, stage_probability: f.stage_probability, close_date: f.close_date, flagship: !!f.flagship };\n    const fields = {};\n    Object.keys(want).forEach(k =\u003e { if (JSON.stringify(i[k]) !== JSON.stringify(want[k])) fields[k] = want[k]; });\n    const toStatus = (f.is_closed \u0026\u0026 i.status === 'Open') ? (f.is_won ? 'Won' : 'Lost') : '';\n    if (!Object.keys(fields).length \u0026\u0026 !toStatus) return;\n    const fp = crypto.createHash('sha1').update(JSON.stringify([i.key, fields, toStatus])).digest('hex').slice(0, 16);\n    const rid = 'sf|' + i.parent_product_gap + '|' + fp;\n    changes.push({\n      key: i.key, parent: i.parent_product_gap || '', to_status: toStatus, request_id: rid,\n      enqueue: i.parent_product_gap ? 'true' : 'false',\n      update_args: JSON.stringify({ key: i.key, fields: fields }),\n      transition_args: JSON.stringify({ key: i.key, to_status: toStatus })\n    });\n  });\n  return { changes: changes, count: String(changes.length) };\n};\n",
+          "code_input": {
+            "data": {
+              "facts_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"read_sf_facts\",\"path\":[\"result\",\"data_json\"]}')}",
+              "issues_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"find_opp_gaps\",\"path\":[\"result\",\"data_json\"]}')}"
+            },
+            "schema": "[{\"name\": \"issues_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"issues_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"facts_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"facts_json\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"changes\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"label\": \"changes\", \"properties\": [{\"name\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"key\"}, {\"name\": \"parent\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent\"}, {\"name\": \"to_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"to_status\"}, {\"name\": \"request_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"request_id\"}, {\"name\": \"enqueue\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"enqueue\"}, {\"name\": \"update_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"update_args\"}, {\"name\": \"transition_args\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"transition_args\"}]}, {\"name\": \"count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"count\"}]",
+          "name": "Find what changed"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 4,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "diff-facts-005"
+      },
+      {
+        "as": "apply_each",
+        "block": [
+          {
+            "as": "update_opp_gap",
+            "block": [],
+            "comment": "Writes the changed fields in one call through the Jira issue operations function. MOCK today: the function only echoes the request and writes nothing; the real function will update the Opp-Gap in Jira.",
+            "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "operation",
+                    "name": "operation",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "args_json",
+                    "name": "args_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "mock",
+                    "name": "mock",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "flow_id": "4230531",
+              "parameters": {
+                "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"update_args\"]}')}",
+                "operation": "update_fields"
+              }
+            },
+            "keyword": "action",
+            "name": "call_recipe",
+            "number": 6,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "update-opp-gap-007"
+          },
+          {
+            "as": "needs_transition",
+            "block": [
+              {
+                "as": "transition_opp_gap",
+                "block": [],
+                "comment": "Moves the Opp-Gap from Open to Won or Lost through the Jira issue operations function (MOCK today: nothing is changed).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira issue operations\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "operation",
+                        "name": "operation",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4230531",
+                  "parameters": {
+                    "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"transition_args\"]}')}",
+                    "operation": "transition"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 8,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "transition-opp-gap-009"
+              }
+            ],
+            "comment": "Only when the opportunity closed while the Opp-Gap is still Open.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"to_status\"]}')}",
+                  "operand": "present",
+                  "uuid": "needs_transition-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 7,
+            "uuid": "needs-transition-008"
+          },
+          {
+            "as": "needs_enqueue",
+            "block": [
+              {
+                "as": "request_recalculation",
+                "comment": "Requests a recalculation of the parent Product Gap through the function Request recalculation (starts the worker and returns at once; the worker skips the write when nothing changed).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "product_gap_key",
+                        "name": "product_gap_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "kind",
+                        "name": "kind",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "requested",
+                        "name": "requested",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231416",
+                  "parameters": {
+                    "kind": "recalc",
+                    "product_gap_key": "=_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"parent\"]}')"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 10,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "request-recalculation-010"
+              }
+            ],
+            "comment": "Only when the Opp-Gap has a parent Product Gap: then its recalculation is requested.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"apply_each\",\"path\":[\"enqueue\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "true",
+                  "uuid": "needs_enqueue-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 9,
+            "uuid": "needs-enqueue-010"
+          }
+        ],
+        "clear_scope": "false",
+        "comment": "For each changed Opp-Gap.",
+        "input": {},
+        "keyword": "foreach",
+        "number": 5,
+        "repeat_mode": "simple",
+        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"diff_facts\",\"path\":[\"output\",\"changes\"]}')}",
+        "uuid": "apply-each-006"
+      }
+    ],
+    "comment": "Scheduled trigger, every 60 minutes (a recipe setting, minimum 5). Kept stopped until the functions are real or a mock run is wanted.",
+    "description": "\u003cspan class=\"provider\"\u003eTrigger\u003c/span\u003e every 60 minutes",
+    "dynamicPickListSelection": {
+      "time_unit": "Minutes"
+    },
+    "extended_input_schema": [
+      {
+        "control_type": "integer",
+        "default": "5",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Define repeating schedule. Enter whole numbers only. This field can be set to a minimum of 5 minutes.",
+        "label": "Trigger every",
+        "name": "trigger_every",
+        "optional": false,
+        "suffix": {
+          "text": "minutes"
+        },
+        "type": "string"
+      },
+      {
+        "control_type": "select",
+        "hint": "Select the timezone to use. Leave it blank to use the account default.",
+        "label": "Timezone",
+        "name": "timezone",
+        "optional": true,
+        "pick_list": "timezone_id_global_pick_list",
+        "pick_list_connection_less": true,
+        "type": "string"
+      },
+      {
+        "control_type": "date_time",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "ignore_timezone": true,
+        "label": "Start after",
+        "name": "start_after",
+        "optional": true,
+        "parse_output": "date_time_conversion",
+        "render_input": "date_time_conversion",
+        "since_field": true,
+        "type": "date_time"
+      }
+    ],
+    "input": {
+      "time_unit": "minutes",
+      "trigger_every": "60"
+    },
+    "keyword": "trigger",
+    "name": "scheduled_event",
+    "number": 0,
+    "provider": "clock",
+    "title": null,
+    "unfinished": false,
+    "uuid": "trigger-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "clock",
+      "provider": "clock",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_sfsync). Keeps the revenue facts on every Opp-Gap current. On a schedule (every 60 minutes here; minimum 5 minutes) it finds the Opp-Gaps in status Open, Won or Lost through the Jira issue operations function, reads the matching opportunities through the Get deal facts from Salesforce function (read only), and for every Opp-Gap whose Salesforce facts differ it updates arr_basis, stage, stage_probability, close_date and flagship in one call and moves an Open Opp-Gap to Won or Lost when its opportunity has closed. It then requests a recalculation of the parent Product Gap through the function Request recalculation, which starts the Recalculation worker and returns at once: there is no queue table. Today the Jira function works on the mock table: nothing is written to real Jira or Salesforce. Kept stopped until P3.",
+  "name": "[PEP] Salesforce sync: scheduled refresh of revenue facts on Opp-Gaps",
+  "private": false,
+  "version": 11
+}

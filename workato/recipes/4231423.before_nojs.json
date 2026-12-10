@@ -1,0 +1,545 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_sf",
+        "comment": "Reads the opportunity through the function Get deal facts from Salesforce (shared read-only connection). Only the id is sent.",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Get deal facts from Salesforce\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "operation",
+                "name": "operation",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "args_json",
+                "name": "args_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4230532",
+          "parameters": {
+            "args_json": "={'opportunity_id' =\u003e _dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunityId\"]}')}.to_json",
+            "operation": "get_opportunity"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-sf-001"
+      },
+      {
+        "as": "shape_opportunity",
+        "comment": "Shapes the answer for the Genie, or a clear message when the opportunity does not exist.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eShape the answer\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "ok",
+                    "name": "ok",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "err",
+                    "name": "err",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "found",
+                "name": "found",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "arr",
+                "name": "arr",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "stage",
+                "name": "stage",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "probability",
+                "name": "probability",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "close_date",
+                "name": "close_date",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "flagship",
+                "name": "flagship",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_type",
+                "name": "opportunity_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// Shapes the Salesforce answer for the Genie. Revenue is shown, never asked for.\nexports.main = ({ok, data_json, err}) =\u003e {\n  let d = null; try { d = JSON.parse(data_json || 'null'); } catch (e) { d = null; }\n  const o = d \u0026\u0026 d.opportunity ? d.opportunity : null; const s = (x) =\u003e (x === undefined || x === null) ? '' : String(x);\n  if (String(ok) !== 'true' || !o) return { found: 'false', opportunity_id: '', account_id: '', arr: '', stage: '', probability: '', close_date: '', flagship: '', opportunity_type: '', message: 'The opportunity could not be checked: ' + s(err || 'Salesforce did not answer') };\n  if (!o.found) return { found: 'false', opportunity_id: s(o.opportunity_id), account_id: '', arr: '', stage: '', probability: '', close_date: '', flagship: '', opportunity_type: '', message: 'No opportunity with this id exists. Ask the person for the correct opportunity id (15 or 18 characters).' };\n  return { found: 'true', opportunity_id: s(o.opportunity_id), account_id: s(o.account_id), arr: s(o.arr), stage: s(o.stage), probability: s(o.stage_probability), close_date: s(o.close_date), flagship: s(o.flagship), opportunity_type: s(o.opportunity_type), message: 'Opportunity found.' };\n};\n",
+          "code_input": {
+            "data": {
+              "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"data_json\"]}')}",
+              "err": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"error_message\"]}')}",
+              "ok": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf\",\"path\":[\"result\",\"success\"]}')}"
+            },
+            "schema": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"data_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"data_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"err\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"err\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"found\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"found\"}, {\"name\": \"opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opportunity_id\"}, {\"name\": \"account_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"account_id\"}, {\"name\": \"arr\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"arr\"}, {\"name\": \"stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"stage\"}, {\"name\": \"probability\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"probability\"}, {\"name\": \"close_date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"close_date\"}, {\"name\": \"flagship\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"flagship\"}, {\"name\": \"opportunity_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opportunity_type\"}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"message\"}]",
+          "name": "Shape the answer"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 2,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "shape-opportunity-002"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the opportunity facts or a message.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "true when the opportunity exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Opportunity id",
+                "name": "opportunityId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Account id",
+                "name": "accountId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "ARR of the opportunity from Salesforce. Show it, never ask the person for it.",
+                "label": "ARR",
+                "name": "arr",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Stage",
+                "name": "stage",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "0 to 1",
+                "label": "Probability",
+                "name": "probability",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Close date",
+                "name": "closeDate",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "true or false",
+                "label": "Flagship account",
+                "name": "flagship",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "for example Renewal with Churn",
+                "label": "Opportunity type",
+                "name": "opportunityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the opportunity was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "true when the opportunity exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Opportunity id",
+                "name": "opportunityId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Account id",
+                "name": "accountId",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "ARR of the opportunity from Salesforce. Show it, never ask the person for it.",
+                "label": "ARR",
+                "name": "arr",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Stage",
+                "name": "stage",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "0 to 1",
+                "label": "Probability",
+                "name": "probability",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Close date",
+                "name": "closeDate",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "true or false",
+                "label": "Flagship account",
+                "name": "flagship",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "for example Renewal with Churn",
+                "label": "Opportunity type",
+                "name": "opportunityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the opportunity was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "accountId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"account_id\"]}')}",
+            "arr": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"arr\"]}')}",
+            "closeDate": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"close_date\"]}')}",
+            "flagship": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"flagship\"]}')}",
+            "found": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"found\"]}')}",
+            "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"message\"]}')}",
+            "opportunityId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"opportunity_id\"]}')}",
+            "opportunityType": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"opportunity_type\"]}')}",
+            "probability": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"probability\"]}')}",
+            "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_opportunity\",\"path\":[\"output\",\"stage\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 3,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-003"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills the parameters from the conversation.",
+    "description": "Start \u003cspan class=\"provider\"\u003eGet opportunity details\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "Salesforce opportunity id, 15 or 18 letters and digits. Only the id is sent to Salesforce.",
+            "label": "Opportunity id",
+            "name": "opportunityId",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nChecks that a Salesforce opportunity exists and returns its ARR, stage, probability, close date, account, flagship flag and type. Read only.\n\nWHEN TO USE\n- The person names an opportunity (by id) that a missing capability is blocking or putting at risk.\n- Before submitting an Opp-Gap, to check the opportunity exists.\n\nWHEN NOT TO USE\n- To change anything in Salesforce.\n- To ask the person for revenue: the revenue always comes from Salesforce.",
+      "parameters_schema_json": "[{\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Salesforce opportunity id, 15 or 18 letters and digits. Only the id is sent to Salesforce.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"found\", \"label\": \"Found\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"true when the opportunity exists\"}, {\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"accountId\", \"label\": \"Account id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"arr\", \"label\": \"ARR\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"ARR of the opportunity from Salesforce. Show it, never ask the person for it.\"}, {\"name\": \"stage\", \"label\": \"Stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"probability\", \"label\": \"Probability\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"0 to 1\"}, {\"name\": \"closeDate\", \"label\": \"Close date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"flagship\", \"label\": \"Flagship account\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"true or false\"}, {\"name\": \"opportunityType\", \"label\": \"Opportunity type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"for example Renewal with Churn\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Say this to the person if the opportunity was not found.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nChecks that a Salesforce opportunity exists and returns its ARR, stage, probability, close date, account, flagship flag and type. Read only.\n\nWHEN TO USE\n- The person names an opportunity (by id) that a missing capability is blocking or putting at risk.\n- Before submitting an Opp-Gap, to check the opportunity exists.\n\nWHEN NOT TO USE\n- To change anything in Salesforce.\n- To ask the person for revenue: the revenue always comes from Salesforce.",
+  "name": "Get opportunity details",
+  "private": false,
+  "version": 1
+}

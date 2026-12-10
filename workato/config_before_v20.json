@@ -1,0 +1,172 @@
+{
+ "severity_weight_blocker": {
+  "param_key": "severity_weight_blocker",
+  "value": null,
+  "description": "Score weight (a number, 1.0 in the spec example) for an Opp-Gap with severity BLOCKER; set by the process owner after the backtest (spec section 5, 8)."
+ },
+ "severity_weight_major": {
+  "param_key": "severity_weight_major",
+  "value": null,
+  "description": "Score weight (a number, 0.6 in the spec example) for severity MAJOR; set by the process owner after the backtest (spec section 5, 8)."
+ },
+ "severity_weight_competitive": {
+  "param_key": "severity_weight_competitive",
+  "value": null,
+  "description": "Score weight (a number, 0.3 in the spec example) for severity COMPETITIVE_DISADVANTAGE; set by the process owner after the backtest (spec section 5, 8)."
+ },
+ "severity_weight_nice": {
+  "param_key": "severity_weight_nice",
+  "value": null,
+  "description": "Score weight (a number, 0.1 in the spec example) for severity NICE_TO_HAVE; set by the process owner after the backtest (spec section 5, 8)."
+ },
+ "won_factor": {
+  "param_key": "won_factor",
+  "value": null,
+  "description": "Stage factor (0 to 1, 0.5 in the spec example) applied to the ARR of a Won new-logo or expansion Opp-Gap; set by the process owner (spec section 5, 8)."
+ },
+ "flagship_factor": {
+  "param_key": "flagship_factor",
+  "value": null,
+  "description": "Multiplier (1.5 in the spec example) applied to the counted amount when the account is flagship; set by the process owner (spec section 5, 8)."
+ },
+ "revenue_threshold_T": {
+  "param_key": "revenue_threshold_T",
+  "value": null,
+  "description": "Weighted revenue in currency units (the T of the qualification rule) above which a Product Gap qualifies on revenue; set by the process owner (spec section 7, 8)."
+ },
+ "large_deal_limit": {
+  "param_key": "large_deal_limit",
+  "value": null,
+  "description": "ARR in currency units above which a single Opp-Gap counts as a large deal for the qualification exception; set by the process owner (spec section 7, 8)."
+ },
+ "quick_win_max_size": {
+  "param_key": "quick_win_max_size",
+  "value": null,
+  "description": "Largest effort size (S, M, L or XL) that still counts as a quick win; set by Product (spec section 7, 8)."
+ },
+ "quick_win_bar": {
+  "param_key": "quick_win_bar",
+  "value": null,
+  "description": "Minimum score or revenue bar a quick-win Product Gap must reach to qualify; set by the process owner (spec section 7, 8)."
+ },
+ "match_high_cutoff": {
+  "param_key": "match_high_cutoff",
+  "value": null,
+  "description": "Similarity cutoff (0 to 1) at or above which a candidate Product Gap counts as a high-confidence match; set by the process owner (spec section 6, 8)."
+ },
+ "match_low_cutoff": {
+  "param_key": "match_low_cutoff",
+  "value": null,
+  "description": "Similarity cutoff (0 to 1) below which no candidate is offered as a match; set by the process owner (spec section 6, 8)."
+ },
+ "lost_deal_window_months": {
+  "param_key": "lost_deal_window_months",
+  "value": null,
+  "description": "Number of trailing months (12 in the spec example) in which lost deals still count at full ARR; set by the process owner (spec section 5, 8, open item 14.6)."
+ },
+ "ambassador_reminder_days": {
+  "param_key": "ambassador_reminder_days",
+  "value": null,
+  "description": "Days after which an ambassador is reminded of a Pending review item; set by the process owner (spec section 4, 8)."
+ },
+ "effort_value_S": {
+  "param_key": "effort_value_S",
+  "value": null,
+  "description": "Divisor for effort size S in the score (1 in the spec example); set by Product (spec section 5, 8)."
+ },
+ "effort_value_M": {
+  "param_key": "effort_value_M",
+  "value": null,
+  "description": "Divisor for effort size M in the score (3 in the spec example); set by Product (spec section 5, 8)."
+ },
+ "effort_value_L": {
+  "param_key": "effort_value_L",
+  "value": null,
+  "description": "Divisor for effort size L in the score (5 in the spec example); set by Product (spec section 5, 8)."
+ },
+ "effort_value_XL": {
+  "param_key": "effort_value_XL",
+  "value": null,
+  "description": "Divisor for effort size XL in the score (8 in the spec example); set by Product (spec section 5, 8)."
+ },
+ "stage_factor_lost_new_logo_expansion": {
+  "param_key": "stage_factor_lost_new_logo_expansion",
+  "value": null,
+  "description": "Stage factor for a new-logo or expansion Opp-Gap whose opportunity closed Lost; empty means fail closed until the process owner answers question a1."
+ },
+ "lost_deal_window_mode": {
+  "param_key": "lost_deal_window_mode",
+  "value": null,
+  "description": "How the lost-deal window ends: WINDOW (months) or UNTIL_RELEASE; empty until the process owner decides (open item 14.6)."
+ },
+ "delivered_signal_mode": {
+  "param_key": "delivered_signal_mode",
+  "value": null,
+  "description": "Which signal marks a Product Gap as delivered (open item 14.5); empty keeps the release recipe stopped, decided by Product."
+ },
+ "score_tiebreak_rule": {
+  "param_key": "score_tiebreak_rule",
+  "value": null,
+  "description": "How equal scores are ordered; empty means key order, decided by the process owner (open item 14.12)."
+ },
+ "recalc_batch_size": {
+  "param_key": "recalc_batch_size",
+  "value": null,
+  "description": "Number of Product Gaps per recalculation chunk; empty means one chunk, sized by the builder in the pilot."
+ },
+ "recalc_max_attempts": {
+  "param_key": "recalc_max_attempts",
+  "value": null,
+  "description": "Maximum attempts for a failed recalculation request before it is marked failed; empty until sized in the pilot, set by the builder."
+ },
+ "attach_to_decided_gap_policy": {
+  "param_key": "attach_to_decided_gap_policy",
+  "value": "HOLD_FOR_PRODUCT",
+  "description": "What happens to a new Opp-Gap attached to an already decided Product Gap: ATTACH_AND_RECALC, ATTACH_AND_NOTIFY_PRODUCT or HOLD_FOR_PRODUCT (default); decided by the process owner (question a4)."
+ },
+ "declined_release_policy": {
+  "param_key": "declined_release_policy",
+  "value": "RELEASE_WITH_REASON",
+  "description": "What happens to Opp-Gaps when a Product Gap is declined; default RELEASE_WITH_REASON; decided by the process owner (open item 14.5)."
+ },
+ "flagship_threshold_bypass_enabled": {
+  "param_key": "flagship_threshold_bypass_enabled",
+  "value": "true",
+  "description": "true lets a flagship account qualify a Product Gap below the revenue threshold; decided by the process owner (spec section 7, open item 14.3)."
+ },
+ "churn_risk_requires_validation": {
+  "param_key": "churn_risk_requires_validation",
+  "value": "false",
+  "description": "true means a CHURN_RISK Opp-Gap needs human validation before it counts; default false; decided by the process owner (open item 14.4)."
+ },
+ "pending_stale_action": {
+  "param_key": "pending_stale_action",
+  "value": "REMIND_ONLY",
+  "description": "What happens to an Opp-Gap that stays Pending review too long: REMIND_ONLY (default); decided by the process owner (open item 14.8)."
+ },
+ "qualification_path_precedence": {
+  "param_key": "qualification_path_precedence",
+  "value": "THRESHOLD then table order of section 7",
+  "description": "Order in which qualification paths are checked: THRESHOLD, then the table order of spec section 7; editable by the process owner."
+ },
+ "notify_mode": {
+  "param_key": "notify_mode",
+  "value": "DRAFT_ONLY",
+  "description": "DRAFT_ONLY (default) writes notifications as drafts and sends nothing; changing it to send is a decision of the process owner."
+ },
+ "eng_comment_min_interval_hours": {
+  "param_key": "eng_comment_min_interval_hours",
+  "value": "24",
+  "description": "Minimum hours between two engineering comments on the same ticket (24 means at most once a day); set by the process owner (spec section 9)."
+ },
+ "eng_comment_change_rule": {
+  "param_key": "eng_comment_change_rule",
+  "value": "any change in text",
+  "description": "When a new engineering comment is allowed: 'any change in text' by default; set by the process owner (spec section 9)."
+ },
+ "opp_gap_parent_mode": {
+  "param_key": "opp_gap_parent_mode",
+  "value": null,
+  "description": "Whether an Opp-Gap is linked to its Product Gap as PARENT or ISSUE_LINK; empty until the Jira admin confirms (open item 14.10)."
+ }
+}

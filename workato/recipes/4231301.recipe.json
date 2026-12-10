@@ -1,0 +1,683 @@
+{
+  "code": {
+    "as": "api_trigger",
+    "block": [
+      {
+        "as": "parse_cases",
+        "comment": "Why JS: validate a case list, CSV with quotes",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eParse the cases\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "cases_json",
+                    "name": "cases_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "csv_text",
+                    "name": "csv_text",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "dry_run",
+                    "name": "dry_run",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "ok",
+                "name": "ok",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "write",
+                "name": "write",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "label": "rows",
+                "name": "rows",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "case_id",
+                    "name": "case_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "case_type",
+                    "name": "case_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "request_summary",
+                    "name": "request_summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "request_description",
+                    "name": "request_description",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_type",
+                    "name": "gap_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "product_area",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "capability_type",
+                    "name": "capability_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "expected_product_gap_key",
+                    "name": "expected_product_gap_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "is_duplicate",
+                    "name": "is_duplicate",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "payload_json",
+                    "name": "payload_json",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "source",
+                    "name": "source",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "note",
+                    "name": "note",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "label": "count",
+                "name": "count",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "summary_json",
+                "name": "summary_json",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// Golden set seeder: parses cases given by hand (cases_json, a JSON array) or as CSV text (csv_text,\n// header row + one row per case) into golden set rows. Nothing is invented: a case without the needed\n// fields is reported and nothing is written.\n// Why JS: validates a whole list of cases (types, duplicates, CSV quoting) and reports every error at once.\nconst FIELDS = ['case_id', 'case_type', 'request_summary', 'request_description', 'gap_type', 'product_area', 'capability_type', 'expected_product_gap_key', 'is_duplicate', 'payload_json', 'note'];\n\n// Reads CSV text into rows of cells. Handles quoted cells, doubled quotes and line breaks inside quotes.\nconst parseCsv = (text) =\u003e {\n  const rows = [];\n  let row = [];\n  let cell = '';\n  let inQuotes = false;\n  const endRow = () =\u003e {\n    row.push(cell);\n    cell = '';\n    if (row.some(x =\u003e x !== '')) rows.push(row);\n    row = [];\n  };\n  for (let i = 0; i \u003c text.length; i++) {\n    const c = text[i];\n    if (inQuotes) {\n      if (c !== '\"') {\n        cell += c;\n      } else if (text[i + 1] === '\"') {\n        cell += '\"';\n        i++;\n      } else {\n        inQuotes = false;\n      }\n    } else if (c === '\"') {\n      inQuotes = true;\n    } else if (c === ',') {\n      row.push(cell);\n      cell = '';\n    } else if (c === '\\n' || c === '\\r') {\n      if (c === '\\r' \u0026\u0026 text[i + 1] === '\\n') i++;\n      endRow();\n    } else {\n      cell += c;\n    }\n  }\n  row.push(cell);\n  if (row.some(x =\u003e x !== '')) rows.push(row);\n  return rows;\n};\n\nexports.main = ({cases_json, csv_text, dry_run}) =\u003e {\n  const errors = [];\n  const rows = [];\n  let items = [];\n\n  // Cases given by hand.\n  if (String(cases_json || '').trim() !== '') {\n    try {\n      const parsed = JSON.parse(cases_json);\n      const list = Array.isArray(parsed) ? parsed : [parsed];\n      items = list.map(o =\u003e Object.assign({ _source: 'hand' }, o));\n    } catch (e) {\n      errors.push('cases_json is not valid JSON');\n    }\n  }\n\n  // Cases given as CSV: the first row names the columns.\n  if (String(csv_text || '').trim() !== '') {\n    const table = parseCsv(String(csv_text));\n    const head = (table[0] || []).map(h =\u003e h.trim());\n    const unknown = head.filter(h =\u003e !FIELDS.includes(h));\n    if (unknown.length) errors.push('unknown CSV column(s): ' + unknown.join(', '));\n    table.slice(1).forEach(cells =\u003e {\n      const item = { _source: 'csv' };\n      head.forEach((name, i) =\u003e { item[name] = cells[i] === undefined ? '' : cells[i]; });\n      items.push(item);\n    });\n  }\n  if (!items.length \u0026\u0026 !errors.length) errors.push('no cases given: pass cases_json or csv_text');\n\n  // Check every case; the first problem of a case is reported and the case is skipped.\n  const seen = new Set();\n  items.forEach((item, index) =\u003e {\n    const id = String(item.case_id || '').trim();\n    const where = 'case ' + (index + 1) + (id ? ' (' + id + ')' : '');\n    const type = String(item.case_type || 'match').trim();\n    if (!id) { errors.push(where + ': case_id required'); return; }\n    if (seen.has(id)) { errors.push(where + ': duplicate case_id in this upload'); return; }\n    seen.add(id);\n    if (!['match', 'score'].includes(type)) { errors.push(where + ': case_type must be match or score'); return; }\n\n    const duplicate = String(item.is_duplicate === undefined ? '' : item.is_duplicate).trim().toLowerCase();\n    if (type === 'match') {\n      if (!String(item.request_summary || item.request_description || '').trim()) {\n        errors.push(where + ': request_summary or request_description required');\n        return;\n      }\n      if (!['true', 'false'].includes(duplicate)) {\n        errors.push(where + ': is_duplicate must be true or false');\n        return;\n      }\n      if (duplicate === 'true' \u0026\u0026 !String(item.expected_product_gap_key || '').trim()) {\n        errors.push(where + ': expected_product_gap_key required when is_duplicate is true');\n        return;\n      }\n    } else {\n      // Score case: the payload must be JSON with an opp_gaps list.\n      try {\n        const payload = JSON.parse(item.payload_json || '');\n        if (!payload || !Array.isArray(payload.opp_gaps)) throw new Error('no opp_gaps');\n      } catch (e) {\n        errors.push(where + ': payload_json must be JSON with an opp_gaps array');\n        return;\n      }\n    }\n    rows.push({\n      case_id: id,\n      case_type: type,\n      request_summary: String(item.request_summary || ''),\n      request_description: String(item.request_description || ''),\n      gap_type: String(item.gap_type || ''),\n      product_area: String(item.product_area || ''),\n      capability_type: String(item.capability_type || ''),\n      expected_product_gap_key: String(item.expected_product_gap_key || ''),\n      is_duplicate: duplicate === 'true' ? 'true' : 'false',\n      payload_json: String(item.payload_json || ''),\n      source: item._source,\n      note: String(item.note || '')\n    });\n  });\n\n  const source = Array.from(new Set(items.map(o =\u003e o._source))).join('+');\n  const ok = errors.length === 0;\n  const isDryRun = String(dry_run || '').toLowerCase() === 'true';\n  return {\n    ok: String(ok),\n    write: String(ok \u0026\u0026 !isDryRun),\n    rows: ok ? rows : [],\n    count: String(rows.length),\n    summary_json: JSON.stringify({ ok: ok, dry_run: isDryRun, cases: rows.length, source: source, errors: errors })\n  };\n};\n",
+          "code_input": {
+            "data": {
+              "cases_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"cases_json\"]}')}",
+              "csv_text": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"csv_text\"]}')}",
+              "dry_run": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"api_trigger\",\"path\":[\"request\",\"dry_run\"]}')}"
+            },
+            "schema": "[{\"name\": \"cases_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"cases_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"csv_text\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"csv_text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"dry_run\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"dry_run\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"ok\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"ok\"}, {\"name\": \"write\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"write\"}, {\"name\": \"rows\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"label\": \"rows\", \"properties\": [{\"name\": \"case_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"case_id\"}, {\"name\": \"case_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"case_type\"}, {\"name\": \"request_summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"request_summary\"}, {\"name\": \"request_description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"request_description\"}, {\"name\": \"gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"gap_type\"}, {\"name\": \"product_area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"product_area\"}, {\"name\": \"capability_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"capability_type\"}, {\"name\": \"expected_product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"expected_product_gap_key\"}, {\"name\": \"is_duplicate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"is_duplicate\"}, {\"name\": \"payload_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"payload_json\"}, {\"name\": \"source\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"source\"}, {\"name\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"note\"}]}, {\"name\": \"count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"count\"}, {\"name\": \"summary_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary_json\"}]",
+          "name": "Parse the cases"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 1,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "parse-cases-001"
+      },
+      {
+        "as": "cases_valid",
+        "block": [
+          {
+            "as": "should_write",
+            "block": [
+              {
+                "as": "seed_each",
+                "block": [
+                  {
+                    "as": "upsert_case",
+                    "comment": "Upserts the case in the golden set by case_id, so uploading the same file twice does not duplicate. decided_by and decided_at stay empty until a person confirms the case.",
+                    "description": "Upsert \u003cspan class=\"provider\"\u003erecord\u003c/span\u003e in \u003cspan class=\"provider\"\u003e[PEP] Backtest golden set\u003c/span\u003e",
+                    "dynamicPickListSelection": {
+                      "table_id": "[PEP] Backtest golden set"
+                    },
+                    "extended_input_schema": [
+                      {
+                        "label": "Parameters",
+                        "name": "parameters",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "case_id",
+                            "name": "7f48b50d_3679_4055_b028_720b53998d11",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "case_type",
+                            "name": "53516657_94f3_46ce_9efc_ab279b4f1cbd",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "request_summary",
+                            "name": "3c5dde3c_2701_45fd_a1ab_4ced4f661d90",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "request_description",
+                            "name": "0f9dde6c_cd49_4ff0_96c5_bb719da43e5b",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "9ba38e19_2c19_466b_b288_30166ffdca25",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "product_area",
+                            "name": "558f6c8e_b32a_425a_b345_74a4f35f3f70",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "capability_type",
+                            "name": "ee63fd23_4d00_4945_877b_e8c3c6a240ec",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "expected_product_gap_key",
+                            "name": "757b8c51_5277_4064_8011_543f6c805c63",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "payload_json",
+                            "name": "21b76748_49c1_469a_8d0e_f02e66cfbec0",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "source",
+                            "name": "b52dbc78_bedd_4ae4_b7a9_7d0de3083fe7",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "note",
+                            "name": "08402c75_425b_4d4e_82ac_2cd1c9995a46",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "is_duplicate",
+                            "name": "4dbd9117_a9ef_4575_b607_b1699cf9acf0",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "parameters": {
+                        "08402c75_425b_4d4e_82ac_2cd1c9995a46": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"note\"]}')}",
+                        "0f9dde6c_cd49_4ff0_96c5_bb719da43e5b": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"request_description\"]}')}",
+                        "21b76748_49c1_469a_8d0e_f02e66cfbec0": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"payload_json\"]}')}",
+                        "3c5dde3c_2701_45fd_a1ab_4ced4f661d90": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"request_summary\"]}')}",
+                        "4dbd9117_a9ef_4575_b607_b1699cf9acf0": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"is_duplicate\"]}') == 'true')",
+                        "53516657_94f3_46ce_9efc_ab279b4f1cbd": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"case_type\"]}')}",
+                        "558f6c8e_b32a_425a_b345_74a4f35f3f70": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"product_area\"]}')}",
+                        "757b8c51_5277_4064_8011_543f6c805c63": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"expected_product_gap_key\"]}')}",
+                        "7f48b50d_3679_4055_b028_720b53998d11": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"case_id\"]}')}",
+                        "9ba38e19_2c19_466b_b288_30166ffdca25": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"gap_type\"]}')}",
+                        "b52dbc78_bedd_4ae4_b7a9_7d0de3083fe7": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"source\"]}')}",
+                        "ee63fd23_4d00_4945_877b_e8c3c6a240ec": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"seed_each\",\"path\":[\"capability_type\"]}')}"
+                      },
+                      "primary_field_id": "7f48b50d-3679-4055-b028-720b53998d11",
+                      "table_id": "39066"
+                    },
+                    "keyword": "action",
+                    "name": "upsert_record",
+                    "number": 5,
+                    "provider": "workato_db_table",
+                    "title": null,
+                    "uuid": "upsert-case-005"
+                  }
+                ],
+                "clear_scope": "false",
+                "comment": "For each valid case.",
+                "input": {},
+                "keyword": "foreach",
+                "number": 4,
+                "repeat_mode": "simple",
+                "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"parse_cases\",\"path\":[\"output\",\"rows\"]}')}",
+                "uuid": "seed-each-004"
+              }
+            ],
+            "comment": "dry_run=true stops here: the answer shows what would be written.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"parse_cases\",\"path\":[\"output\",\"write\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "true",
+                  "uuid": "should_write-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 3,
+            "uuid": "should-write-003"
+          },
+          {
+            "as": "return_ok",
+            "comment": "Returns how many cases were checked or written.",
+            "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eSuccess\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "change_on_blur": true,
+                "control_type": "select",
+                "extends_schema": true,
+                "label": "Response",
+                "name": "http_status_code",
+                "pick_list": [
+                  [
+                    "Success",
+                    "200"
+                  ],
+                  [
+                    "Bad Request",
+                    "400"
+                  ],
+                  [
+                    "Server Error",
+                    "500"
+                  ]
+                ],
+                "type": "string"
+              },
+              {
+                "label": "Response body",
+                "name": "response",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "change_on_blur": true,
+                "control_type": "select",
+                "extends_schema": true,
+                "label": "Response",
+                "name": "http_status_code",
+                "pick_list": [
+                  [
+                    "Success",
+                    "200"
+                  ],
+                  [
+                    "Bad Request",
+                    "400"
+                  ],
+                  [
+                    "Server Error",
+                    "500"
+                  ]
+                ],
+                "type": "string"
+              },
+              {
+                "label": "Response body",
+                "name": "response",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "http_status_code": "200",
+              "response": {
+                "result_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"parse_cases\",\"path\":[\"output\",\"summary_json\"]}')}"
+              }
+            },
+            "keyword": "action",
+            "name": "return_response",
+            "number": 6,
+            "provider": "workato_api_platform",
+            "title": null,
+            "uuid": "return-ok-006"
+          },
+          {
+            "as": "cases_valid_else",
+            "block": [
+              {
+                "as": "return_rejected",
+                "comment": "Returns 400 with every error found; nothing was written.",
+                "description": "\u003cspan class=\"step-statement step-statement_return-variant\"\u003eReturn\u003c/span\u003e\u003cspan class=\"provider\"\u003eBad Request\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "change_on_blur": true,
+                    "control_type": "select",
+                    "extends_schema": true,
+                    "label": "Response",
+                    "name": "http_status_code",
+                    "pick_list": [
+                      [
+                        "Success",
+                        "200"
+                      ],
+                      [
+                        "Bad Request",
+                        "400"
+                      ],
+                      [
+                        "Server Error",
+                        "500"
+                      ]
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "label": "Response body",
+                    "name": "response",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "http_status_code": "400",
+                  "response": {
+                    "result_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"parse_cases\",\"path\":[\"output\",\"summary_json\"]}')}"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_response",
+                "number": 8,
+                "provider": "workato_api_platform",
+                "title": null,
+                "uuid": "return-rejected-008"
+              }
+            ],
+            "comment": "At least one case is not valid.",
+            "input": {},
+            "keyword": "else",
+            "number": 7,
+            "uuid": "cases-valid-else-007"
+          }
+        ],
+        "comment": "Only a fully valid upload is written.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"parse_cases\",\"path\":[\"output\",\"ok\"]}')}",
+              "operand": "equals_to",
+              "rhs": "true",
+              "uuid": "cases_valid-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 2,
+        "uuid": "cases-valid-002"
+      }
+    ],
+    "comment": "API endpoint, called by hand with curl. Accepts cases given by hand (cases_json) or a CSV file as text (csv_text); dry_run=true only checks them.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Request",
+        "name": "request",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "cases_json",
+            "name": "cases_json",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "csv_text",
+            "name": "csv_text",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "dry_run",
+            "name": "dry_run",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "request": {
+        "content_type": "json"
+      },
+      "response": {
+        "content_type": "json",
+        "responses": [
+          {
+            "http_status_code": "200",
+            "name": "Success"
+          },
+          {
+            "http_status_code": "400",
+            "name": "Bad Request"
+          },
+          {
+            "http_status_code": "500",
+            "name": "Server Error"
+          }
+        ]
+      }
+    },
+    "keyword": "trigger",
+    "name": "receive_request",
+    "number": 0,
+    "provider": "workato_api_platform",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_api_platform",
+      "provider": "workato_api_platform",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node m_seed). A throwaway one-shot seeder, called with curl on an API endpoint. It loads ONLY data you supply: either a handful of cases given by hand (cases_json, a JSON array) or one or more CSV files as text (csv_text, a header row and one row per case; columns case_id, case_type, request_summary, request_description, gap_type, product_area, capability_type, expected_product_gap_key, is_duplicate, payload_json, note). A case of type match needs a request text and is_duplicate (and the expected Product Gap key when it is a duplicate); a case of type score needs payload_json with the Opp-Gaps to replay. Every case is checked first and nothing is written if one is wrong; dry_run=true only reports what would be written. Cases are upserted by case_id into '[PEP] Backtest golden set' with decided_by and decided_at empty until a person confirms them. Nothing is invented and nothing is sent to Jira or Salesforce. Delete it after use. It has not been run with data: it waits for your sample cases.",
+  "name": "[PEP] TMP | Golden set seeder",
+  "private": false,
+  "version": 4
+}

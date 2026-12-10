@@ -1,0 +1,1218 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "compute_score",
+            "comment": "Why JS: per-row rules and churn de-duplication",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eCalculate score\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "label": "config",
+                        "name": "config",
+                        "of": "object",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "param_key",
+                            "name": "param_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "value",
+                            "name": "value",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "effort_size",
+                        "name": "effort_size",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "strategic_multiplier",
+                        "name": "strategic_multiplier",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "as_of",
+                        "name": "as_of",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "label": "opp_gaps",
+                        "name": "opp_gaps",
+                        "of": "object",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "gap_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity",
+                            "name": "severity",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "stage_probability",
+                            "name": "stage_probability",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "flagship",
+                            "name": "flagship",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "account_id",
+                            "name": "account_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "created_at",
+                            "name": "created_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "closed_at",
+                            "name": "closed_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "is_churn_opportunity",
+                            "name": "is_churn_opportunity",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "churn_opportunity_id",
+                            "name": "churn_opportunity_id",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "optional": true,
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "weighted_revenue",
+                    "name": "weighted_revenue",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_pipeline",
+                    "name": "split_pipeline",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_installed_base",
+                    "name": "split_installed_base",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_lost",
+                    "name": "split_lost",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "effort_value",
+                    "name": "effort_value",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "strategic_multiplier",
+                    "name": "strategic_multiplier",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "attached_count",
+                    "name": "attached_count",
+                    "optional": true,
+                    "type": "integer"
+                  },
+                  {
+                    "label": "per_opp_gap",
+                    "name": "per_opp_gap",
+                    "of": "object",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "key",
+                        "name": "key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "counted_amount",
+                        "name": "counted_amount",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "churn_carriers",
+                    "name": "churn_carriers",
+                    "of": "object",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "churn_opportunity_id",
+                        "name": "churn_opportunity_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "notes",
+                    "name": "notes",
+                    "of": "string",
+                    "optional": true,
+                    "type": "array"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// FUNC | Calculate score (pure function, no Jira, no Salesforce, no tables). Implements spec section 5.\n// Why JS: per Opp-Gap rules with exceptions, a churn-risk de-duplication across Opp-Gaps\n// (highest severity weight wins) and a configuration lookup; formulas cannot loop over\n// rows with several outcomes per row.\n// Fails closed: a missing or non-numeric configuration value that the calculation needs\n// gives success=false and names the key(s).\n\nconst SEVERITY_KEYS = {\n  BLOCKER: 'severity_weight_blocker',\n  MAJOR: 'severity_weight_major',\n  COMPETITIVE_DISADVANTAGE: 'severity_weight_competitive',\n  NICE_TO_HAVE: 'severity_weight_nice'\n};\nconst COUNTING_STATUSES = ['Open', 'Won', 'Lost'];\n\nexports.main = ({\n  config,\n  effort_size,\n  strategic_multiplier,\n  as_of,\n  opp_gaps\n}) =\u003e {\n  const fail = (message, missingKeys) =\u003e ({\n    success: false,\n    error_code: message,\n    missing_keys: missingKeys || [],\n    weighted_revenue: null,\n    split_pipeline: null,\n    split_installed_base: null,\n    split_lost: null,\n    score: null,\n    effort_value: null,\n    strategic_multiplier: null,\n    attached_count: null,\n    per_opp_gap: [],\n    churn_carriers: [],\n    notes: []\n  });\n\n  // Configuration rows (param_key, value) become a lookup by key.\n  const cfg = {};\n  (config || []).forEach((row) =\u003e {\n    const value = row.value;\n    const present = value !== undefined \u0026\u0026 value !== null \u0026\u0026 String(value).trim() !== '';\n    if (present) {\n      cfg[row.param_key] = String(value).trim();\n    }\n  });\n\n  const gaps = Array.isArray(opp_gaps) ? opp_gaps : [];\n  const missing = new Set();\n\n  const readNumber = (key) =\u003e {\n    const value = cfg[key];\n    if (value === undefined) {\n      return null;\n    }\n    const number = Number(value);\n    return isNaN(number) ? null : number;\n  };\n\n  // A numeric configuration value; the key is remembered when it is missing (fail closed).\n  const needNumber = (key) =\u003e {\n    const number = readNumber(key);\n    if (number === null) {\n      missing.add(key);\n    }\n    return number;\n  };\n\n  const asOf = as_of ? new Date(as_of) : new Date();\n  const notes = [];\n\n  // One working row per Opp-Gap: what it counts and why not.\n  const rows = gaps.map((gap) =\u003e ({\n    gap: gap,\n    key: String(gap.key || ''),\n    counted: 0,\n    note: '',\n    carrierKey: '',\n    eligible: false,\n    base: 0,\n    severityWeight: 0,\n    stageFactor: 0,\n    flagshipFactor: 1\n  }));\n\n  // Lost Opp-Gaps count only when they closed inside the configured window.\n  let windowCutoff = null;\n  const closedInWindow = (gap) =\u003e {\n    if (windowCutoff === null) {\n      const months = needNumber('lost_deal_window_months');\n      if (months === null) {\n        return false;\n      }\n      windowCutoff = new Date(asOf.getTime());\n      windowCutoff.setUTCMonth(windowCutoff.getUTCMonth() - months);\n    }\n    const closed = gap.closed_at ? new Date(gap.closed_at) : null;\n    return !!closed \u0026\u0026 !isNaN(closed.getTime()) \u0026\u0026 closed \u003e= windowCutoff;\n  };\n\n  const windowText = () =\u003e String(cfg.lost_deal_window_months);\n\n  // Step 1: eligibility and counted base of every Opp-Gap.\n  for (const row of rows) {\n    const gap = row.gap;\n    const type = gap.gap_type;\n    const status = gap.status;\n\n    if (!COUNTING_STATUSES.includes(status)) {\n      row.note = 'status ' + status + ' does not count';\n      continue;\n    }\n\n    const hasArr = !(gap.arr_basis === null || gap.arr_basis === undefined || gap.arr_basis === '');\n    const arr = hasArr ? Number(gap.arr_basis) : NaN;\n\n    if (type === 'NEW_LOGO' || type === 'EXPANSION') {\n      if (isNaN(arr)) {\n        row.note = 'arr_basis missing: not counted';\n        continue;\n      }\n      if (arr \u003c 0) {\n        row.note = 'negative ARR on a ' + type + ' Opp-Gap: not counted';\n        continue;\n      }\n      const severityKey = SEVERITY_KEYS[gap.severity];\n      if (!severityKey) {\n        row.note = 'severity missing or unknown: not counted';\n        continue;\n      }\n      row.severityWeight = needNumber(severityKey);\n\n      if (status === 'Open') {\n        const probability = Number(gap.stage_probability);\n        const probabilityMissing = gap.stage_probability === null || gap.stage_probability === undefined;\n        if (probabilityMissing || isNaN(probability) || probability \u003c 0 || probability \u003e 1) {\n          row.note = 'stage_probability missing or not 0 to 1: not counted';\n          continue;\n        }\n        row.stageFactor = probability;\n      } else if (status === 'Won') {\n        row.stageFactor = needNumber('won_factor');\n      } else {\n        if (!gap.closed_at) {\n          row.note = 'Lost without a close date: not counted';\n          continue;\n        }\n        row.stageFactor = needNumber(type === 'NEW_LOGO' ? 'stage_factor_lost_new_logo' : 'stage_factor_lost_expansion');\n        if (!closedInWindow(gap)) {\n          row.note = 'lost outside the ' + windowText() + ' month window: not counted';\n          continue;\n        }\n      }\n      row.base = arr;\n    } else if (type === 'CHURN_RISK') {\n      if (gap.is_churn_opportunity !== true) {\n        row.note = gap.is_churn_opportunity === false\n          ? 'the opportunity is not of Type Renewal with Churn: not counted'\n          : 'opportunity Type not known: not counted';\n        continue;\n      }\n      if (isNaN(arr) || !(arr \u003c 0)) {\n        row.note = 'a churn opportunity must have negative ARR: not counted';\n        continue;\n      }\n      const severityKey = SEVERITY_KEYS[gap.severity];\n      if (!severityKey) {\n        row.note = 'severity missing or unknown: not counted';\n        continue;\n      }\n      if (!gap.churn_opportunity_id) {\n        row.note = 'churn opportunity id missing: not counted';\n        continue;\n      }\n      row.severityWeight = needNumber(severityKey);\n      row.stageFactor = 1;\n      if (status === 'Lost') {\n        if (!gap.closed_at) {\n          row.note = 'Lost without a close date: not counted';\n          continue;\n        }\n        if (!closedInWindow(gap)) {\n          row.note = 'lost outside the ' + windowText() + ' month window: not counted';\n          continue;\n        }\n      }\n      row.base = Math.abs(arr);\n    } else if (type === 'LOST_DEAL') {\n      if (isNaN(arr)) {\n        row.note = 'arr_basis missing: not counted';\n        continue;\n      }\n      if (arr \u003c 0) {\n        row.note = 'negative ARR on a LOST_DEAL Opp-Gap: not counted';\n        continue;\n      }\n      if (!gap.closed_at) {\n        row.note = 'LOST_DEAL without a close date: not counted';\n        continue;\n      }\n      if (!closedInWindow(gap)) {\n        row.note = 'lost outside the ' + windowText() + ' month window: not counted';\n        continue;\n      }\n      row.severityWeight = 1.0;\n      row.stageFactor = 1.0;\n      row.base = arr;\n    } else {\n      row.note = 'unknown gap_type ' + type + ': not counted';\n      continue;\n    }\n\n    row.flagshipFactor = gap.flagship ? needNumber('flagship_factor') : 1;\n    row.eligible = true;\n  }\n\n  // Step 2: churn-risk de-duplication per churn opportunity.\n  // The carrier is the row with the highest severity weight, then the earliest creation, then the key.\n  const groups = {};\n  rows\n    .filter((row) =\u003e row.eligible \u0026\u0026 row.gap.gap_type === 'CHURN_RISK')\n    .forEach((row) =\u003e {\n      const id = row.gap.churn_opportunity_id;\n      groups[id] = groups[id] || [];\n      groups[id].push(row);\n    });\n\n  const carriers = {};\n  Object.keys(groups).forEach((id) =\u003e {\n    const ordered = groups[id].slice().sort((a, b) =\u003e\n      (b.severityWeight - a.severityWeight)\n      || String(a.gap.created_at || '').localeCompare(String(b.gap.created_at || ''))\n      || a.key.localeCompare(b.key));\n    const carrier = ordered[0];\n    carriers[id] = carrier.key;\n    ordered.slice(1).forEach((row) =\u003e {\n      row.eligible = false;\n      row.carrierKey = carrier.key;\n      row.note = 'same churn opportunity ' + id + ' is counted once, by ' + carrier.key;\n    });\n  });\n\n  // Step 3: multiplier and effort value (fail closed when the configuration is incomplete).\n  const hasMultiplier = !(strategic_multiplier === undefined || strategic_multiplier === null || String(strategic_multiplier).trim() === '');\n  const multiplier = hasMultiplier ? Number(strategic_multiplier) : 1.0;\n  if (isNaN(multiplier)) {\n    missing.add('strategic_multiplier');\n  }\n\n  let effortValue = null;\n  if (effort_size) {\n    effortValue = needNumber('effort_value_' + effort_size);\n    if (effortValue !== null \u0026\u0026 !(effortValue \u003e 0)) {\n      missing.add('effort_value_' + effort_size);\n    }\n  }\n\n  if (missing.size) {\n    const keys = Array.from(missing);\n    return fail('missing or invalid configuration value(s): ' + keys.join(', '), keys);\n  }\n\n  // Step 4: counted amounts, the three revenue splits and the number of attached Opp-Gaps.\n  const split = { pipeline: 0, installedBase: 0, lost: 0 };\n  let weightedRevenue = 0;\n  let attachedCount = 0;\n  for (const row of rows) {\n    if (COUNTING_STATUSES.includes(row.gap.status)) {\n      attachedCount++;\n    }\n    if (!row.eligible) {\n      continue;\n    }\n    row.counted = row.base * row.severityWeight * row.stageFactor * row.flagshipFactor;\n    weightedRevenue += row.counted;\n    const isOpenNewBusiness = row.gap.status === 'Open'\n      \u0026\u0026 (row.gap.gap_type === 'NEW_LOGO' || row.gap.gap_type === 'EXPANSION');\n    if (row.gap.status === 'Lost' || row.gap.gap_type === 'LOST_DEAL') {\n      split.lost += row.counted;\n    } else if (isOpenNewBusiness) {\n      split.pipeline += row.counted;\n    } else {\n      split.installedBase += row.counted;\n    }\n  }\n\n  // Step 5: a note for the Ambassador when one account has a counted churn-risk Opp-Gap\n  // and a counted NEW_LOGO or EXPANSION Opp-Gap.\n  const byAccount = {};\n  rows.filter((row) =\u003e row.eligible).forEach((row) =\u003e {\n    const account = row.gap.account_id || '';\n    if (!account) {\n      return;\n    }\n    byAccount[account] = byAccount[account] || [];\n    byAccount[account].push(row);\n  });\n  Object.keys(byAccount).forEach((account) =\u003e {\n    const churn = byAccount[account].filter((row) =\u003e row.gap.gap_type === 'CHURN_RISK');\n    const newBusiness = byAccount[account].filter((row) =\u003e row.gap.gap_type === 'NEW_LOGO' || row.gap.gap_type === 'EXPANSION');\n    if (churn.length \u0026\u0026 newBusiness.length) {\n      notes.push('account ' + account + ' has churn-risk (' + churn.map((row) =\u003e row.key).join(', ')\n        + ') and new-logo or expansion (' + newBusiness.map((row) =\u003e row.key).join(', ')\n        + ') Opp-Gaps on this Product Gap: both counted, the Ambassador may want to look');\n    }\n  });\n\n  let score = null;\n  if (!effort_size) {\n    notes.push('effort_size not set: score not calculated');\n  } else {\n    score = weightedRevenue * multiplier / effortValue;\n  }\n\n  return {\n    success: true,\n    error_code: '',\n    missing_keys: [],\n    weighted_revenue: weightedRevenue,\n    split_pipeline: split.pipeline,\n    split_installed_base: split.installedBase,\n    split_lost: split.lost,\n    score: score,\n    effort_value: effortValue,\n    strategic_multiplier: multiplier,\n    attached_count: attachedCount,\n    per_opp_gap: rows.map((row) =\u003e ({\n      key: row.key,\n      counted_amount: row.counted,\n      note: row.note,\n      carrier_key: row.carrierKey\n    })),\n    churn_carriers: Object.keys(carriers).map((id) =\u003e ({\n      churn_opportunity_id: id,\n      carrier_key: carriers[id]\n    })),\n    notes: notes\n  };\n};\n",
+              "code_input": {
+                "data": {
+                  "as_of": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"as_of\"]}')",
+                  "config": {
+                    "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\"]}')}",
+                    "param_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\",{\"path_element_type\":\"current_item\"},\"param_key\"]}')}",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"config\",{\"path_element_type\":\"current_item\"},\"value\"]}')}"
+                  },
+                  "effort_size": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')",
+                  "opp_gaps": {
+                    "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\"]}')}",
+                    "account_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"account_id\"]}')}",
+                    "arr_basis": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"arr_basis\"]}')}",
+                    "churn_opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"churn_opportunity_id\"]}')}",
+                    "closed_at": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"closed_at\"]}')}",
+                    "created_at": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"created_at\"]}')}",
+                    "flagship": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"flagship\"]}')}",
+                    "gap_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"gap_type\"]}')}",
+                    "is_churn_opportunity": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"is_churn_opportunity\"]}')}",
+                    "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"key\"]}')}",
+                    "severity": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"severity\"]}')}",
+                    "stage_probability": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"stage_probability\"]}')}",
+                    "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gaps\",{\"path_element_type\":\"current_item\"},\"status\"]}')}"
+                  },
+                  "strategic_multiplier": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_multiplier\"]}')"
+                },
+                "schema": "[{\"name\": \"config\", \"label\": \"config\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"param_key\", \"label\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"value\", \"label\": \"value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}], \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"effort_size\", \"label\": \"effort_size\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"strategic_multiplier\", \"label\": \"strategic_multiplier\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"as_of\", \"label\": \"as_of\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opp_gaps\", \"label\": \"opp_gaps\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"gap_type\", \"label\": \"gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"severity\", \"label\": \"severity\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"stage_probability\", \"label\": \"stage_probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"flagship\", \"label\": \"flagship\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"account_id\", \"label\": \"account_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"created_at\", \"label\": \"created_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"closed_at\", \"label\": \"closed_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"is_churn_opportunity\", \"label\": \"is_churn_opportunity\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"churn_opportunity_id\", \"label\": \"churn_opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}], \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"missing_keys\", \"label\": \"missing_keys\", \"type\": \"array\", \"optional\": true, \"of\": \"string\"}, {\"name\": \"weighted_revenue\", \"label\": \"weighted_revenue\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"split_pipeline\", \"label\": \"split_pipeline\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"split_installed_base\", \"label\": \"split_installed_base\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"split_lost\", \"label\": \"split_lost\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"effort_value\", \"label\": \"effort_value\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"strategic_multiplier\", \"label\": \"strategic_multiplier\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"attached_count\", \"label\": \"attached_count\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"per_opp_gap\", \"label\": \"per_opp_gap\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"counted_amount\", \"label\": \"counted_amount\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"note\", \"label\": \"note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"carrier_key\", \"label\": \"carrier_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}, {\"name\": \"churn_carriers\", \"label\": \"churn_carriers\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"churn_opportunity_id\", \"label\": \"churn_opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"carrier_key\", \"label\": \"carrier_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}, {\"name\": \"notes\", \"label\": \"notes\", \"type\": \"array\", \"optional\": true, \"of\": \"string\"}]",
+              "name": "Calculate score"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "compute-score-002"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns the typed result, or the fail-closed error with the missing configuration keys named.",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "weighted_revenue",
+                    "name": "weighted_revenue",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_pipeline",
+                    "name": "split_pipeline",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_installed_base",
+                    "name": "split_installed_base",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_lost",
+                    "name": "split_lost",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "effort_value",
+                    "name": "effort_value",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "strategic_multiplier",
+                    "name": "strategic_multiplier",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "attached_count",
+                    "name": "attached_count",
+                    "type": "integer"
+                  },
+                  {
+                    "label": "per_opp_gap",
+                    "name": "per_opp_gap",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "key",
+                        "name": "key",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "counted_amount",
+                        "name": "counted_amount",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "churn_carriers",
+                    "name": "churn_carriers",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "churn_opportunity_id",
+                        "name": "churn_opportunity_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "notes",
+                    "name": "notes",
+                    "of": "string",
+                    "type": "array"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_code",
+                    "name": "error_code",
+                    "type": "string"
+                  },
+                  {
+                    "label": "missing_keys",
+                    "name": "missing_keys",
+                    "of": "string",
+                    "type": "array"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "weighted_revenue",
+                    "name": "weighted_revenue",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_pipeline",
+                    "name": "split_pipeline",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_installed_base",
+                    "name": "split_installed_base",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "split_lost",
+                    "name": "split_lost",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "score",
+                    "name": "score",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "effort_value",
+                    "name": "effort_value",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "strategic_multiplier",
+                    "name": "strategic_multiplier",
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "attached_count",
+                    "name": "attached_count",
+                    "type": "integer"
+                  },
+                  {
+                    "label": "per_opp_gap",
+                    "name": "per_opp_gap",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "key",
+                        "name": "key",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "counted_amount",
+                        "name": "counted_amount",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "churn_carriers",
+                    "name": "churn_carriers",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "churn_opportunity_id",
+                        "name": "churn_opportunity_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "carrier_key",
+                        "name": "carrier_key",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "notes",
+                    "name": "notes",
+                    "of": "string",
+                    "type": "array"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "attached_count": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"attached_count\"]}')",
+                "churn_carriers": {
+                  "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"churn_carriers\"]}')}",
+                  "carrier_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"churn_carriers\",{\"path_element_type\":\"current_item\"},\"carrier_key\"]}')}",
+                  "churn_opportunity_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"churn_carriers\",{\"path_element_type\":\"current_item\"},\"churn_opportunity_id\"]}')}"
+                },
+                "effort_value": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"effort_value\"]}')",
+                "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"error_code\"]}')}",
+                "missing_keys": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"missing_keys\"]}')",
+                "notes": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"notes\"]}')",
+                "per_opp_gap": {
+                  "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"per_opp_gap\"]}')}",
+                  "carrier_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"per_opp_gap\",{\"path_element_type\":\"current_item\"},\"carrier_key\"]}')}",
+                  "counted_amount": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"per_opp_gap\",{\"path_element_type\":\"current_item\"},\"counted_amount\"]}')",
+                  "key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"per_opp_gap\",{\"path_element_type\":\"current_item\"},\"key\"]}')}",
+                  "note": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"per_opp_gap\",{\"path_element_type\":\"current_item\"},\"note\"]}')}"
+                },
+                "score": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"score\"]}')",
+                "split_installed_base": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"split_installed_base\"]}')",
+                "split_lost": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"split_lost\"]}')",
+                "split_pipeline": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"split_pipeline\"]}')",
+                "strategic_multiplier": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"strategic_multiplier\"]}')",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"success\"]}')",
+                "weighted_revenue": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"weighted_revenue\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 3,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-003"
+          },
+          {
+            "as": "fn_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text; nothing was changed.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "missing_keys",
+                        "name": "missing_keys",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "weighted_revenue",
+                        "name": "weighted_revenue",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_pipeline",
+                        "name": "split_pipeline",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_installed_base",
+                        "name": "split_installed_base",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_lost",
+                        "name": "split_lost",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "score",
+                        "name": "score",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "effort_value",
+                        "name": "effort_value",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "strategic_multiplier",
+                        "name": "strategic_multiplier",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "attached_count",
+                        "name": "attached_count",
+                        "type": "integer"
+                      },
+                      {
+                        "label": "per_opp_gap",
+                        "name": "per_opp_gap",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "counted_amount",
+                            "name": "counted_amount",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "note",
+                            "name": "note",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "carrier_key",
+                            "name": "carrier_key",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "churn_carriers",
+                        "name": "churn_carriers",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "churn_opportunity_id",
+                            "name": "churn_opportunity_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "carrier_key",
+                            "name": "carrier_key",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "notes",
+                        "name": "notes",
+                        "of": "string",
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "missing_keys",
+                        "name": "missing_keys",
+                        "of": "string",
+                        "type": "array"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "weighted_revenue",
+                        "name": "weighted_revenue",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_pipeline",
+                        "name": "split_pipeline",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_installed_base",
+                        "name": "split_installed_base",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "split_lost",
+                        "name": "split_lost",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "score",
+                        "name": "score",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "effort_value",
+                        "name": "effort_value",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "strategic_multiplier",
+                        "name": "strategic_multiplier",
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "attached_count",
+                        "name": "attached_count",
+                        "type": "integer"
+                      },
+                      {
+                        "label": "per_opp_gap",
+                        "name": "per_opp_gap",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "counted_amount",
+                            "name": "counted_amount",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "note",
+                            "name": "note",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "carrier_key",
+                            "name": "carrier_key",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "churn_carriers",
+                        "name": "churn_carriers",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "churn_opportunity_id",
+                            "name": "churn_opportunity_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "carrier_key",
+                            "name": "carrier_key",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "notes",
+                        "name": "notes",
+                        "of": "string",
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "attached_count": "=nil",
+                    "churn_carriers": {
+                      "____source": "=[] - []",
+                      "carrier_key": "=nil",
+                      "churn_opportunity_id": "=nil"
+                    },
+                    "effort_value": "=nil",
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"fn_try_catch\",\"path\":[\"message\"]}')}",
+                    "missing_keys": "=[]",
+                    "notes": "=[]",
+                    "per_opp_gap": {
+                      "____source": "=[] - []",
+                      "carrier_key": "=nil",
+                      "counted_amount": "=nil",
+                      "key": "=nil",
+                      "note": "=nil"
+                    },
+                    "score": "=nil",
+                    "split_installed_base": "=nil",
+                    "split_lost": "=nil",
+                    "split_pipeline": "=nil",
+                    "strategic_multiplier": "=nil",
+                    "success": "false",
+                    "weighted_revenue": "=nil"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-005"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 4,
+            "provider": null,
+            "uuid": "fn-try-catch-004"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function (pure). Typed input: config (list of param_key and value), effort_size, strategic_multiplier, as_of (date), opp_gaps (list of objects). Typed output: success, error_code, missing_keys, weighted_revenue, the three splits, score, effort_value, strategic_multiplier, attached_count, per_opp_gap (list), churn_carriers (list), notes (list).",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "label": "config",
+            "name": "config",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "param_key",
+                "name": "param_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "value",
+                "name": "value",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "control_type": "text",
+            "label": "effort_size",
+            "name": "effort_size",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "strategic_multiplier",
+            "name": "strategic_multiplier",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "as_of",
+            "name": "as_of",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "label": "opp_gaps",
+            "name": "opp_gaps",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "gap_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "severity",
+                "name": "severity",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr_basis",
+                "name": "arr_basis",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "stage_probability",
+                "name": "stage_probability",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "flagship",
+                "name": "flagship",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "created_at",
+                "name": "created_at",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "closed_at",
+                "name": "closed_at",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "is_churn_opportunity",
+                "name": "is_churn_opportunity",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "churn_opportunity_id",
+                "name": "churn_opportunity_id",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"config\", \"label\": \"config\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"param_key\", \"label\": \"param_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"value\", \"label\": \"value\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}, {\"name\": \"effort_size\", \"label\": \"effort_size\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"strategic_multiplier\", \"label\": \"strategic_multiplier\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"as_of\", \"label\": \"as_of\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"opp_gaps\", \"label\": \"opp_gaps\", \"type\": \"array\", \"optional\": true, \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"gap_type\", \"label\": \"gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"severity\", \"label\": \"severity\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"stage_probability\", \"label\": \"stage_probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"flagship\", \"label\": \"flagship\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"account_id\", \"label\": \"account_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"created_at\", \"label\": \"created_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"closed_at\", \"label\": \"closed_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"is_churn_opportunity\", \"label\": \"is_churn_opportunity\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"churn_opportunity_id\", \"label\": \"churn_opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"missing_keys\", \"label\": \"missing_keys\", \"type\": \"array\", \"of\": \"string\"}, {\"name\": \"weighted_revenue\", \"label\": \"weighted_revenue\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"split_pipeline\", \"label\": \"split_pipeline\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"split_installed_base\", \"label\": \"split_installed_base\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"split_lost\", \"label\": \"split_lost\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"effort_value\", \"label\": \"effort_value\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"strategic_multiplier\", \"label\": \"strategic_multiplier\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"attached_count\", \"label\": \"attached_count\", \"type\": \"integer\", \"control_type\": \"integer\"}, {\"name\": \"per_opp_gap\", \"label\": \"per_opp_gap\", \"type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"counted_amount\", \"label\": \"counted_amount\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"note\", \"label\": \"note\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"carrier_key\", \"label\": \"carrier_key\", \"type\": \"string\", \"control_type\": \"text\"}]}, {\"name\": \"churn_carriers\", \"label\": \"churn_carriers\", \"type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"churn_opportunity_id\", \"label\": \"churn_opportunity_id\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"carrier_key\", \"label\": \"carrier_key\", \"type\": \"string\", \"control_type\": \"text\"}]}, {\"name\": \"notes\", \"label\": \"notes\", \"type\": \"array\", \"of\": \"string\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "Pure function (no Jira, Salesforce or tables): weighted revenue, the three revenue splits (pipeline, installed base, lost) and the score of a Product Gap from its Opp-Gaps (spec section 5). Typed input and output (lists of objects), no JSON text. One Code step remains: per Opp-Gap rules with exceptions and the churn-risk de-duplication across Opp-Gaps need loops with several outcomes per row, which formulas cannot express. Fails closed and names missing configuration keys.",
+  "name": "[PEP] FUNC | Calculate score",
+  "private": false,
+  "version": 6
+}

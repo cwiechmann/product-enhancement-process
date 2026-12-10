@@ -1,0 +1,168 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "probe_search",
+        "comment": "Searches the PEP knowledge base with a filter, read only.",
+        "description": null,
+        "dynamicPickListSelection": {
+          "knowledge_bases": [
+            {
+              "label": "[PEP] Product Gaps",
+              "value": "kb-AccPJxgw-fdKtFX-CE"
+            }
+          ]
+        },
+        "input": {
+          "enable_llm_reranking": "false",
+          "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+          "metadata_filters": [
+            {
+              "key": "product_area",
+              "value": "Connectors"
+            }
+          ],
+          "page": "1",
+          "page_size": "10",
+          "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}"
+        },
+        "keyword": "action",
+        "name": "search_documents",
+        "number": 1,
+        "provider": "enterprise_context",
+        "title": null,
+        "toggleCfg": {
+          "enable_llm_reranking": true,
+          "knowledge_bases": true
+        },
+        "uuid": "probe-search-001"
+      },
+      {
+        "as": "ret",
+        "comment": "Returns ok.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "data_json",
+                "name": "data_json",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "error_message",
+                "name": "error_message",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "data_json": "ok",
+            "error_message": "=null",
+            "success": "true"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "ret-002"
+      }
+    ],
+    "comment": "Probe trigger.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "enterprise_context",
+      "provider": "enterprise_context",
+      "skip_validation": false
+    }
+  ],
+  "description": "Temporary probe to see the output shape of the Knowledge base search action. Reads only. Delete after use.",
+  "name": "[PEP] TMP | probe search (delete after use)",
+  "private": false,
+  "version": 1
+}

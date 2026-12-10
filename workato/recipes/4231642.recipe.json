@@ -1,0 +1,553 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_find",
+        "comment": "Searches opportunities by name with the typed function Find opportunities (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Find opportunities\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "search_text",
+                "name": "search_text",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "label": "opportunities",
+                "name": "opportunities",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_id",
+                    "name": "opportunity_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "name",
+                    "name": "name",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "stage",
+                    "name": "stage",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "close_date",
+                    "name": "close_date",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "is_closed",
+                    "name": "is_closed",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr",
+                    "name": "arr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "probability",
+                    "name": "probability",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opportunity_type",
+                    "name": "opportunity_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "label": "account",
+                    "name": "account",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "account_id",
+                        "name": "account_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "name",
+                        "name": "name",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "annual_arr",
+                        "name": "annual_arr",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "is_flagship",
+                        "name": "is_flagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "integer",
+                "label": "total_found",
+                "name": "total_found",
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231624",
+          "parameters": {
+            "search_text": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"searchText\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-find-001"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the matches, how many were found and what to do next.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "hint": "Up to 10 matches, newest close date first. Show name, account, stage and close date as a numbered list when there are several.",
+                "label": "Opportunities",
+                "name": "opportunities",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "hint": "Internal. Never show it to the person.",
+                    "label": "Opportunity id",
+                    "name": "opportunityId",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Name",
+                    "name": "name",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Stage",
+                    "name": "stage",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Close date",
+                    "name": "closeDate",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "ARR of the opportunity from Salesforce. Show it, never ask for it.",
+                    "label": "ARR",
+                    "name": "arr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "0 to 1",
+                    "label": "Probability",
+                    "name": "probability",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "for example Renewal with Churn",
+                    "label": "Opportunity type",
+                    "name": "opportunityType",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "hint": "The account of the opportunity.",
+                    "label": "Account",
+                    "name": "account",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "hint": "Internal. Never show it.",
+                        "label": "Account id",
+                        "name": "accountId",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "hint": "",
+                        "label": "Name",
+                        "name": "name",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "hint": "Annual ARR of the account from Salesforce. Show it, never ask for it.",
+                        "label": "Annual ARR",
+                        "name": "annualArr",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "hint": "",
+                        "label": "Flagship account",
+                        "name": "isFlagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "integer",
+                "hint": "Matches found, counted up to 50. More than 10 means: ask for a more specific part of the name.",
+                "label": "Total found",
+                "name": "totalFound",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "hint": "What to do next. Follow it.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "hint": "Up to 10 matches, newest close date first. Show name, account, stage and close date as a numbered list when there are several.",
+                "label": "Opportunities",
+                "name": "opportunities",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "hint": "Internal. Never show it to the person.",
+                    "label": "Opportunity id",
+                    "name": "opportunityId",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Name",
+                    "name": "name",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Stage",
+                    "name": "stage",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "",
+                    "label": "Close date",
+                    "name": "closeDate",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "ARR of the opportunity from Salesforce. Show it, never ask for it.",
+                    "label": "ARR",
+                    "name": "arr",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "number",
+                    "hint": "0 to 1",
+                    "label": "Probability",
+                    "name": "probability",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "hint": "for example Renewal with Churn",
+                    "label": "Opportunity type",
+                    "name": "opportunityType",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "hint": "The account of the opportunity.",
+                    "label": "Account",
+                    "name": "account",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "hint": "Internal. Never show it.",
+                        "label": "Account id",
+                        "name": "accountId",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "hint": "",
+                        "label": "Name",
+                        "name": "name",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "hint": "Annual ARR of the account from Salesforce. Show it, never ask for it.",
+                        "label": "Annual ARR",
+                        "name": "annualArr",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "hint": "",
+                        "label": "Flagship account",
+                        "name": "isFlagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "integer",
+                "hint": "Matches found, counted up to 50. More than 10 means: ask for a more specific part of the name.",
+                "label": "Total found",
+                "name": "totalFound",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "hint": "What to do next. Follow it.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "message": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"error_code\"]}').to_s == 'search_text_too_short' ? 'The text is too short: ask the person for at least 3 letters of the opportunity name.' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"error_code\"]}').to_s == 'invalid_search_text' ? 'The text has characters that cannot be searched: ask for a simpler part of the name (letters, digits, spaces).' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"error_code\"]}').to_s != '' ? 'The search failed: ' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"error_code\"]}').to_s + '. Say so and ask the person to try again later.' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"total_found\"]}').to_i) == 0 ? 'No opportunity found: say so and ask for another part of the name.' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"total_found\"]}').to_i) == 1 ? 'One opportunity found: confirm its name, account and stage in one line and go on with it (use its opportunityId internally).' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"total_found\"]}').to_i) \u003e 10 ? 'More than 10 opportunities found: ask for a more specific part of the name; show none.' : 'Several opportunities found: show a short numbered list (name, account, stage, close date) and ask which one; use the chosen one opportunityId internally.'))))))",
+            "opportunities": {
+              "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\"]}')}",
+              "account": {
+                "accountId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"account\",\"account_id\"]}')}",
+                "annualArr": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"account\",\"annual_arr\"]}')",
+                "isFlagship": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"account\",\"is_flagship\"]}')",
+                "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"account\",\"name\"]}')}"
+              },
+              "arr": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"arr\"]}')",
+              "closeDate": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"close_date\"]}')}",
+              "name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"name\"]}')}",
+              "opportunityId": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"opportunity_id\"]}')}",
+              "opportunityType": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"opportunity_type\"]}')}",
+              "probability": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"probability\"]}')",
+              "stage": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"opportunities\",{\"path_element_type\":\"current_item\"},\"stage\"]}')}"
+            },
+            "totalFound": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_find\",\"path\":[\"result\",\"total_found\"]}').to_i)"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 2,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-002"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills searchText from what the person said.",
+    "description": "Start \u003cspan class=\"provider\"\u003eFind opportunities\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "Part of the opportunity name, at least 3 letters, as the person said it. Letters, digits and spaces only.",
+            "label": "Search text",
+            "name": "searchText",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nFinds Salesforce opportunities by part of their name and returns up to 10 with name, stage, close date, opportunity ARR, probability, type and the account (name, annual ARR, flagship), plus how many were found. Read only: it never changes anything.\n\nWHEN TO USE\n- The person names an opportunity by its name or by part of its name (at least 3 letters).\n- Always first, before submitting an Opp-Gap. The person never types an opportunity id.\n- The result already holds the facts for the summary shown to the person (stage, opportunity ARR, account annual ARR, flagship, close date): use them, no second call is needed.\n\nWHEN NOT TO USE\n- Never ask the person for an opportunity id, and never show an id to the person.\n- To change anything in Salesforce.",
+      "parameters_schema_json": "[{\"name\": \"searchText\", \"label\": \"Search text\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Part of the opportunity name, at least 3 letters, as the person said it. Letters, digits and spaces only.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"opportunities\", \"label\": \"Opportunities\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"properties\": [{\"name\": \"opportunityId\", \"label\": \"Opportunity id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Internal. Never show it to the person.\"}, {\"name\": \"name\", \"label\": \"Name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"stage\", \"label\": \"Stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"closeDate\", \"label\": \"Close date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"arr\", \"label\": \"ARR\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"ARR of the opportunity from Salesforce. Show it, never ask for it.\"}, {\"name\": \"probability\", \"label\": \"Probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"0 to 1\"}, {\"name\": \"opportunityType\", \"label\": \"Opportunity type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"for example Renewal with Churn\"}, {\"name\": \"account\", \"label\": \"Account\", \"type\": \"object\", \"optional\": true, \"properties\": [{\"name\": \"accountId\", \"label\": \"Account id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Internal. Never show it.\"}, {\"name\": \"name\", \"label\": \"Name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"annualArr\", \"label\": \"Annual ARR\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"Annual ARR of the account from Salesforce. Show it, never ask for it.\"}, {\"name\": \"isFlagship\", \"label\": \"Flagship account\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"hint\": \"\"}], \"hint\": \"The account of the opportunity.\"}], \"hint\": \"Up to 10 matches, newest close date first. Show name, account, stage and close date as a numbered list when there are several.\"}, {\"name\": \"totalFound\", \"label\": \"Total found\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\", \"hint\": \"Matches found, counted up to 50. More than 10 means: ask for a more specific part of the name.\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"What to do next. Follow it.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nFinds Salesforce opportunities by part of their name and returns up to 10 with name, stage, close date, opportunity ARR, probability, type and the account (name, annual ARR, flagship), plus how many were found. Read only: it never changes anything.\n\nWHEN TO USE\n- The person names an opportunity by its name or by part of its name (at least 3 letters).\n- Always first, before submitting an Opp-Gap. The person never types an opportunity id.\n- The result already holds the facts for the summary shown to the person (stage, opportunity ARR, account annual ARR, flagship, close date): use them, no second call is needed.\n\nWHEN NOT TO USE\n- Never ask the person for an opportunity id, and never show an id to the person.\n- To change anything in Salesforce.",
+  "name": "Find opportunities",
+  "private": false,
+  "version": 2
+}

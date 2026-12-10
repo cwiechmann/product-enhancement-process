@@ -1,0 +1,1295 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "is_lost",
+            "block": [
+              {
+                "as": "return_not_applicable",
+                "comment": "Returns NOT_APPLICABLE.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "result",
+                        "name": "result",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "rule_no",
+                        "name": "rule_no",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "needs_justification",
+                        "name": "needs_justification",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "result",
+                        "name": "result",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "rule_no",
+                        "name": "rule_no",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "needs_justification",
+                        "name": "needs_justification",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "error_code": "=''",
+                    "needs_justification": "=false",
+                    "note": "='severity does not apply to LOST_DEAL'",
+                    "result": "='NOT_APPLICABLE'",
+                    "rule_no": "=nil",
+                    "severity": "=''",
+                    "success": "true"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 3,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-not-applicable-003"
+              },
+              {
+                "as": "is_lost_else",
+                "block": [
+                  {
+                    "as": "requirement_ok",
+                    "block": [
+                      {
+                        "as": "workaround_ok",
+                        "block": [
+                          {
+                            "as": "proceed_ok",
+                            "block": [
+                              {
+                                "as": "get_rule",
+                                "comment": "Exact lookup in [PEP] Severity rules (Field name to value): each of requirement, workaround, proceed and competitor_named is in [the answer, any]; the matching rows come back and the lowest rule_no is the rule (the Search records sort-by setting did not work in tests, so the lowest rule number is taken by formula). One row per value, no | alternatives.",
+                                "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Severity rules\u003c/span\u003e data table",
+                                "dynamicPickListSelection": {
+                                  "table_id": "[PEP] Severity rules"
+                                },
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Records",
+                                    "name": "records",
+                                    "of": "object",
+                                    "properties": [
+                                      {
+                                        "control_type": "text",
+                                        "label": "Record ID",
+                                        "name": "Record ID",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "integer",
+                                        "label": "rule_no",
+                                        "name": "rule_no",
+                                        "type": "integer"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "requirement",
+                                        "name": "requirement",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "workaround",
+                                        "name": "workaround",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "proceed",
+                                        "name": "proceed",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "competitor_named",
+                                        "name": "competitor_named",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "severity",
+                                        "name": "severity",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "description",
+                                        "name": "description",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "array"
+                                  },
+                                  {
+                                    "label": "Continuation token",
+                                    "name": "continuation_token",
+                                    "type": "string"
+                                  }
+                                ],
+                                "input": {
+                                  "filters": [
+                                    {
+                                      "field_id": "a4fc2b61-bbee-404b-bad2-1e8f96df424f",
+                                      "op_default": "in",
+                                      "value_default_in": "=[(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"requirement\"]}').to_s.strip),'any']"
+                                    },
+                                    {
+                                      "field_id": "2c270933-c934-4063-b67a-a66ae78f0f1e",
+                                      "op_default": "in",
+                                      "value_default_in": "=[(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"workaround\"]}').to_s.strip),'any']"
+                                    },
+                                    {
+                                      "field_id": "cd1dad6b-8a7d-49fd-87de-5366e89b90a7",
+                                      "op_default": "in",
+                                      "value_default_in": "=[(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"proceed\"]}').to_s.strip),'any']"
+                                    },
+                                    {
+                                      "field_id": "dad6bead-9b8e-4f6b-851a-6bd2d5172469",
+                                      "op_default": "in",
+                                      "value_default_in": "=[((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"competitor_named\"]}').to_s.strip).downcase == 'true' ? 'yes' : 'no'),'any']"
+                                    }
+                                  ],
+                                  "limit": "100",
+                                  "order_direction": "asc",
+                                  "output_format": "field_name_to_value",
+                                  "table_id": "39078"
+                                },
+                                "keyword": "action",
+                                "name": "get_records",
+                                "number": 8,
+                                "provider": "workato_db_table",
+                                "title": null,
+                                "uuid": "get-rule-008"
+                              },
+                              {
+                                "as": "rule_found",
+                                "block": [
+                                  {
+                                    "as": "return_rule",
+                                    "comment": "Returns the severity, the rule number and whether a BLOCKER justification is missing.",
+                                    "description": null,
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "result",
+                                            "name": "result",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "severity",
+                                            "name": "severity",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "integer",
+                                            "label": "rule_no",
+                                            "name": "rule_no",
+                                            "type": "integer"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "needs_justification",
+                                            "name": "needs_justification",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "note",
+                                            "name": "note",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "result",
+                                            "name": "result",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "severity",
+                                            "name": "severity",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "integer",
+                                            "label": "rule_no",
+                                            "name": "rule_no",
+                                            "type": "integer"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "needs_justification",
+                                            "name": "needs_justification",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "note",
+                                            "name": "note",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "result": {
+                                        "error_code": "=''",
+                                        "needs_justification": "=(((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).where('rule_no' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).pluck('rule_no').min).first) || {})['severity'].to_s) == 'BLOCKER' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}').to_s.strip) == '')",
+                                        "note": "=((((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).where('rule_no' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).pluck('rule_no').min).first) || {})['severity'].to_s) == 'BLOCKER' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}').to_s.strip) == '') ? 'BLOCKER needs a one-line justification' : '')",
+                                        "result": "='OK'",
+                                        "rule_no": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).where('rule_no' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).pluck('rule_no').min).first) || {})['rule_no'].to_i",
+                                        "severity": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).where('rule_no' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')).pluck('rule_no').min).first) || {})['severity'].to_s)",
+                                        "success": "true"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_result",
+                                    "number": 10,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "return-rule-010"
+                                  },
+                                  {
+                                    "as": "rule_found_else",
+                                    "block": [
+                                      {
+                                        "as": "return_no_rule",
+                                        "comment": "Returns NO_RULE: a person sets the severity.",
+                                        "description": null,
+                                        "extended_input_schema": [
+                                          {
+                                            "label": "Result",
+                                            "name": "result",
+                                            "properties": [
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "success",
+                                                "name": "success",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "error_code",
+                                                "name": "error_code",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "result",
+                                                "name": "result",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "severity",
+                                                "name": "severity",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "integer",
+                                                "label": "rule_no",
+                                                "name": "rule_no",
+                                                "type": "integer"
+                                              },
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "needs_justification",
+                                                "name": "needs_justification",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "note",
+                                                "name": "note",
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "extended_output_schema": [
+                                          {
+                                            "label": "Result",
+                                            "name": "result",
+                                            "properties": [
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "success",
+                                                "name": "success",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "error_code",
+                                                "name": "error_code",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "result",
+                                                "name": "result",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "severity",
+                                                "name": "severity",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "integer",
+                                                "label": "rule_no",
+                                                "name": "rule_no",
+                                                "type": "integer"
+                                              },
+                                              {
+                                                "control_type": "checkbox",
+                                                "label": "needs_justification",
+                                                "name": "needs_justification",
+                                                "parse_output": "boolean_conversion",
+                                                "render_input": "boolean_conversion",
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "note",
+                                                "name": "note",
+                                                "type": "string"
+                                              }
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ],
+                                        "input": {
+                                          "result": {
+                                            "error_code": "=''",
+                                            "needs_justification": "=false",
+                                            "note": "='no matching rule: a person sets the severity'",
+                                            "result": "='NO_RULE'",
+                                            "rule_no": "=nil",
+                                            "severity": "=''",
+                                            "success": "true"
+                                          }
+                                        },
+                                        "keyword": "action",
+                                        "name": "return_result",
+                                        "number": 12,
+                                        "provider": "workato_recipe_function",
+                                        "title": null,
+                                        "uuid": "return-no-rule-012"
+                                      }
+                                    ],
+                                    "comment": "No rule matched.",
+                                    "input": {},
+                                    "keyword": "else",
+                                    "number": 11,
+                                    "uuid": "rule-found-else-011"
+                                  }
+                                ],
+                                "comment": "A rule matched.",
+                                "input": {
+                                  "conditions": [
+                                    {
+                                      "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_rule\",\"path\":[\"records\"]}')) || []).size \u003e 0",
+                                      "operand": "is_true",
+                                      "uuid": "rule_found-c0"
+                                    }
+                                  ],
+                                  "operand": "and",
+                                  "type": "compound"
+                                },
+                                "keyword": "if",
+                                "number": 9,
+                                "uuid": "rule-found-009"
+                              },
+                              {
+                                "as": "proceed_ok_else",
+                                "block": [
+                                  {
+                                    "as": "return_proceed_ok_bad",
+                                    "comment": "Returns success=false with the reason.",
+                                    "description": null,
+                                    "extended_input_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "result",
+                                            "name": "result",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "severity",
+                                            "name": "severity",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "integer",
+                                            "label": "rule_no",
+                                            "name": "rule_no",
+                                            "type": "integer"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "needs_justification",
+                                            "name": "needs_justification",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "note",
+                                            "name": "note",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Result",
+                                        "name": "result",
+                                        "properties": [
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "success",
+                                            "name": "success",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "error_code",
+                                            "name": "error_code",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "result",
+                                            "name": "result",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "severity",
+                                            "name": "severity",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "integer",
+                                            "label": "rule_no",
+                                            "name": "rule_no",
+                                            "type": "integer"
+                                          },
+                                          {
+                                            "control_type": "checkbox",
+                                            "label": "needs_justification",
+                                            "name": "needs_justification",
+                                            "parse_output": "boolean_conversion",
+                                            "render_input": "boolean_conversion",
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "note",
+                                            "name": "note",
+                                            "type": "string"
+                                          }
+                                        ],
+                                        "type": "object"
+                                      }
+                                    ],
+                                    "input": {
+                                      "result": {
+                                        "error_code": "proceed must be one of no, maybe, yes",
+                                        "needs_justification": "=false",
+                                        "note": "=''",
+                                        "result": "=''",
+                                        "rule_no": "=nil",
+                                        "severity": "=''",
+                                        "success": "false"
+                                      }
+                                    },
+                                    "keyword": "action",
+                                    "name": "return_result",
+                                    "number": 14,
+                                    "provider": "workato_recipe_function",
+                                    "title": null,
+                                    "uuid": "return-proceed-ok-bad-014"
+                                  }
+                                ],
+                                "comment": "Not allowed.",
+                                "input": {},
+                                "keyword": "else",
+                                "number": 13,
+                                "uuid": "proceed-ok-else-013"
+                              }
+                            ],
+                            "comment": "proceed must be no, maybe or yes.",
+                            "input": {
+                              "conditions": [
+                                {
+                                  "lhs": "=['no','maybe','yes'].include?((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"proceed\"]}').to_s.strip))",
+                                  "operand": "is_true",
+                                  "uuid": "proceed_ok-c0"
+                                }
+                              ],
+                              "operand": "and",
+                              "type": "compound"
+                            },
+                            "keyword": "if",
+                            "number": 7,
+                            "uuid": "proceed-ok-007"
+                          },
+                          {
+                            "as": "workaround_ok_else",
+                            "block": [
+                              {
+                                "as": "return_workaround_ok_bad",
+                                "comment": "Returns success=false with the reason.",
+                                "description": null,
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "result",
+                                        "name": "result",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "severity",
+                                        "name": "severity",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "integer",
+                                        "label": "rule_no",
+                                        "name": "rule_no",
+                                        "type": "integer"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "needs_justification",
+                                        "name": "needs_justification",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "note",
+                                        "name": "note",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "result",
+                                        "name": "result",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "severity",
+                                        "name": "severity",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "integer",
+                                        "label": "rule_no",
+                                        "name": "rule_no",
+                                        "type": "integer"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "needs_justification",
+                                        "name": "needs_justification",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "note",
+                                        "name": "note",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "result": {
+                                    "error_code": "workaround must be one of none, costly, cheap",
+                                    "needs_justification": "=false",
+                                    "note": "=''",
+                                    "result": "=''",
+                                    "rule_no": "=nil",
+                                    "severity": "=''",
+                                    "success": "false"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "return_result",
+                                "number": 16,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "return-workaround-ok-bad-016"
+                              }
+                            ],
+                            "comment": "Not allowed.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 15,
+                            "uuid": "workaround-ok-else-015"
+                          }
+                        ],
+                        "comment": "workaround must be none, costly or cheap.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "=['none','costly','cheap'].include?((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"workaround\"]}').to_s.strip))",
+                              "operand": "is_true",
+                              "uuid": "workaround_ok-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 6,
+                        "uuid": "workaround-ok-006"
+                      },
+                      {
+                        "as": "requirement_ok_else",
+                        "block": [
+                          {
+                            "as": "return_requirement_ok_bad",
+                            "comment": "Returns success=false with the reason.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "result",
+                                    "name": "result",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "severity",
+                                    "name": "severity",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "integer",
+                                    "label": "rule_no",
+                                    "name": "rule_no",
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "needs_justification",
+                                    "name": "needs_justification",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "note",
+                                    "name": "note",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "result",
+                                    "name": "result",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "severity",
+                                    "name": "severity",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "integer",
+                                    "label": "rule_no",
+                                    "name": "rule_no",
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "needs_justification",
+                                    "name": "needs_justification",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "note",
+                                    "name": "note",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "error_code": "requirement must be one of must_have, important, nice_to_have",
+                                "needs_justification": "=false",
+                                "note": "=''",
+                                "result": "=''",
+                                "rule_no": "=nil",
+                                "severity": "=''",
+                                "success": "false"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 18,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-requirement-ok-bad-018"
+                          }
+                        ],
+                        "comment": "Not allowed.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 17,
+                        "uuid": "requirement-ok-else-017"
+                      }
+                    ],
+                    "comment": "requirement must be must_have, important or nice_to_have.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=['must_have','important','nice_to_have'].include?((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"requirement\"]}').to_s.strip))",
+                          "operand": "is_true",
+                          "uuid": "requirement_ok-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 5,
+                    "uuid": "requirement-ok-005"
+                  }
+                ],
+                "comment": "Every other gap type: check the answers.",
+                "input": {},
+                "keyword": "else",
+                "number": 4,
+                "uuid": "is-lost-else-004"
+              }
+            ],
+            "comment": "Severity does not apply to a lost deal.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gap_type\"]}').to_s.strip) == 'LOST_DEAL'",
+                  "operand": "is_true",
+                  "uuid": "is_lost-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "is-lost-002"
+          },
+          {
+            "as": "sev_try_catch_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "result",
+                        "name": "result",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "rule_no",
+                        "name": "rule_no",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "needs_justification",
+                        "name": "needs_justification",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "result",
+                        "name": "result",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "rule_no",
+                        "name": "rule_no",
+                        "type": "integer"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "needs_justification",
+                        "name": "needs_justification",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "note",
+                        "name": "note",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"sev_try_catch_catch\",\"path\":[\"message\"]}')}",
+                    "needs_justification": "=false",
+                    "note": "=''",
+                    "result": "=''",
+                    "rule_no": "=nil",
+                    "severity": "=''",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 20,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-020"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 19,
+            "provider": null,
+            "uuid": "sev-try-catch-catch-019"
+          }
+        ],
+        "comment": "Any failure is returned as success=false.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: gap_type, requirement, workaround, proceed, competitor_named (true or false), severity_justification. Typed output: success, error_code, result, severity, rule_no, needs_justification, note.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "gap_type",
+            "name": "gap_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "requirement",
+            "name": "requirement",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "workaround",
+            "name": "workaround",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "proceed",
+            "name": "proceed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "competitor_named",
+            "name": "competitor_named",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "text",
+            "label": "severity_justification",
+            "name": "severity_justification",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"gap_type\", \"label\": \"gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"requirement\", \"label\": \"requirement\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"workaround\", \"label\": \"workaround\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"proceed\", \"label\": \"proceed\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"competitor_named\", \"label\": \"competitor_named\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"severity_justification\", \"label\": \"severity_justification\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"result\", \"label\": \"result\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"severity\", \"label\": \"severity\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"rule_no\", \"label\": \"rule_no\", \"type\": \"integer\", \"control_type\": \"integer\"}, {\"name\": \"needs_justification\", \"label\": \"needs_justification\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"note\", \"label\": \"note\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (node s_evidence). Turns the three evidence answers, already sorted into fixed categories by the Genie (stated requirement, workaround, would it proceed without it, and whether a competitor was named), into one of the four severity levels with the rule table '[PEP] Severity rules'. The first matching rule wins, one row per value (no | alternatives), 'any' matches everything, so the same answers always give the same level. The rule number is returned as the trace. Without a matching rule the answer is NO_RULE and the severity stays empty (the Opp-Gap goes to Pending review for a person). Severity does not apply to LOST_DEAL. A BLOCKER asks for a one-line justification. Pure apart from reading the rule table. No JavaScript: typed input and output, conditions and one Search records step (the in filter) and a formula that takes the lowest rule number.",
+  "name": "[PEP] FUNC | Derive severity",
+  "private": false,
+  "version": 6
+}

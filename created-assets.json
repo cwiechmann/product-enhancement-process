@@ -1,0 +1,561 @@
+{
+  "assets": [
+    {
+      "folder": "Engine/Data",
+      "key": "table:config",
+      "node": "f_cfg",
+      "type": "data_table",
+      "name": "[PEP] Configuration",
+      "id": "a7ee5add-d650-49e9-852b-a6d939755d25",
+      "url": "https://app.eu.workato.com/data_tables/a7ee5add-d650-49e9-852b-a6d939755d25",
+      "created_at": "2026-12-09T13:15:38.199+01:00",
+      "columns": [
+        "param_key",
+        "value",
+        "description"
+      ],
+      "updated_at": "2026-12-09T16:30:00+01:00",
+      "rows": 21,
+      "note": "v55: ambassador_reminder_days = 2 (business days); backup workato/config_before_v55.json"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:cfg_watch",
+      "node": "f_cfg_watch",
+      "type": "recipe",
+      "name": "[PEP] WF | Config watcher",
+      "id": "4230563",
+      "created_at": "2026-12-09T13:39:24.873+01:00",
+      "updated_at": "2026-12-09T15:30:00+01:00",
+      "note": "calls the typed Request recalculation; stopped | P3: calls Request recalculation; stopped"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:sf_sync",
+      "node": "f_sfsync",
+      "type": "recipe",
+      "name": "[PEP] WF | Salesforce sync",
+      "id": "4230583",
+      "created_at": "2026-12-09T13:46:22.622+01:00",
+      "updated_at": "2026-12-09T15:30:00+01:00",
+      "note": "calls the typed Request recalculation; stopped | P3: calls Request recalculation; stopped"
+    },
+    {
+      "folder": "Engine/Test",
+      "key": "rcp:tmp_harness",
+      "node": "",
+      "type": "recipe",
+      "name": "[PEP] TMP | Test harness",
+      "id": "4230534",
+      "note": "harness routes sf_opp, sf_acc, sf_batch added; backup 4230534.before_split.json"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "table:mock_jira",
+      "node": "f_jira_mock",
+      "type": "data_table",
+      "name": "[PEP] Mock Jira issues",
+      "id": "281efac9-a4a5-488a-8bc4-6065dd02810b",
+      "url": "https://app.eu.workato.com/data_tables/281efac9-a4a5-488a-8bc4-6065dd02810b",
+      "numeric_id": 39053,
+      "columns": [
+        "issue_key",
+        "issue_type",
+        "status",
+        "previous_status",
+        "parent_key",
+        "summary",
+        "description",
+        "fields",
+        "comments",
+        "created_at",
+        "updated_at"
+      ],
+      "created_at": "2026-12-09T15:27:00+01:00"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "kb:product_gaps",
+      "node": "f_kb",
+      "type": "knowledge_base",
+      "name": "[PEP] Product Gaps",
+      "id": "kb-AccPJxgw-fdKtFX-CE",
+      "url": "https://app.eu.workato.com/agentic/knowledge_bases/kb-AccPJxgw-fdKtFX-CE",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:match",
+      "node": "s_match",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Match Product Gaps",
+      "id": "4231293",
+      "url": "https://app.eu.workato.com/recipes/4231293",
+      "created_at": "2026-12-09T15:53:21.019731+00:00",
+      "note": "typed input and output (no JSON text); columns by name; backups 4231293.before_split.json (before sweep) and 4231293.before_typed.json"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:score",
+      "node": "r_score",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Calculate score",
+      "id": "4231291",
+      "url": "https://app.eu.workato.com/recipes/4231291",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:qualify",
+      "node": "r_qual",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Evaluate qualification",
+      "id": "4231292",
+      "url": "https://app.eu.workato.com/recipes/4231292",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:kb_nightly",
+      "node": "a_kbsync",
+      "type": "recipe",
+      "name": "[PEP] WF | KB reconcile",
+      "id": "4231281",
+      "url": "https://app.eu.workato.com/recipes/4231281",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:kb_event",
+      "node": "a_kbsync",
+      "type": "recipe",
+      "name": "[PEP] WF | KB sync",
+      "id": "4231295",
+      "url": "https://app.eu.workato.com/recipes/4231295",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:backtest",
+      "node": "m_backtest",
+      "type": "recipe",
+      "name": "[PEP] ENGINE | Backtest runner",
+      "id": "4231304",
+      "url": "https://app.eu.workato.com/recipes/4231304",
+      "created_at": "2026-12-09T15:53:21.019731+00:00",
+      "note": "column ids removed from JavaScript (Field name to value), syntax checked, not run; backup 4231304.before_split.json"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:golden_seed",
+      "node": "m_seed",
+      "type": "recipe",
+      "name": "[PEP] TMP | Golden set seeder",
+      "id": "4231301",
+      "url": "https://app.eu.workato.com/recipes/4231301",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "table:golden",
+      "node": "m_golden",
+      "type": "data_table",
+      "name": "[PEP] Backtest golden set",
+      "id": "f855d925-f526-454c-994d-827f98bf4dc0",
+      "url": "https://app.eu.workato.com/data_tables/f855d925-f526-454c-994d-827f98bf4dc0",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "table:backtest",
+      "node": "m_backtest",
+      "type": "data_table",
+      "name": "[PEP] Backtest results",
+      "id": "2a5113fe-8daf-4150-80b2-244bb39c8855",
+      "url": "https://app.eu.workato.com/data_tables/2a5113fe-8daf-4150-80b2-244bb39c8855",
+      "created_at": "2026-12-09T15:53:21.019731+00:00"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:enqueue",
+      "node": "r_enqueue",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Request recalculation",
+      "id": "4231416",
+      "url": "https://app.eu.workato.com/recipes/4231416",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "typed input (product_gap_key, kind) and output (success, error_code, requested); no JavaScript | no JavaScript (Parse JSON + conditions); backup workato/recipes/4231416.before_nojs.json",
+      "updated_at": "2026-12-09T18:20:05+01:00"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:worker",
+      "node": "r_worker",
+      "type": "recipe",
+      "name": "[PEP] ENGINE | Recalculation worker",
+      "id": "4231415",
+      "url": "https://app.eu.workato.com/recipes/4231415",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "column ids removed from JavaScript (Field name to value); backup 4231415.before_split.json",
+      "updated_at": "2026-12-09T18:20:05+01:00"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:derive_severity",
+      "node": "s_evidence",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Derive severity",
+      "id": "4231417",
+      "url": "https://app.eu.workato.com/recipes/4231417",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "typed input and output (no JSON text), no JavaScript; rule table 9 rows | no JavaScript: Parse JSON, conditions, Search records with the in filter (Field name to value); rule table split to one row per value (9 rows); backup workato/recipes/4231417.before_split.json"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:apply_decision",
+      "node": "a_apply",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Apply ambassador decision",
+      "id": "4231420",
+      "url": "https://app.eu.workato.com/recipes/4231420",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "calls the typed Request recalculation | JavaScript 4 to 2 steps (read_args, creation_state replaced); backup 4231420.before_nojs.json",
+      "updated_at": "2026-12-09T18:20:05+01:00"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:jira_events",
+      "node": "r_events",
+      "type": "recipe",
+      "name": "[PEP] WF | Jira events",
+      "id": "4231427",
+      "url": "https://app.eu.workato.com/recipes/4231427",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "calls the typed Request recalculation; no JavaScript; stopped | no JavaScript (Parse JSON + conditions), logic lab-tested, stays stopped; backup 4231427.before_split.json"
+    },
+    {
+      "folder": "App",
+      "key": "rcp:read_models",
+      "node": "a_refresh",
+      "type": "recipe",
+      "name": "[PEP] APP | Refresh read models",
+      "id": "4231433",
+      "url": "https://app.eu.workato.com/recipes/4231433",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "no JavaScript (Parse JSON + conditions); backup 4231433.before_nojs.json; stopped",
+      "updated_at": "2026-12-09T18:20:05+01:00"
+    },
+    {
+      "folder": "Agents",
+      "key": "skl:get_opp",
+      "node": "s_opp",
+      "type": "skill",
+      "name": "Get opportunity details",
+      "id": "4231423",
+      "url": "https://app.eu.workato.com/recipes/4231423",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "skill handle skl-AccQNFtz-MGCYFR-CE Description updated: the opportunity id comes from Find opportunities."
+    },
+    {
+      "folder": "Agents",
+      "key": "skl:search_gaps",
+      "node": "s_match",
+      "type": "skill",
+      "name": "Search matching Product Gaps",
+      "id": "4231424",
+      "url": "https://app.eu.workato.com/recipes/4231424",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "calls the typed Match function; skill handle in earlier note | skill handle skl-AccQNGKG-oMf68F-CE"
+    },
+    {
+      "folder": "Agents",
+      "key": "skl:submit",
+      "node": "s_create",
+      "type": "skill",
+      "name": "Submit Opp-Gap",
+      "id": "4231425",
+      "url": "https://app.eu.workato.com/recipes/4231425",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "calls the typed Derive severity and Request recalculation | skill handle skl-AccQNGhw-6WK9ap-CE"
+    },
+    {
+      "folder": "Agents",
+      "key": "genie:submission",
+      "node": "s_genie",
+      "type": "genie",
+      "name": "Submission Genie",
+      "id": "gin-AccQNbWg-bkDtRg-CE",
+      "url": "https://app.eu.workato.com/agentic/genies/gin-AccQNbWg-bkDtRg-CE",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "note": "inactive: needs the Slack chat interface (human step)"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "table:severity_rules",
+      "node": "s_evidence",
+      "type": "data_table",
+      "name": "[PEP] Severity rules",
+      "id": "daaedd1c-50b2-4334-8277-539b7c09ce8e",
+      "url": "https://app.eu.workato.com/data_tables/daaedd1c-50b2-4334-8277-539b7c09ce8e",
+      "created_at": "2026-12-09T16:53:06.134966+00:00",
+      "rows": 9,
+      "note": "split to one row per value (rules 2 and 3); backup workato/p3/severity_rules_before_split.json"
+    },
+    {
+      "folder": "App",
+      "key": "table:view_pending",
+      "node": "f_views",
+      "type": "data_table",
+      "name": "[PEP] Pending review view",
+      "id": "6249d900-6422-47e6-90a6-b105588e5f1a",
+      "url": "https://app.eu.workato.com/data_tables/6249d900-6422-47e6-90a6-b105588e5f1a",
+      "created_at": "2026-12-09T16:53:06.134966+00:00"
+    },
+    {
+      "folder": "App",
+      "key": "table:gap_list",
+      "node": "f_views",
+      "type": "data_table",
+      "name": "[PEP] Product Gap search list",
+      "id": "b1c285ad-464f-4b05-94f1-34cb1dad40a6",
+      "url": "https://app.eu.workato.com/data_tables/b1c285ad-464f-4b05-94f1-34cb1dad40a6",
+      "created_at": "2026-12-09T16:53:06.134966+00:00"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:sf_get_opp",
+      "node": "f_gw_sf",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Get opportunity facts",
+      "id": "4231497",
+      "url": "https://app.eu.workato.com/recipes/4231497",
+      "created_at": "2026-12-09T18:40:30+01:00",
+      "note": "typed input and output, no JavaScript, Salesforce read only; running; callers not moved yet"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:sf_get_account",
+      "node": "f_gw_sf",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Get account facts",
+      "id": "4231499",
+      "url": "https://app.eu.workato.com/recipes/4231499",
+      "created_at": "2026-12-09T18:40:30+01:00",
+      "note": "typed input and output, no JavaScript, Salesforce read only; running; callers not moved yet"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:sf_get_opps_batch",
+      "node": "f_gw_sf",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Get opportunity facts in batch",
+      "id": "4231500",
+      "url": "https://app.eu.workato.com/recipes/4231500",
+      "created_at": "2026-12-09T18:40:30+01:00",
+      "note": "typed input and output, no JavaScript, Salesforce read only; running; callers not moved yet"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_get_gap",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira get Product Gap",
+      "id": "4231514",
+      "url": "https://app.eu.workato.com/recipes/4231514",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_list_opp_gaps",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira list Opp-Gaps",
+      "id": "4231515",
+      "url": "https://app.eu.workato.com/recipes/4231515",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_search",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira search issues",
+      "id": "4231547",
+      "url": "https://app.eu.workato.com/recipes/4231547",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_create",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira create issue",
+      "id": "4231546",
+      "url": "https://app.eu.workato.com/recipes/4231546",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_update",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira update issue fields",
+      "id": "4231542",
+      "url": "https://app.eu.workato.com/recipes/4231542",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_transition",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira change status",
+      "id": "4231543",
+      "url": "https://app.eu.workato.com/recipes/4231543",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_link",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira link issues",
+      "id": "4231544",
+      "url": "https://app.eu.workato.com/recipes/4231544",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_comment",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira upsert comment",
+      "id": "4231545",
+      "url": "https://app.eu.workato.com/recipes/4231545",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "note": "typed input and output, no JavaScript; mock table today; running"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:sf_find_opps",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Find opportunities",
+      "id": "4231624",
+      "url": "https://app.eu.workato.com/recipes/4231624",
+      "created_at": "2026-12-09T21:30:00+01:00",
+      "note": "typed input search_text and typed list output, no JavaScript, Salesforce read only (no revenue); running"
+    },
+    {
+      "folder": "Agents",
+      "key": "skl:find_opps",
+      "type": "skill",
+      "name": "Find opportunities",
+      "id": "4231642",
+      "url": "https://app.eu.workato.com/recipes/4231642",
+      "created_at": "2026-12-09T21:30:00+01:00",
+      "note": "typed searchText and typed list output; assigned to the Submission Genie; not run (Genie only)",
+      "handle": "skl-AccWWgHw-c6kEXJ-CE"
+    },
+    {
+      "folder": "Agents",
+      "key": "skl:gap_details",
+      "type": "skill",
+      "name": "Get Product Gap details",
+      "id": "4231671",
+      "url": "https://app.eu.workato.com/recipes/4231671",
+      "created_at": "2026-12-09T21:50:00+01:00",
+      "note": "typed productGapKey (required) and typed safe output subset; assigned to the Submission Genie; not run (Genie only)",
+      "handle": "skl-AccWtG6P-FWG3kx-CE"
+    }
+  ],
+  "removed": [
+    {
+      "key": "table:queue",
+      "node": "f_queue",
+      "name": "[PEP] Recalculation queue",
+      "id": "28abc21c-ec86-4d2c-8bc6-9e7a4d485b37",
+      "removed_at": "2026-12-09",
+      "reason": "design v59 (answer a5): no queue table",
+      "backup": "workato/queue_before_v59.json"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "rcp:tmp_probe",
+      "node": "",
+      "type": "recipe",
+      "name": "[PEP] TMP | probe search (delete after use)",
+      "id": "4231286",
+      "url": "https://app.eu.workato.com/recipes/4231286",
+      "created_at": "2026-12-09T15:53:21.019731+00:00",
+      "removed_at": "2026-12-09",
+      "reason": "throwaway probe, deleted on user confirmation",
+      "backup": "workato/recipes/4231286.before_delete.json"
+    },
+    {
+      "folder": "Engine/Data",
+      "key": "table:events",
+      "node": "f_events",
+      "type": "data_table",
+      "name": "[PEP] Event log",
+      "id": "a7ea887a-1faf-48be-b74b-71732756cb1b",
+      "url": "https://app.eu.workato.com/data_tables/a7ea887a-1faf-48be-b74b-71732756cb1b",
+      "created_at": "2026-12-09T13:15:38.511+01:00",
+      "removed_at": "2026-12-09",
+      "reason": "design v63: no event log",
+      "backup": "workato/events_before_v63.json (0 rows)"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:log_event",
+      "node": "f_log_fn",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Log event (idempotent upsert)",
+      "id": "4230529",
+      "created_at": "2026-12-09T13:30:36.927+01:00",
+      "removed_at": "2026-12-09",
+      "reason": "design v63: no event log",
+      "backup": "workato/recipes/4230529.before_v63.json"
+    },
+    {
+      "key": "rcp:tmp_refresh_lab",
+      "name": "[PEP] TMP | refresh lab (delete)",
+      "id": "4231471",
+      "removed_at": "2026-12-09",
+      "reason": "user-approved final cleanup (throwaway lab); its endpoint 130468 went with the recipe"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:jira_gateway",
+      "node": "f_gw_jira",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Jira issue operations",
+      "id": "4230531",
+      "created_at": "2026-12-09T13:31:32.732+01:00",
+      "updated_at": "2026-12-09T15:40:00+01:00",
+      "removed_at": "2026-12-09",
+      "reason": "replaced by the eight typed fn:jira_* functions, deleted on user confirmation"
+    },
+    {
+      "folder": "Engine/Functions",
+      "key": "fn:sf_gateway",
+      "node": "f_gw_sf",
+      "type": "recipe",
+      "name": "[PEP] FUNC | Get deal facts from Salesforce",
+      "id": "4230532",
+      "created_at": "2026-12-09T13:31:33.694+01:00",
+      "updated_at": "2026-12-09T15:30:00+01:00",
+      "removed_at": "2026-12-09",
+      "reason": "replaced by the typed Salesforce functions, deleted on user confirmation"
+    },
+    {
+      "folder": "Engine/Jobs",
+      "key": "rcp:tmp_formula_lab",
+      "type": "recipe",
+      "name": "[PEP] TMP | formula lab (delete)",
+      "id": "4231555",
+      "url": "https://app.eu.workato.com/recipes/4231555",
+      "created_at": "2026-12-09T20:00:00+01:00",
+      "removed_at": "2026-12-09",
+      "reason": "throwaway formula lab, deleted on user confirmation"
+    }
+  ]
+}

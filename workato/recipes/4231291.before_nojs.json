@@ -1,0 +1,321 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "compute_score",
+            "comment": "The whole calculation in one JavaScript step so it can be unit-tested: per Opp-Gap eligibility and counted amount, churn-risk de-duplication per churn opportunity, split, weighted revenue and score. Pure: inputs in, numbers out. Fails closed on a missing config value.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eCalculate the score\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "result_json",
+                    "name": "result_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// FUNC | Calculate score: a PURE function (no Jira, no Salesforce, no tables). Implements spec section 5.\n// Inputs (JSON): config (key -\u003e value, passed in as a snapshot), effort_size, strategic_multiplier, as_of, opp_gaps[].\n// Fails closed: a missing or non-numeric config value that the calculation needs gives success=false and names the key(s).\nconst SEV = { BLOCKER: 'severity_weight_blocker', MAJOR: 'severity_weight_major', COMPETITIVE_DISADVANTAGE: 'severity_weight_competitive', NICE_TO_HAVE: 'severity_weight_nice' };\nconst COUNTING = ['Open', 'Won', 'Lost'];\nexports.main = ({args_json}) =\u003e {\n  const fail = (m, extra) =\u003e Object.assign({ success: false, error: m, result_json: '' }, extra || {});\n  let a = {};\n  try { a = JSON.parse(args_json || '{}'); } catch (e) { return fail('args_json is not valid JSON'); }\n  const cfg = a.config || {};\n  const gaps = Array.isArray(a.opp_gaps) ? a.opp_gaps : [];\n  const missing = new Set();\n  const num = (k) =\u003e { const v = cfg[k]; if (v === undefined || v === null || String(v).trim() === '') return null; const n = Number(v); return isNaN(n) ? null : n; };\n  const need = (k) =\u003e { const v = num(k); if (v === null) missing.add(k); return v; };\n  const asOf = a.as_of ? new Date(a.as_of) : new Date();\n  const notes = [];\n  const rows = gaps.map(g =\u003e ({ g: g, key: String(g.key || ''), counted: 0, note: '', carrier_key: '', eligible: false, base: 0, sev: 0, stage: 0, flag: 1 }));\n  let windowCutoff = null;\n  const inWindow = (g) =\u003e {\n    if (windowCutoff === null) { const m = need('lost_deal_window_months'); if (m === null) return false; windowCutoff = new Date(asOf.getTime()); windowCutoff.setUTCMonth(windowCutoff.getUTCMonth() - m); }\n    const d = g.closed_at ? new Date(g.closed_at) : null;\n    return !!d \u0026\u0026 !isNaN(d.getTime()) \u0026\u0026 d \u003e= windowCutoff;\n  };\n  for (const r of rows) {\n    const g = r.g, t = g.gap_type, st = g.status;\n    if (!COUNTING.includes(st)) { r.note = 'status ' + st + ' does not count'; continue; }\n    const arr = (g.arr_basis === null || g.arr_basis === undefined || g.arr_basis === '') ? NaN : Number(g.arr_basis);\n    if (t === 'NEW_LOGO' || t === 'EXPANSION') {\n      if (isNaN(arr)) { r.note = 'arr_basis missing: not counted'; continue; }\n      if (arr \u003c 0) { r.note = 'negative ARR on a ' + t + ' Opp-Gap: not counted'; continue; }\n      const sk = SEV[g.severity]; if (!sk) { r.note = 'severity missing or unknown: not counted'; continue; }\n      r.sev = need(sk);\n      if (st === 'Open') { const p = Number(g.stage_probability); if (g.stage_probability === null || g.stage_probability === undefined || isNaN(p) || p \u003c 0 || p \u003e 1) { r.note = 'stage_probability missing or not 0 to 1: not counted'; continue; } r.stage = p; }\n      else if (st === 'Won') r.stage = need('won_factor');\n      else { if (!g.closed_at) { r.note = 'Lost without a close date: not counted'; continue; } r.stage = need(t === 'NEW_LOGO' ? 'stage_factor_lost_new_logo' : 'stage_factor_lost_expansion'); if (!inWindow(g)) { r.note = 'lost outside the ' + String(cfg.lost_deal_window_months) + ' month window: not counted'; continue; } }\n      r.base = arr;\n    } else if (t === 'CHURN_RISK') {\n      if (g.is_churn_opportunity !== true) { r.note = g.is_churn_opportunity === false ? 'the opportunity is not of Type Renewal with Churn: not counted' : 'opportunity Type not known: not counted'; continue; }\n      if (isNaN(arr) || !(arr \u003c 0)) { r.note = 'a churn opportunity must have negative ARR: not counted'; continue; }\n      const sk = SEV[g.severity]; if (!sk) { r.note = 'severity missing or unknown: not counted'; continue; }\n      if (!g.churn_opportunity_id) { r.note = 'churn opportunity id missing: not counted'; continue; }\n      r.sev = need(sk); r.stage = 1;\n      if (st === 'Lost') { if (!g.closed_at) { r.note = 'Lost without a close date: not counted'; continue; } if (!inWindow(g)) { r.note = 'lost outside the ' + String(cfg.lost_deal_window_months) + ' month window: not counted'; continue; } }\n      r.base = Math.abs(arr);\n    } else if (t === 'LOST_DEAL') {\n      if (isNaN(arr)) { r.note = 'arr_basis missing: not counted'; continue; }\n      if (arr \u003c 0) { r.note = 'negative ARR on a LOST_DEAL Opp-Gap: not counted'; continue; }\n      if (!g.closed_at) { r.note = 'LOST_DEAL without a close date: not counted'; continue; }\n      if (!inWindow(g)) { r.note = 'lost outside the ' + String(cfg.lost_deal_window_months) + ' month window: not counted'; continue; }\n      r.sev = 1.0; r.stage = 1.0; r.base = arr;\n    } else { r.note = 'unknown gap_type ' + t + ': not counted'; continue; }\n    r.flag = g.flagship ? need('flagship_factor') : 1;\n    r.eligible = true;\n  }\n  // churn-risk de-duplication per churn opportunity: highest severity weight, then earliest creation, then key\n  const groups = {};\n  rows.filter(r =\u003e r.eligible \u0026\u0026 r.g.gap_type === 'CHURN_RISK').forEach(r =\u003e { (groups[r.g.churn_opportunity_id] = groups[r.g.churn_opportunity_id] || []).push(r); });\n  const carriers = {};\n  Object.keys(groups).forEach(id =\u003e {\n    const l = groups[id].slice().sort((x, y) =\u003e (y.sev - x.sev) || String(x.g.created_at || '').localeCompare(String(y.g.created_at || '')) || x.key.localeCompare(y.key));\n    carriers[id] = l[0].key;\n    l.slice(1).forEach(r =\u003e { r.eligible = false; r.carrier_key = l[0].key; r.note = 'same churn opportunity ' + id + ' is counted once, by ' + l[0].key; });\n  });\n  const mult = (a.strategic_multiplier === undefined || a.strategic_multiplier === null || String(a.strategic_multiplier).trim() === '') ? 1.0 : Number(a.strategic_multiplier);\n  if (isNaN(mult)) missing.add('strategic_multiplier');\n  let effortValue = null;\n  if (a.effort_size) { effortValue = need('effort_value_' + a.effort_size); if (effortValue !== null \u0026\u0026 !(effortValue \u003e 0)) { missing.add('effort_value_' + a.effort_size); } }\n  if (missing.size) return fail('missing or invalid configuration value(s): ' + Array.from(missing).join(', '), { missing_keys: Array.from(missing) });\n  const split = { pipeline: 0, installed_base: 0, lost: 0 };\n  let wr = 0, attached = 0;\n  for (const r of rows) {\n    if (COUNTING.includes(r.g.status)) attached++;\n    if (!r.eligible) continue;\n    r.counted = r.base * r.sev * r.stage * r.flag;\n    wr += r.counted;\n    if (r.g.status === 'Lost' || r.g.gap_type === 'LOST_DEAL') split.lost += r.counted;\n    else if (r.g.status === 'Open' \u0026\u0026 (r.g.gap_type === 'NEW_LOGO' || r.g.gap_type === 'EXPANSION')) split.pipeline += r.counted;\n    else split.installed_base += r.counted;\n  }\n  // log note for the Ambassador when one account has a counted churn-risk Opp-Gap and a counted NEW_LOGO or EXPANSION Opp-Gap\n  const byAcc = {};\n  rows.filter(r =\u003e r.eligible).forEach(r =\u003e { const k = r.g.account_id || ''; if (!k) return; (byAcc[k] = byAcc[k] || []).push(r); });\n  Object.keys(byAcc).forEach(k =\u003e { const c = byAcc[k].filter(r =\u003e r.g.gap_type === 'CHURN_RISK'), n = byAcc[k].filter(r =\u003e r.g.gap_type === 'NEW_LOGO' || r.g.gap_type === 'EXPANSION'); if (c.length \u0026\u0026 n.length) notes.push('account ' + k + ' has churn-risk (' + c.map(r =\u003e r.key).join(', ') + ') and new-logo or expansion (' + n.map(r =\u003e r.key).join(', ') + ') Opp-Gaps on this Product Gap: both counted, the Ambassador may want to look'); });\n  let score = null;\n  if (!a.effort_size) notes.push('effort_size not set: score not calculated'); else score = wr * mult / effortValue;\n  const out = { weighted_revenue: wr, split: split, score: score, effort_value: effortValue, strategic_multiplier: mult, attached_count: attached,\n    per_opp_gap: rows.map(r =\u003e ({ key: r.key, counted_amount: r.counted, note: r.note, carrier_key: r.carrier_key })), churn_carriers: carriers, notes: notes };\n  return { success: true, error: '', result_json: JSON.stringify(out) };\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}"
+                },
+                "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"label\": \"success\"}, {\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+              "name": "Calculate the score"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "compute-score-002"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns the result JSON (data_json) or the fail-closed error with the missing config keys named.",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"result_json\"]}')}",
+                "error_message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"error\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"error\"]}') : null",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"compute_score\",\"path\":[\"output\",\"success\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 3,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-003"
+          },
+          {
+            "as": "fn_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message; nothing was changed.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"fn_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-005"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 4,
+            "provider": null,
+            "uuid": "fn-try-catch-004"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error message.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. The caller passes one JSON string (args_json) and gets success, data_json (JSON) and error_message back.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node r_score). A PURE function: no Jira, no Salesforce, no table is read or written. The caller passes one JSON string (args_json) with a configuration snapshot (config), the effort size, the strategic multiplier, the date to evaluate (as_of) and the Opp-Gaps of one Product Gap (key, gap_type, status, severity, arr_basis, stage_probability, flagship, account_id, created_at, closed_at, churn_opportunity_id, is_churn_opportunity). It returns counted_amount per Opp-Gap with a note, weighted_revenue, the split (pipeline, installed base, lost), the score, the churn-risk carrier per churn opportunity, the number of attached Opp-Gaps (for the tie-break) and log notes. Implements spec section 5: severity weights, stage factor (Open = stage probability, Won = won_factor, Lost new logo = stage_factor_lost_new_logo, Lost expansion = stage_factor_lost_expansion, churn and lost deal = 1.0), flagship factor, lost-deal window in months. Churn risk (a29): only when the opportunity is of Type Renewal with Churn and has negative ARR; the counted amount uses the absolute value of that opportunity ARR; de-duplicated per churn opportunity (highest severity weight, then earliest creation, then key; the others count 0 with a note naming the carrier); two different churn opportunities of one account both count. A missing or non-numeric config value that is needed makes it fail closed (success=false, missing keys named). No illustrative value is stored in the recipe; the spec test case passes its parameters as arguments. Never writes anywhere.",
+  "name": "[PEP] FUNC | Calculate score",
+  "private": false,
+  "version": 2
+}

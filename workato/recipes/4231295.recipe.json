@@ -1,0 +1,584 @@
+{
+  "code": {
+    "as": "issue_row",
+    "block": [
+      {
+        "as": "is_product_gap",
+        "block": [
+          {
+            "as": "upsert_gap",
+            "comment": "Upserts the document by document id: a repeat updates in place and never duplicates.",
+            "description": null,
+            "dynamicPickListSelection": {
+              "documents.content_type": "Plain text",
+              "knowledge_base_id": "[PEP] Product Gaps (PEP Core)"
+            },
+            "input": {
+              "documents": [
+                {
+                  "body": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"bcaadb45_198b_4295_8815_7aa252d2f1b1\"]}')).to_s + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"bcaadb45_198b_4295_8815_7aa252d2f1b1\"]}')).to_s != '' ? \"\\n\" : '') + 'Summary: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"20edf2f8_7c34_483c_8538_08b14c3b8656\"]}')).to_s + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"d0d37fe1_3c01_410d_bd9d_ee43834b74ec\"]}')).to_s != '' ? \"\\nDescription: \" + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"d0d37fe1_3c01_410d_bd9d_ee43834b74ec\"]}')).to_s : '') + \"\\nProduct area: \" + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b99d9db2_b198_4e0d_998c_f39da6c11dab\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b99d9db2_b198_4e0d_998c_f39da6c11dab\"]}')).to_s : 'unknown') + \"\\nCapability type: \" + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286\"]}')).to_s : 'unknown') + \"\\nStatus: \" + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b27399c5_6fed_421b_97e6_2b98302055f2\"]}')).to_s + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"e58f49a6_2fd3_47e2_a87c_5f14a2442538\"]}')).to_s != '' ? \"\\nDecision: \" + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"e58f49a6_2fd3_47e2_a87c_5f14a2442538\"]}')).to_s + ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"ff633fa8_ff47_4a21_9b5c_c484ad5508c6\"]}')).to_s != '' ? ' (' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"ff633fa8_ff47_4a21_9b5c_c484ad5508c6\"]}')).to_s + ')' : '') : '')",
+                  "content_type": "text/plain",
+                  "document_id": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}')).to_s",
+                  "metadata": [
+                    {
+                      "key": "doc_type",
+                      "value": "product_gap"
+                    },
+                    {
+                      "key": "status",
+                      "value": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b27399c5_6fed_421b_97e6_2b98302055f2\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b27399c5_6fed_421b_97e6_2b98302055f2\"]}')).to_s : 'unknown')"
+                    },
+                    {
+                      "key": "decision",
+                      "value": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"e58f49a6_2fd3_47e2_a87c_5f14a2442538\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"e58f49a6_2fd3_47e2_a87c_5f14a2442538\"]}')).to_s : 'none')"
+                    },
+                    {
+                      "key": "product_area",
+                      "value": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b99d9db2_b198_4e0d_998c_f39da6c11dab\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b99d9db2_b198_4e0d_998c_f39da6c11dab\"]}')).to_s : 'unknown')"
+                    },
+                    {
+                      "key": "capability_type",
+                      "value": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286\"]}')).to_s : 'unknown')"
+                    }
+                  ],
+                  "title": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"20edf2f8_7c34_483c_8538_08b14c3b8656\"]}')).to_s != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"20edf2f8_7c34_483c_8538_08b14c3b8656\"]}')).to_s : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}')).to_s)"
+                }
+              ],
+              "knowledge_base_id": "kb-AccPJxgw-fdKtFX-CE"
+            },
+            "keyword": "action",
+            "name": "upsert_documents",
+            "number": 2,
+            "provider": "enterprise_context",
+            "title": null,
+            "toggleCfg": {
+              "documents.content_type": true,
+              "knowledge_base_id": true
+            },
+            "uuid": "upsert-gap-003"
+          },
+          {
+            "as": "log_done",
+            "comment": "Writes the document id to the job log.",
+            "description": "Log \u003cspan class=\"provider\"\u003emessage\u003c/span\u003e to \u003cspan class=\"provider\"\u003eJob report\u003c/span\u003e",
+            "input": {
+              "message": "KB change sync: upserted document #{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}')}"
+            },
+            "keyword": "action",
+            "name": "log_message",
+            "number": 3,
+            "provider": "logger",
+            "title": null,
+            "uuid": "log-done-004"
+          }
+        ],
+        "comment": "Only Product Gaps are indexed; Opp-Gaps are not.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"7f208c78_a39a_4c81_827c_1992e27d7045\"]}')}",
+              "operand": "equals_to",
+              "rhs": "Product Gap",
+              "uuid": "is_product_gap-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 1,
+        "uuid": "is-product-gap-001"
+      }
+    ],
+    "comment": "Fires for every new or changed row of [PEP] Mock Jira issues (a Jira webhook once real Jira is used). Opp-Gap rows are ignored in the next step.",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Mock Jira issues"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "text",
+            "label": "gap_type",
+            "name": "b4e5ffb5_209f_4f80_b065_8ba6affa4d47",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "opportunity_id",
+            "name": "5020879f_85c0_4c25_a578_b0261898eddb",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "account_id",
+            "name": "75ffc2f8_c51e_4e32_ab1f_ca6e01fea5e9",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "severity",
+            "name": "d420df9c_8da0_4d4e_af92_4e90b65670b1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "arr_basis",
+            "name": "8df3fdbd_8bcb_4cd1_8313_bf0097e2458b",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "stage",
+            "name": "dd91e04d_3fda_48a9_95ca_cbfa38979b1c",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "stage_probability",
+            "name": "c770175d_c691_4866_8bcd_02f26437c3ac",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "close_date",
+            "name": "12e74203_d8d2_4d5b_a44e_c0a4aa1bc398",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "flagship",
+            "name": "cd0872af_f5df_464f_8579_b0846d61f31f",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "security_compliance_confirmed",
+            "name": "89ebac2a_a2c7_44b5_ad0e_15e1b34a684c",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "auto_attached",
+            "name": "32204fc1_16a4_4901_8f88_dd5e0b1a1c60",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "text",
+            "label": "product_area",
+            "name": "b99d9db2_b198_4e0d_998c_f39da6c11dab",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "capability_type",
+            "name": "b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision",
+            "name": "e58f49a6_2fd3_47e2_a87c_5f14a2442538",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision_reason",
+            "name": "ff633fa8_ff47_4a21_9b5c_c484ad5508c6",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ai_summary",
+            "name": "bcaadb45_198b_4295_8815_7aa252d2f1b1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "idempotency_key",
+            "name": "d315e43a_6839_45cd_b2b8_5c3603f7a53e",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "text",
+            "label": "gap_type",
+            "name": "b4e5ffb5_209f_4f80_b065_8ba6affa4d47",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "opportunity_id",
+            "name": "5020879f_85c0_4c25_a578_b0261898eddb",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "account_id",
+            "name": "75ffc2f8_c51e_4e32_ab1f_ca6e01fea5e9",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "severity",
+            "name": "d420df9c_8da0_4d4e_af92_4e90b65670b1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "arr_basis",
+            "name": "8df3fdbd_8bcb_4cd1_8313_bf0097e2458b",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "stage",
+            "name": "dd91e04d_3fda_48a9_95ca_cbfa38979b1c",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "stage_probability",
+            "name": "c770175d_c691_4866_8bcd_02f26437c3ac",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "close_date",
+            "name": "12e74203_d8d2_4d5b_a44e_c0a4aa1bc398",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "flagship",
+            "name": "cd0872af_f5df_464f_8579_b0846d61f31f",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "security_compliance_confirmed",
+            "name": "89ebac2a_a2c7_44b5_ad0e_15e1b34a684c",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "auto_attached",
+            "name": "32204fc1_16a4_4901_8f88_dd5e0b1a1c60",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "text",
+            "label": "product_area",
+            "name": "b99d9db2_b198_4e0d_998c_f39da6c11dab",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "capability_type",
+            "name": "b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision",
+            "name": "e58f49a6_2fd3_47e2_a87c_5f14a2442538",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision_reason",
+            "name": "ff633fa8_ff47_4a21_9b5c_c484ad5508c6",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ai_summary",
+            "name": "bcaadb45_198b_4295_8815_7aa252d2f1b1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "idempotency_key",
+            "name": "d315e43a_6839_45cd_b2b8_5c3603f7a53e",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "since": "2026-12-09T16:48:06.000+01:00",
+      "table_id": "39053"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "issue-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "enterprise_context",
+      "provider": "enterprise_context",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "logger",
+      "provider": "logger",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node a_kbsync, recipe 1 of 2). Starts when a row of '[PEP] Mock Jira issues' is new or changed (a Jira webhook once real Jira is used). If the row is a Product Gap it upserts its document in the Knowledge base '[PEP] Product Gaps' (document id = issue key, body = AI summary plus structured fields, metadata = doc_type, status, decision, product_area, capability_type), so create, update, transition and a rewritten AI summary all refresh the index. Opp-Gap rows are not indexed. Safe to run many times: upsert by document id. The nightly recipe '[PEP] KB reconcile' repairs anything missed. Writes only to the Knowledge base; nothing is written to Jira or Salesforce.",
+  "name": "[PEP] WF | KB sync",
+  "private": false,
+  "version": 4
+}

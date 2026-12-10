@@ -1,0 +1,38 @@
+{
+    "data": {
+        "id": "kb-AccPJxgw-fdKtFX-CE",
+        "name": "[PEP] Product Gaps",
+        "description": "Product Gaps of the product enhancement process, one document per gap (derived index, Jira stays authoritative). Used to find existing Product Gaps that match a new Opp-Gap.",
+        "source_type": "recipe",
+        "folder_id": 2410795,
+        "project_id": 1498383,
+        "external_id": "37c808af-9e8b-4f5b-86ec-7a8beb99d283",
+        "active_recipes_count": 1,
+        "created_at": "2026-12-09T16:41:56.319+01:00",
+        "updated_at": "2026-12-09T16:41:56.319+01:00",
+        "folders": [
+            {
+                "id": 2407468,
+                "name": "[PEP] Core"
+            },
+            {
+                "id": 2410750,
+                "name": "Engine"
+            },
+            {
+                "id": 2410795,
+                "name": "Data"
+            }
+        ],
+        "genies": [],
+        "genies_count": 0,
+        "applications": [
+            "clock",
+            "workato_recipe_function",
+            "js_eval",
+            "logger",
+            "workato_db_table"
+        ],
+        "storage_size": 4722
+    }
+}

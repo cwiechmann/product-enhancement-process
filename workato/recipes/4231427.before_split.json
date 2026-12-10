@@ -1,0 +1,627 @@
+{
+  "code": {
+    "as": "jira_row",
+    "block": [
+      {
+        "as": "new_fields",
+        "comment": "Reads effort size, confirmed theme and security flag out of the fields text of the new row (Parse JSON, no JavaScript). With real Jira this becomes plain field mappings.",
+        "description": null,
+        "extended_output_schema": [
+          {
+            "label": "Document",
+            "name": "document",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "effort_size",
+                "name": "effort_size",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "strategic_theme_confirmed",
+                "name": "strategic_theme_confirmed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "security_compliance_confirmed",
+                "name": "security_compliance_confirmed",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "document": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"cad907f3_c7a9_407f_832f_c83785806680\"]}')).to_s.present? ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"cad907f3_c7a9_407f_832f_c83785806680\"]}')) : '{}'",
+          "sample_document": "{\"effort_size\": \"M\", \"strategic_theme_confirmed\": \"x\", \"security_compliance_confirmed\": false}"
+        },
+        "keyword": "action",
+        "name": "parse_json_v2",
+        "number": 1,
+        "provider": "json_parser",
+        "title": null,
+        "uuid": "new_fields-001"
+      },
+      {
+        "as": "old_fields",
+        "comment": "Same for the row before the change; an empty old row (a new issue) gives empty values. With real Jira this becomes plain field mappings.",
+        "description": null,
+        "extended_output_schema": [
+          {
+            "label": "Document",
+            "name": "document",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "effort_size",
+                "name": "effort_size",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "strategic_theme_confirmed",
+                "name": "strategic_theme_confirmed",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "security_compliance_confirmed",
+                "name": "security_compliance_confirmed",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "document": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"cad907f3_c7a9_407f_832f_c83785806680\"]}')).to_s.present? ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"cad907f3_c7a9_407f_832f_c83785806680\"]}')) : '{}'",
+          "sample_document": "{\"effort_size\": \"M\", \"strategic_theme_confirmed\": \"x\", \"security_compliance_confirmed\": false}"
+        },
+        "keyword": "action",
+        "name": "parse_json_v2",
+        "number": 2,
+        "provider": "json_parser",
+        "title": null,
+        "uuid": "old_fields-001"
+      },
+      {
+        "as": "is_opp_gap",
+        "block": [
+          {
+            "as": "new_parent_set",
+            "block": [
+              {
+                "as": "request_new_parent",
+                "comment": "Requests the recalculation of the new parent Product Gap.",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231416",
+                  "parameters": {
+                    "args_json": "={'product_gap_key' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s), 'kind' =\u003e 'recalc'}.to_json"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 5,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "request_new_parent-001"
+              }
+            ],
+            "comment": "Only when the Opp-Gap has a parent.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s) != ''",
+                  "operand": "is_true",
+                  "uuid": "new_parent_set-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 4,
+            "uuid": "new_parent_set-001"
+          },
+          {
+            "as": "old_parent_changed",
+            "block": [
+              {
+                "as": "request_old_parent",
+                "comment": "Requests the recalculation of the old parent Product Gap (the Opp-Gap was detached or moved).",
+                "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "flow_id": "4231416",
+                  "parameters": {
+                    "args_json": "={'product_gap_key' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s), 'kind' =\u003e 'recalc'}.to_json"
+                  }
+                },
+                "keyword": "action",
+                "name": "call_recipe",
+                "number": 7,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "request_old_parent-001"
+              }
+            ],
+            "comment": "Only when the old parent differs from the new one.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s) != '') \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s) != (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"9314f98a_3eae_46ef_81fb_a127c66c0baf\"]}').to_s))",
+                  "operand": "is_true",
+                  "uuid": "old_parent_changed-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 6,
+            "uuid": "old_parent_changed-001"
+          },
+          {
+            "as": "is_opp_gap_else",
+            "block": [
+              {
+                "as": "is_product_gap",
+                "block": [
+                  {
+                    "as": "gap_change_counts",
+                    "block": [
+                      {
+                        "as": "request_gap",
+                        "comment": "Requests the recalculation of this Product Gap.",
+                        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Request recalculation\u003c/span\u003e",
+                        "extended_input_schema": [
+                          {
+                            "label": "Parameters",
+                            "name": "parameters",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "args_json",
+                                "name": "args_json",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "data_json",
+                                "name": "data_json",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_message",
+                                "name": "error_message",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "flow_id": "4231416",
+                          "parameters": {
+                            "args_json": "={'product_gap_key' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}').to_s), 'kind' =\u003e 'recalc'}.to_json"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "call_recipe",
+                        "number": 11,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "request_gap-001"
+                      }
+                    ],
+                    "comment": "A new Product Gap, or one of the three fields changed.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"old_record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}').to_s == '') || (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"new_fields\",\"path\":[\"document\",\"effort_size\"]}').to_s != _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"old_fields\",\"path\":[\"document\",\"effort_size\"]}').to_s) || (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"new_fields\",\"path\":[\"document\",\"strategic_theme_confirmed\"]}').to_s != _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"old_fields\",\"path\":[\"document\",\"strategic_theme_confirmed\"]}').to_s) || (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"new_fields\",\"path\":[\"document\",\"security_compliance_confirmed\"]}').to_s != _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"old_fields\",\"path\":[\"document\",\"security_compliance_confirmed\"]}').to_s)",
+                          "operand": "is_true",
+                          "uuid": "gap_change_counts-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 10,
+                    "uuid": "gap_change_counts-001"
+                  }
+                ],
+                "comment": "A Product Gap counts only when its effort size, confirmed theme or security flag changed (calculated fields written by the worker start nothing, so there is no loop).",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"7f208c78_a39a_4c81_827c_1992e27d7045\"]}')}",
+                      "operand": "equals_to",
+                      "rhs": "Product Gap",
+                      "uuid": "is_product_gap-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 9,
+                "uuid": "is_product_gap-001"
+              }
+            ],
+            "comment": "Not an Opp-Gap.",
+            "input": {},
+            "keyword": "else",
+            "number": 8,
+            "uuid": "is_opp_gap_else-001"
+          }
+        ],
+        "comment": "An Opp-Gap change counts for its new and its old parent Product Gap.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\",\"7f208c78_a39a_4c81_827c_1992e27d7045\"]}')}",
+              "operand": "equals_to",
+              "rhs": "Opp-Gap",
+              "uuid": "is_opp_gap-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 3,
+        "uuid": "is_opp_gap-001"
+      }
+    ],
+    "comment": "Fires on every new or changed row of the mock Jira table. With real Jira this trigger is replaced by the Jira webhook (needs webhook permission from the Jira admins); the rest stays.",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Mock Jira issues"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "table_id": "39053"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "jira-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (node r_events). Starts the recalculation when something that matters changes in Jira: an Opp-Gap is created, attached, detached or changes status or facts (its old and new parent Product Gap are recalculated), or a Product Gap gets a new effort size, confirmed theme or security flag. It calls the function Request recalculation and returns; the worker decides whether anything changed (input hash). Today the trigger is the record event of the mock Jira table; with real Jira it becomes a Jira webhook (needs webhook permission from the Jira admins). It writes nothing itself. Built stopped: starting it makes every change of the mock table start a recalculation. No JavaScript: two Parse JSON steps and conditions decide which Product Gaps to recalculate.",
+  "name": "[PEP] WF | Jira events",
+  "private": false,
+  "version": 3
+}

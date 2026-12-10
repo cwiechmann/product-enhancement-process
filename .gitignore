@@ -1,0 +1,5 @@
+# Generated from design.json and design.review.json; the published artifact is the shared copy
+build-map.html
+
+# macOS
+.DS_Store

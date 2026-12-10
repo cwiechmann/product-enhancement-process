@@ -1,0 +1,1250 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "get_config",
+            "comment": "Reads the configuration table (read only) for the two cut-offs. The table is small.",
+            "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Configuration\u003c/span\u003e data table",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Configuration"
+            },
+            "extended_output_schema": [
+              {
+                "label": "Records",
+                "name": "records",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "Record ID",
+                    "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "param_key",
+                    "name": "c023cfaa_0da3_4585_8c04_4fd473f29265",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "value",
+                    "name": "7f42048c_f188_454b_b9c4_df43836a3bcb",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "label": "Continuation token",
+                "name": "continuation_token",
+                "type": "string"
+              }
+            ],
+            "input": {
+              "table_id": "39024"
+            },
+            "keyword": "action",
+            "name": "get_records",
+            "number": 2,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "get-config-002"
+          },
+          {
+            "as": "prepare",
+            "comment": "Takes match_high_cutoff and match_low_cutoff from the configuration (a test may pass them in args_json instead), fails closed if one is missing, and builds one search text from the Opp-Gap fields. Decides which metadata filter applies: product area, capability type, both, or none.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePrepare the search\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "records_json",
+                        "name": "records_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "query",
+                    "name": "query",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "area",
+                    "name": "area",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "cap",
+                    "name": "cap",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "mode",
+                    "name": "mode",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "hi",
+                    "name": "hi",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "lo",
+                    "name": "lo",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Reads the two cut-offs from the configuration snapshot and builds the search text from the new Opp-Gap fields.\nconst COLS = {\"c023cfaa_0da3_4585_8c04_4fd473f29265\": \"param_key\", \"7f42048c_f188_454b_b9c4_df43836a3bcb\": \"value\"};\nexports.main = ({args_json, records_json}) =\u003e {\n  const out = { error: '', query: '', area: '', cap: '', mode: 'none', hi: '', lo: '' };\n  let a = {};\n  try { a = JSON.parse(args_json || '{}'); } catch (e) { out.error = 'args_json is not valid JSON'; return out; }\n  const rows = (JSON.parse(records_json || '[]')).map(r =\u003e ({ k: r[\"c023cfaa_0da3_4585_8c04_4fd473f29265\"], v: r[\"7f42048c_f188_454b_b9c4_df43836a3bcb\"] }));\n  const get = (k) =\u003e { const r = rows.find(x =\u003e x.k === k); const v = r \u0026\u0026 r.v !== null \u0026\u0026 r.v !== undefined ? String(r.v).trim() : ''; return v === '' || isNaN(Number(v)) ? null : Number(v); };\n  const hi = a.match_high_cutoff !== undefined ? Number(a.match_high_cutoff) : get('match_high_cutoff');\n  const lo = a.match_low_cutoff !== undefined ? Number(a.match_low_cutoff) : get('match_low_cutoff');\n  const miss = []; if (hi === null || isNaN(hi)) miss.push('match_high_cutoff'); if (lo === null || isNaN(lo)) miss.push('match_low_cutoff');\n  if (miss.length) { out.error = 'missing or invalid configuration value(s): ' + miss.join(', '); return out; }\n  if (lo \u003e hi) { out.error = 'match_low_cutoff is above match_high_cutoff'; return out; }\n  const t = (x) =\u003e (x === undefined || x === null) ? '' : String(x).trim();\n  const q = [t(a.summary), t(a.description), t(a.gap_type) ? 'Gap type: ' + t(a.gap_type) : '', t(a.product_area) ? 'Product area: ' + t(a.product_area) : '', t(a.capability_type) ? 'Capability type: ' + t(a.capability_type) : ''].filter(Boolean).join('\\n');\n  if (!q) { out.error = 'summary or description required'; return out; }\n  out.query = q; out.area = t(a.product_area); out.cap = t(a.capability_type); out.hi = String(hi); out.lo = String(lo);\n  out.mode = out.area \u0026\u0026 out.cap ? 'both' : (out.area ? 'area' : (out.cap ? 'cap' : 'none'));\n  return out;\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                  "records_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_config\",\"path\":[\"records\"]}').to_json"
+                },
+                "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"records_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"records_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"query\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"query\"}, {\"name\": \"area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"area\"}, {\"name\": \"cap\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"cap\"}, {\"name\": \"mode\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"mode\"}, {\"name\": \"hi\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"hi\"}, {\"name\": \"lo\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"lo\"}]",
+              "name": "Prepare the search"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 3,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "prepare-003"
+          },
+          {
+            "as": "inputs_ok",
+            "block": [
+              {
+                "as": "is_both",
+                "block": [
+                  {
+                    "as": "search_both",
+                    "comment": "Searches the Knowledge base [PEP] Product Gaps with one query, narrowed by product area and capability type. Read only. The Knowledge base rerank flag stays off.",
+                    "description": null,
+                    "dynamicPickListSelection": {
+                      "knowledge_bases": [
+                        {
+                          "label": "[PEP] Product Gaps",
+                          "value": "kb-AccPJxgw-fdKtFX-CE"
+                        }
+                      ]
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Documents",
+                        "name": "documents",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "document_id",
+                            "name": "document_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "title",
+                            "name": "title",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "content",
+                            "name": "content",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "score",
+                            "name": "score",
+                            "type": "number"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "input": {
+                      "enable_llm_reranking": "false",
+                      "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+                      "metadata_filters": [
+                        {
+                          "key": "product_area",
+                          "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"area\"]}')}"
+                        },
+                        {
+                          "key": "capability_type",
+                          "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"cap\"]}')}"
+                        }
+                      ],
+                      "page": "1",
+                      "page_size": "10",
+                      "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"query\"]}')}"
+                    },
+                    "keyword": "action",
+                    "name": "search_documents",
+                    "number": 6,
+                    "provider": "enterprise_context",
+                    "title": null,
+                    "toggleCfg": {
+                      "enable_llm_reranking": true,
+                      "knowledge_bases": true
+                    },
+                    "uuid": "search-both-006"
+                  },
+                  {
+                    "as": "is_both_else",
+                    "block": [
+                      {
+                        "as": "is_area",
+                        "block": [
+                          {
+                            "as": "search_area",
+                            "comment": "Searches with the product area filter. Read only; rerank off.",
+                            "description": null,
+                            "dynamicPickListSelection": {
+                              "knowledge_bases": [
+                                {
+                                  "label": "[PEP] Product Gaps",
+                                  "value": "kb-AccPJxgw-fdKtFX-CE"
+                                }
+                              ]
+                            },
+                            "extended_output_schema": [
+                              {
+                                "label": "Documents",
+                                "name": "documents",
+                                "of": "object",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "document_id",
+                                    "name": "document_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "title",
+                                    "name": "title",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "content",
+                                    "name": "content",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "score",
+                                    "name": "score",
+                                    "type": "number"
+                                  }
+                                ],
+                                "type": "array"
+                              }
+                            ],
+                            "input": {
+                              "enable_llm_reranking": "false",
+                              "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+                              "metadata_filters": [
+                                {
+                                  "key": "product_area",
+                                  "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"area\"]}')}"
+                                }
+                              ],
+                              "page": "1",
+                              "page_size": "10",
+                              "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"query\"]}')}"
+                            },
+                            "keyword": "action",
+                            "name": "search_documents",
+                            "number": 9,
+                            "provider": "enterprise_context",
+                            "title": null,
+                            "toggleCfg": {
+                              "enable_llm_reranking": true,
+                              "knowledge_bases": true
+                            },
+                            "uuid": "search-area-009"
+                          },
+                          {
+                            "as": "is_area_else",
+                            "block": [
+                              {
+                                "as": "is_cap",
+                                "block": [
+                                  {
+                                    "as": "search_cap",
+                                    "comment": "Searches with the capability type filter. Read only; rerank off.",
+                                    "description": null,
+                                    "dynamicPickListSelection": {
+                                      "knowledge_bases": [
+                                        {
+                                          "label": "[PEP] Product Gaps",
+                                          "value": "kb-AccPJxgw-fdKtFX-CE"
+                                        }
+                                      ]
+                                    },
+                                    "extended_output_schema": [
+                                      {
+                                        "label": "Documents",
+                                        "name": "documents",
+                                        "of": "object",
+                                        "properties": [
+                                          {
+                                            "control_type": "text",
+                                            "label": "document_id",
+                                            "name": "document_id",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "title",
+                                            "name": "title",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "text",
+                                            "label": "content",
+                                            "name": "content",
+                                            "type": "string"
+                                          },
+                                          {
+                                            "control_type": "number",
+                                            "label": "score",
+                                            "name": "score",
+                                            "type": "number"
+                                          }
+                                        ],
+                                        "type": "array"
+                                      }
+                                    ],
+                                    "input": {
+                                      "enable_llm_reranking": "false",
+                                      "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+                                      "metadata_filters": [
+                                        {
+                                          "key": "capability_type",
+                                          "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"cap\"]}')}"
+                                        }
+                                      ],
+                                      "page": "1",
+                                      "page_size": "10",
+                                      "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"query\"]}')}"
+                                    },
+                                    "keyword": "action",
+                                    "name": "search_documents",
+                                    "number": 12,
+                                    "provider": "enterprise_context",
+                                    "title": null,
+                                    "toggleCfg": {
+                                      "enable_llm_reranking": true,
+                                      "knowledge_bases": true
+                                    },
+                                    "uuid": "search-cap-012"
+                                  },
+                                  {
+                                    "as": "is_cap_else",
+                                    "block": [
+                                      {
+                                        "as": "search_none",
+                                        "comment": "Searches without a metadata filter. Read only; rerank off.",
+                                        "description": null,
+                                        "dynamicPickListSelection": {
+                                          "knowledge_bases": [
+                                            {
+                                              "label": "[PEP] Product Gaps",
+                                              "value": "kb-AccPJxgw-fdKtFX-CE"
+                                            }
+                                          ]
+                                        },
+                                        "extended_output_schema": [
+                                          {
+                                            "label": "Documents",
+                                            "name": "documents",
+                                            "of": "object",
+                                            "properties": [
+                                              {
+                                                "control_type": "text",
+                                                "label": "document_id",
+                                                "name": "document_id",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "title",
+                                                "name": "title",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "text",
+                                                "label": "content",
+                                                "name": "content",
+                                                "type": "string"
+                                              },
+                                              {
+                                                "control_type": "number",
+                                                "label": "score",
+                                                "name": "score",
+                                                "type": "number"
+                                              }
+                                            ],
+                                            "type": "array"
+                                          }
+                                        ],
+                                        "input": {
+                                          "enable_llm_reranking": "false",
+                                          "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+                                          "page": "1",
+                                          "page_size": "10",
+                                          "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"query\"]}')}"
+                                        },
+                                        "keyword": "action",
+                                        "name": "search_documents",
+                                        "number": 14,
+                                        "provider": "enterprise_context",
+                                        "title": null,
+                                        "toggleCfg": {
+                                          "enable_llm_reranking": true,
+                                          "knowledge_bases": true
+                                        },
+                                        "uuid": "search-none-014"
+                                      }
+                                    ],
+                                    "comment": "Neither is set: search without a filter.",
+                                    "input": {},
+                                    "keyword": "else",
+                                    "number": 13,
+                                    "uuid": "is-cap-else-013"
+                                  }
+                                ],
+                                "comment": "Only capability type is set: filter on it.",
+                                "input": {
+                                  "conditions": [
+                                    {
+                                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"mode\"]}')}",
+                                      "operand": "equals_to",
+                                      "rhs": "cap",
+                                      "uuid": "is_cap-c0"
+                                    }
+                                  ],
+                                  "operand": "and",
+                                  "type": "compound"
+                                },
+                                "keyword": "if",
+                                "number": 11,
+                                "uuid": "is-cap-011"
+                              }
+                            ],
+                            "comment": "Product area not set: check the next case.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 10,
+                            "uuid": "is-area-else-010"
+                          }
+                        ],
+                        "comment": "Only product area is set: filter on it.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"mode\"]}')}",
+                              "operand": "equals_to",
+                              "rhs": "area",
+                              "uuid": "is_area-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 8,
+                        "uuid": "is-area-008"
+                      }
+                    ],
+                    "comment": "Not both set: check the next case.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 7,
+                    "uuid": "is-both-else-007"
+                  }
+                ],
+                "comment": "Both product area and capability type are set: filter on both.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"mode\"]}')}",
+                      "operand": "equals_to",
+                      "rhs": "both",
+                      "uuid": "is_both-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 5,
+                "uuid": "is-both-005"
+              },
+              {
+                "as": "first_hits",
+                "comment": "Takes the hits of whichever search ran.",
+                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePick the hits of the search that ran\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "control_type": "form-schema-builder",
+                    "label": "Input fields",
+                    "name": "code_input",
+                    "optional": true,
+                    "override": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "extends_schema": true,
+                        "label": "Schema",
+                        "name": "schema",
+                        "type": "string"
+                      },
+                      {
+                        "label": "Data",
+                        "name": "data",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "a",
+                            "name": "a",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "b",
+                            "name": "b",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "c",
+                            "name": "c",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "d",
+                            "name": "d",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "sticky": true,
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Output",
+                    "name": "output",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "documents_json",
+                        "name": "documents_json",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "count",
+                        "name": "count",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "code": "exports.main = ({a, b, c, d}) =\u003e {\n  const p = (j) =\u003e { try { const x = JSON.parse(j || 'null'); return Array.isArray(x) ? x : null; } catch (e) { return null; } };\n  const docs = [p(a), p(b), p(c), p(d)].find(x =\u003e x !== null \u0026\u0026 x.length \u003e 0) || [];\n  return { documents_json: JSON.stringify(docs), count: String(docs.length) };\n};",
+                  "code_input": {
+                    "data": {
+                      "a": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"enterprise_context\",\"line\":\"search_both\",\"path\":[\"documents\"]}') || []).to_json",
+                      "b": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"enterprise_context\",\"line\":\"search_area\",\"path\":[\"documents\"]}') || []).to_json",
+                      "c": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"enterprise_context\",\"line\":\"search_cap\",\"path\":[\"documents\"]}') || []).to_json",
+                      "d": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"enterprise_context\",\"line\":\"search_none\",\"path\":[\"documents\"]}') || []).to_json"
+                    },
+                    "schema": "[{\"name\": \"a\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"a\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"b\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"b\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"c\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"c\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"d\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"d\", \"parent\": [\"code_input\", \"data\"]}]"
+                  },
+                  "code_output_schema_json": "[{\"name\": \"documents_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"documents_json\"}, {\"name\": \"count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"count\"}]",
+                  "name": "Pick the hits of the search that ran"
+                },
+                "keyword": "action",
+                "name": "invoke_custom_js_code",
+                "number": 15,
+                "provider": "js_eval",
+                "title": null,
+                "uuid": "first-hits-015"
+              },
+              {
+                "as": "needs_fallback",
+                "block": [
+                  {
+                    "as": "search_fallback",
+                    "comment": "Searches without a metadata filter as a fallback. Read only; rerank off.",
+                    "description": null,
+                    "dynamicPickListSelection": {
+                      "knowledge_bases": [
+                        {
+                          "label": "[PEP] Product Gaps",
+                          "value": "kb-AccPJxgw-fdKtFX-CE"
+                        }
+                      ]
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Documents",
+                        "name": "documents",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "document_id",
+                            "name": "document_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "title",
+                            "name": "title",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "content",
+                            "name": "content",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "score",
+                            "name": "score",
+                            "type": "number"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "input": {
+                      "enable_llm_reranking": "false",
+                      "knowledge_bases": "kb-AccPJxgw-fdKtFX-CE",
+                      "page": "1",
+                      "page_size": "10",
+                      "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"query\"]}')}"
+                    },
+                    "keyword": "action",
+                    "name": "search_documents",
+                    "number": 17,
+                    "provider": "enterprise_context",
+                    "title": null,
+                    "toggleCfg": {
+                      "enable_llm_reranking": true,
+                      "knowledge_bases": true
+                    },
+                    "uuid": "search-fallback-017"
+                  }
+                ],
+                "comment": "A missing value never blocks a match: when a filter was used and found nothing, search again without a filter.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"mode\"]}')}",
+                      "operand": "not_equals_to",
+                      "rhs": "none",
+                      "uuid": "needs_fallback-c0"
+                    },
+                    {
+                      "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"first_hits\",\"path\":[\"output\",\"count\"]}')}",
+                      "operand": "equals_to",
+                      "rhs": "0",
+                      "uuid": "needs_fallback-c1"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 16,
+                "uuid": "needs-fallback-016"
+              },
+              {
+                "as": "finalize",
+                "comment": "Builds the result: candidates with key, score, reason (the matching text and its score) and status; the best score is the confidence; the band comes from the two cut-offs (HIGH, MEDIUM, LOW). No separate AI judgement (decided v31). The three proposed_* fields stay empty because they need an AI model choice that is still open.",
+                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the match result\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "control_type": "form-schema-builder",
+                    "label": "Input fields",
+                    "name": "code_input",
+                    "optional": true,
+                    "override": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "extends_schema": true,
+                        "label": "Schema",
+                        "name": "schema",
+                        "type": "string"
+                      },
+                      {
+                        "label": "Data",
+                        "name": "data",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "args_json",
+                            "name": "args_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "hi",
+                            "name": "hi",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "lo",
+                            "name": "lo",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "mode",
+                            "name": "mode",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "filtered_json",
+                            "name": "filtered_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "fallback_json",
+                            "name": "fallback_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "sticky": true,
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Output",
+                    "name": "output",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "result_json",
+                        "name": "result_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "code": "// Turns the search hits into the section 6 output contract. The best Knowledge base score is the confidence.\nexports.main = ({args_json, hi, lo, mode, filtered_json, fallback_json}) =\u003e {\n  const a = JSON.parse(args_json || '{}');\n  const docs = (j) =\u003e { try { const d = JSON.parse(j || 'null'); return Array.isArray(d) ? d : []; } catch (e) { return []; } };\n  const f = docs(filtered_json), fb = docs(fallback_json);\n  const exclude = Array.isArray(a.exclude_keys) ? a.exclude_keys : [];\n  const use = (mode !== 'none' \u0026\u0026 f.length) ? f : (mode !== 'none' ? fb : f);\n  const fallbackUsed = mode !== 'none' \u0026\u0026 !f.length \u0026\u0026 fb.length \u003e 0;\n  const meta = (d, k) =\u003e { const m = (d.metadata || []).find(x =\u003e x.key === k); return m ? m.value : ''; };\n  const cands = use.filter(d =\u003e !exclude.includes(d.document_id)).map(d =\u003e {\n    const snip = (d.snippets \u0026\u0026 d.snippets[0] \u0026\u0026 d.snippets[0].snippet) ? d.snippets[0].snippet : (d.content || '');\n    return { key: d.document_id, title: d.title || '', score: Number(d.score), status: meta(d, 'status'), decision: meta(d, 'decision'), product_area: meta(d, 'product_area'), capability_type: meta(d, 'capability_type'),\n      reason: 'Matching text (score ' + Number(d.score) + '): ' + String(snip).replace(/\\s+/g, ' ').slice(0, 300) };\n  }).sort((x, y) =\u003e (y.score - x.score) || String(x.key).localeCompare(String(y.key)));\n  const conf = cands.length ? cands[0].score : 0;\n  const H = Number(hi), L = Number(lo);\n  const band = !cands.length ? 'LOW' : (conf \u003e= H ? 'HIGH' : (conf \u003e= L ? 'MEDIUM' : 'LOW'));\n  return { result_json: JSON.stringify({ band: band, confidence: conf, top_candidate_key: cands.length ? cands[0].key : null, candidates: cands,\n    filter_used: mode, fallback_to_unfiltered_used: fallbackUsed, cutoffs: { high: H, low: L }, rerank: false,\n    proposed_severity: null, proposed_gap_type: null, proposed_summary_for_new_gap: null }) };\n};\n",
+                  "code_input": {
+                    "data": {
+                      "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                      "fallback_json": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"enterprise_context\",\"line\":\"search_fallback\",\"path\":[\"documents\"]}') || []).to_json",
+                      "filtered_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"first_hits\",\"path\":[\"output\",\"documents_json\"]}')}",
+                      "hi": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"hi\"]}')}",
+                      "lo": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"lo\"]}')}",
+                      "mode": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"mode\"]}')}"
+                    },
+                    "schema": "[{\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"hi\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"hi\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"lo\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"lo\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"mode\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"mode\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"filtered_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"filtered_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"fallback_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"fallback_json\", \"parent\": [\"code_input\", \"data\"]}]"
+                  },
+                  "code_output_schema_json": "[{\"name\": \"result_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"result_json\"}]",
+                  "name": "Build the match result"
+                },
+                "keyword": "action",
+                "name": "invoke_custom_js_code",
+                "number": 18,
+                "provider": "js_eval",
+                "title": null,
+                "uuid": "finalize-018"
+              },
+              {
+                "as": "return_result",
+                "comment": "Returns the match result as JSON text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"finalize\",\"path\":[\"output\",\"result_json\"]}')}",
+                    "error_message": "=null",
+                    "success": "true"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 19,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-result-019"
+              },
+              {
+                "as": "inputs_ok_else",
+                "block": [
+                  {
+                    "as": "return_invalid",
+                    "comment": "Returns success=false with the reason (for example a missing cut-off); fails closed.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "data_json": "=null",
+                        "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"error\"]}')}",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 21,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-invalid-021"
+                  }
+                ],
+                "comment": "The request or the configuration is not valid.",
+                "input": {},
+                "keyword": "else",
+                "number": 20,
+                "uuid": "inputs-ok-else-020"
+              }
+            ],
+            "comment": "Only a valid request with both cut-offs set goes on to the search.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare\",\"path\":[\"output\",\"error\"]}')}",
+                  "operand": "blank",
+                  "uuid": "inputs_ok-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 4,
+            "uuid": "inputs-ok-004"
+          },
+          {
+            "as": "match_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message; nothing was changed.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"match_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 23,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-023"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 22,
+            "provider": null,
+            "uuid": "match-try-catch-022"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error message.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. The caller passes args_json with summary, description, gap_type, product_area, capability_type (and optionally exclude_keys) and gets success, data_json and error_message back.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "enterprise_context",
+      "provider": "enterprise_context",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node s_match). Finds out whether a new gap has been reported before, and how sure the match is. The caller passes one JSON string (args_json) with the fields of the new Opp-Gap (summary, description, gap_type, product_area, capability_type; optional exclude_keys). They are mapped into one search of the Knowledge base '[PEP] Product Gaps' (Knowledge base by Workato, search_documents), narrowed by the metadata product area and capability type when they are set; if the narrowed search finds nothing it searches again without a filter, so a missing value never blocks a match. Every hit comes back with a score from the Knowledge base; the best score is the confidence. match_high_cutoff and match_low_cutoff from '[PEP] Configuration' (read only) turn it into a band: HIGH at or above the high cut-off, MEDIUM at or above the low cut-off, otherwise LOW; empty cut-offs fail closed. There is no separate AI judgement (decided v31): the reason shown for a candidate is its matching text and score. The Knowledge base rerank flag stays off. Returns the section 6 output contract: band, confidence, top_candidate_key, candidates (key, score, reason, status, decision) and the three proposed_* fields, which stay empty until the AI model is chosen (open question a25). A pure read: nothing is written anywhere, so the backtest reuses it unchanged.",
+  "name": "[PEP] FUNC | Match Product Gaps",
+  "private": false,
+  "version": 3
+}

@@ -1,0 +1,2345 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "key_given",
+            "block": [
+              {
+                "as": "status_given",
+                "block": [
+                  {
+                    "as": "get_children_status",
+                    "comment": "MOCK Jira: Opp-Gaps whose parent is this Product Gap and whose status matches (Field name to value).",
+                    "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                    "dynamicPickListSelection": {
+                      "table_id": "[PEP] Mock Jira issues"
+                    },
+                    "extended_output_schema": [
+                      {
+                        "label": "Records",
+                        "name": "records",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Record ID",
+                            "name": "Record ID",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_type",
+                            "name": "issue_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "previous_status",
+                            "name": "previous_status",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "parent_key",
+                            "name": "parent_key",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "summary",
+                            "name": "summary",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "description",
+                            "name": "description",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "fields",
+                            "name": "fields",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "comments",
+                            "name": "comments",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "date_time",
+                            "label": "created_at",
+                            "name": "created_at",
+                            "optional": true,
+                            "parse_output": "date_time_conversion",
+                            "render_input": "date_time_conversion",
+                            "type": "date_time"
+                          },
+                          {
+                            "control_type": "date_time",
+                            "label": "updated_at",
+                            "name": "updated_at",
+                            "optional": true,
+                            "parse_output": "date_time_conversion",
+                            "render_input": "date_time_conversion",
+                            "type": "date_time"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "gap_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "account_id",
+                            "name": "account_id",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity",
+                            "name": "severity",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "stage_probability",
+                            "name": "stage_probability",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "flagship",
+                            "name": "flagship",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "security_compliance_confirmed",
+                            "name": "security_compliance_confirmed",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "auto_attached",
+                            "name": "auto_attached",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "product_area",
+                            "name": "product_area",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "capability_type",
+                            "name": "capability_type",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision",
+                            "name": "decision",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision_reason",
+                            "name": "decision_reason",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ai_summary",
+                            "name": "ai_summary",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "idempotency_key",
+                            "name": "idempotency_key",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      {
+                        "label": "Continuation token",
+                        "name": "continuation_token",
+                        "type": "string"
+                      }
+                    ],
+                    "input": {
+                      "filters": [
+                        {
+                          "field_id": "9314f98a-3eae-46ef-81fb-a127c66c0baf",
+                          "op_default": "eq",
+                          "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)"
+                        },
+                        {
+                          "field_id": "7f208c78-a39a-4c81-827c-1992e27d7045",
+                          "op_default": "eq",
+                          "value_default": "Opp-Gap"
+                        },
+                        {
+                          "field_id": "b27399c5-6fed-421b-97e6-2b98302055f2",
+                          "op_default": "eq",
+                          "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"status\"]}').to_s.strip)"
+                        }
+                      ],
+                      "limit": "200",
+                      "order_direction": "asc",
+                      "output_format": "field_name_to_value",
+                      "table_id": "39053"
+                    },
+                    "keyword": "action",
+                    "name": "get_records",
+                    "number": 4,
+                    "provider": "workato_db_table",
+                    "title": null,
+                    "uuid": "get-children-status-004"
+                  },
+                  {
+                    "as": "return_filtered",
+                    "comment": "Returns the Opp-Gaps in that status.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "label": "opp_gaps",
+                            "name": "opp_gaps",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "key",
+                                "name": "key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "label": "opp_gaps",
+                            "name": "opp_gaps",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "key",
+                                "name": "key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "=''",
+                        "opp_gaps": {
+                          "____source": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\"]}')) || []",
+                          "account_id": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"account_id\"]}')).to_s",
+                          "ai_summary": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"ai_summary\"]}')).to_s",
+                          "arr_basis": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"arr_basis\"]}')",
+                          "auto_attached": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"auto_attached\"]}')",
+                          "capability_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"capability_type\"]}')).to_s",
+                          "close_date": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"close_date\"]}')).to_s",
+                          "created_at": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"created_at\"]}')).to_s",
+                          "decision": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"decision\"]}')).to_s",
+                          "decision_reason": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"decision_reason\"]}')).to_s",
+                          "description": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"description\"]}')}",
+                          "flagship": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"flagship\"]}')",
+                          "gap_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"gap_type\"]}')).to_s",
+                          "issue_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"issue_type\"]}')).to_s",
+                          "key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"issue_key\"]}')).to_s",
+                          "opportunity_id": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"opportunity_id\"]}')).to_s",
+                          "parent_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"parent_key\"]}')).to_s",
+                          "previous_status": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"previous_status\"]}')).to_s",
+                          "product_area": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"product_area\"]}')).to_s",
+                          "security_compliance_confirmed": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"security_compliance_confirmed\"]}')",
+                          "severity": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"severity\"]}')).to_s",
+                          "stage": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"stage\"]}')).to_s",
+                          "stage_probability": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"stage_probability\"]}')",
+                          "status": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"status\"]}')).to_s",
+                          "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"summary\"]}')}",
+                          "updated_at": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children_status\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"updated_at\"]}')).to_s"
+                        },
+                        "success": "true"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 5,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-filtered-005"
+                  },
+                  {
+                    "as": "status_given_else",
+                    "block": [
+                      {
+                        "as": "get_children",
+                        "comment": "MOCK Jira: all Opp-Gaps whose parent is this Product Gap (Field name to value).",
+                        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                        "dynamicPickListSelection": {
+                          "table_id": "[PEP] Mock Jira issues"
+                        },
+                        "extended_output_schema": [
+                          {
+                            "label": "Records",
+                            "name": "records",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "Record ID",
+                                "name": "Record ID",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_key",
+                                "name": "issue_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "fields",
+                                "name": "fields",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comments",
+                                "name": "comments",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "idempotency_key",
+                                "name": "idempotency_key",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "label": "Continuation token",
+                            "name": "continuation_token",
+                            "type": "string"
+                          }
+                        ],
+                        "input": {
+                          "filters": [
+                            {
+                              "field_id": "9314f98a-3eae-46ef-81fb-a127c66c0baf",
+                              "op_default": "eq",
+                              "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip)"
+                            },
+                            {
+                              "field_id": "7f208c78-a39a-4c81-827c-1992e27d7045",
+                              "op_default": "eq",
+                              "value_default": "Opp-Gap"
+                            }
+                          ],
+                          "limit": "200",
+                          "order_direction": "asc",
+                          "output_format": "field_name_to_value",
+                          "table_id": "39053"
+                        },
+                        "keyword": "action",
+                        "name": "get_records",
+                        "number": 7,
+                        "provider": "workato_db_table",
+                        "title": null,
+                        "uuid": "get-children-007"
+                      },
+                      {
+                        "as": "return_all",
+                        "comment": "Returns all Opp-Gaps of the Product Gap.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              },
+                              {
+                                "label": "opp_gaps",
+                                "name": "opp_gaps",
+                                "of": "object",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "key",
+                                    "name": "key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_type",
+                                    "name": "issue_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "status",
+                                    "name": "status",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "previous_status",
+                                    "name": "previous_status",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "parent_key",
+                                    "name": "parent_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "summary",
+                                    "name": "summary",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "description",
+                                    "name": "description",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "gap_type",
+                                    "name": "gap_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_id",
+                                    "name": "opportunity_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "severity",
+                                    "name": "severity",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "arr_basis",
+                                    "name": "arr_basis",
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "stage",
+                                    "name": "stage",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "stage_probability",
+                                    "name": "stage_probability",
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "close_date",
+                                    "name": "close_date",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "flagship",
+                                    "name": "flagship",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "security_compliance_confirmed",
+                                    "name": "security_compliance_confirmed",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "auto_attached",
+                                    "name": "auto_attached",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "product_area",
+                                    "name": "product_area",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "capability_type",
+                                    "name": "capability_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision",
+                                    "name": "decision",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision_reason",
+                                    "name": "decision_reason",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "ai_summary",
+                                    "name": "ai_summary",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "created_at",
+                                    "name": "created_at",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "updated_at",
+                                    "name": "updated_at",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "array"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              },
+                              {
+                                "label": "opp_gaps",
+                                "name": "opp_gaps",
+                                "of": "object",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "key",
+                                    "name": "key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_type",
+                                    "name": "issue_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "status",
+                                    "name": "status",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "previous_status",
+                                    "name": "previous_status",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "parent_key",
+                                    "name": "parent_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "summary",
+                                    "name": "summary",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "description",
+                                    "name": "description",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "gap_type",
+                                    "name": "gap_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_id",
+                                    "name": "opportunity_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "account_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "severity",
+                                    "name": "severity",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "arr_basis",
+                                    "name": "arr_basis",
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "stage",
+                                    "name": "stage",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "stage_probability",
+                                    "name": "stage_probability",
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "close_date",
+                                    "name": "close_date",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "flagship",
+                                    "name": "flagship",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "security_compliance_confirmed",
+                                    "name": "security_compliance_confirmed",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "auto_attached",
+                                    "name": "auto_attached",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "product_area",
+                                    "name": "product_area",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "capability_type",
+                                    "name": "capability_type",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision",
+                                    "name": "decision",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision_reason",
+                                    "name": "decision_reason",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "ai_summary",
+                                    "name": "ai_summary",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "created_at",
+                                    "name": "created_at",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "updated_at",
+                                    "name": "updated_at",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "array"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "error_code": "=''",
+                            "opp_gaps": {
+                              "____source": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\"]}')) || []",
+                              "account_id": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"account_id\"]}')).to_s",
+                              "ai_summary": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"ai_summary\"]}')).to_s",
+                              "arr_basis": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"arr_basis\"]}')",
+                              "auto_attached": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"auto_attached\"]}')",
+                              "capability_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"capability_type\"]}')).to_s",
+                              "close_date": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"close_date\"]}')).to_s",
+                              "created_at": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"created_at\"]}')).to_s",
+                              "decision": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"decision\"]}')).to_s",
+                              "decision_reason": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"decision_reason\"]}')).to_s",
+                              "description": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"description\"]}')}",
+                              "flagship": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"flagship\"]}')",
+                              "gap_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"gap_type\"]}')).to_s",
+                              "issue_type": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"issue_type\"]}')).to_s",
+                              "key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"issue_key\"]}')).to_s",
+                              "opportunity_id": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"opportunity_id\"]}')).to_s",
+                              "parent_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"parent_key\"]}')).to_s",
+                              "previous_status": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"previous_status\"]}')).to_s",
+                              "product_area": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"product_area\"]}')).to_s",
+                              "security_compliance_confirmed": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"security_compliance_confirmed\"]}')",
+                              "severity": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"severity\"]}')).to_s",
+                              "stage": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"stage\"]}')).to_s",
+                              "stage_probability": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"stage_probability\"]}')",
+                              "status": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"status\"]}')).to_s",
+                              "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"summary\"]}')}",
+                              "updated_at": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_children\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"updated_at\"]}')).to_s"
+                            },
+                            "success": "true"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 8,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-all-008"
+                      }
+                    ],
+                    "comment": "No status: all Opp-Gaps of the Product Gap.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 6,
+                    "uuid": "status-given-else-006"
+                  }
+                ],
+                "comment": "With a status only the Opp-Gaps in that status are returned.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"status\"]}').to_s.strip) != ''",
+                      "operand": "is_true",
+                      "uuid": "status_given-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 3,
+                "uuid": "status-given-003"
+              },
+              {
+                "as": "key_given_else",
+                "block": [
+                  {
+                    "as": "return_no_key",
+                    "comment": "Returns success=false: product_gap_key required.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "label": "opp_gaps",
+                            "name": "opp_gaps",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "key",
+                                "name": "key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          },
+                          {
+                            "label": "opp_gaps",
+                            "name": "opp_gaps",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "key",
+                                "name": "key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "error_code": "product_gap_key required",
+                        "opp_gaps": {
+                          "____source": "=[] - []",
+                          "account_id": "=nil",
+                          "ai_summary": "=nil",
+                          "arr_basis": "=nil",
+                          "auto_attached": "=nil",
+                          "capability_type": "=nil",
+                          "close_date": "=nil",
+                          "created_at": "=nil",
+                          "decision": "=nil",
+                          "decision_reason": "=nil",
+                          "description": "=nil",
+                          "flagship": "=nil",
+                          "gap_type": "=nil",
+                          "issue_type": "=nil",
+                          "key": "=nil",
+                          "opportunity_id": "=nil",
+                          "parent_key": "=nil",
+                          "previous_status": "=nil",
+                          "product_area": "=nil",
+                          "security_compliance_confirmed": "=nil",
+                          "severity": "=nil",
+                          "stage": "=nil",
+                          "stage_probability": "=nil",
+                          "status": "=nil",
+                          "summary": "=nil",
+                          "updated_at": "=nil"
+                        },
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 10,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-no-key-010"
+                  }
+                ],
+                "comment": "No key given.",
+                "input": {},
+                "keyword": "else",
+                "number": 9,
+                "uuid": "key-given-else-009"
+              }
+            ],
+            "comment": "A Product Gap key is required.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_key\"]}').to_s.strip) != ''",
+                  "operand": "is_true",
+                  "uuid": "key_given-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "key-given-002"
+          },
+          {
+            "as": "list_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text and an empty list.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "opp_gaps",
+                        "name": "opp_gaps",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_type",
+                            "name": "issue_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "previous_status",
+                            "name": "previous_status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "parent_key",
+                            "name": "parent_key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "summary",
+                            "name": "summary",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "description",
+                            "name": "description",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "gap_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "account_id",
+                            "name": "account_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity",
+                            "name": "severity",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "stage_probability",
+                            "name": "stage_probability",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "flagship",
+                            "name": "flagship",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "security_compliance_confirmed",
+                            "name": "security_compliance_confirmed",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "auto_attached",
+                            "name": "auto_attached",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "product_area",
+                            "name": "product_area",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "capability_type",
+                            "name": "capability_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision",
+                            "name": "decision",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision_reason",
+                            "name": "decision_reason",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ai_summary",
+                            "name": "ai_summary",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "created_at",
+                            "name": "created_at",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "updated_at",
+                            "name": "updated_at",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      },
+                      {
+                        "label": "opp_gaps",
+                        "name": "opp_gaps",
+                        "of": "object",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "key",
+                            "name": "key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_type",
+                            "name": "issue_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "status",
+                            "name": "status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "previous_status",
+                            "name": "previous_status",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "parent_key",
+                            "name": "parent_key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "summary",
+                            "name": "summary",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "description",
+                            "name": "description",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "gap_type",
+                            "name": "gap_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opportunity_id",
+                            "name": "opportunity_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "account_id",
+                            "name": "account_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity",
+                            "name": "severity",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "arr_basis",
+                            "name": "arr_basis",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "stage",
+                            "name": "stage",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "stage_probability",
+                            "name": "stage_probability",
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "close_date",
+                            "name": "close_date",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "flagship",
+                            "name": "flagship",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "security_compliance_confirmed",
+                            "name": "security_compliance_confirmed",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "auto_attached",
+                            "name": "auto_attached",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "product_area",
+                            "name": "product_area",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "capability_type",
+                            "name": "capability_type",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision",
+                            "name": "decision",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision_reason",
+                            "name": "decision_reason",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ai_summary",
+                            "name": "ai_summary",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "created_at",
+                            "name": "created_at",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "updated_at",
+                            "name": "updated_at",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"list_try_catch\",\"path\":[\"message\"]}')}",
+                    "opp_gaps": {
+                      "____source": "=[] - []",
+                      "account_id": "=nil",
+                      "ai_summary": "=nil",
+                      "arr_basis": "=nil",
+                      "auto_attached": "=nil",
+                      "capability_type": "=nil",
+                      "close_date": "=nil",
+                      "created_at": "=nil",
+                      "decision": "=nil",
+                      "decision_reason": "=nil",
+                      "description": "=nil",
+                      "flagship": "=nil",
+                      "gap_type": "=nil",
+                      "issue_type": "=nil",
+                      "key": "=nil",
+                      "opportunity_id": "=nil",
+                      "parent_key": "=nil",
+                      "previous_status": "=nil",
+                      "product_area": "=nil",
+                      "security_compliance_confirmed": "=nil",
+                      "severity": "=nil",
+                      "stage": "=nil",
+                      "stage_probability": "=nil",
+                      "status": "=nil",
+                      "summary": "=nil",
+                      "updated_at": "=nil"
+                    },
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 12,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-012"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 11,
+            "provider": null,
+            "uuid": "list-try-catch-011"
+          }
+        ],
+        "comment": "Any failure is returned as success=false with the error text.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: product_gap_key and status (optional). Typed output: opp_gaps, a list of objects with the typed fields of each Opp-Gap. MOCK today: [PEP] Mock Jira issues.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "product_gap_key",
+            "name": "product_gap_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "status",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"product_gap_key\", \"label\": \"product_gap_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"opp_gaps\", \"label\": \"opp_gaps\", \"type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"key\", \"label\": \"key\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"issue_type\", \"label\": \"issue_type\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"status\", \"label\": \"status\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"previous_status\", \"label\": \"previous_status\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"parent_key\", \"label\": \"parent_key\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"summary\", \"label\": \"summary\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"description\", \"label\": \"description\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"gap_type\", \"label\": \"gap_type\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"opportunity_id\", \"label\": \"opportunity_id\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"account_id\", \"label\": \"account_id\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"severity\", \"label\": \"severity\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"stage\", \"label\": \"stage\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"stage_probability\", \"label\": \"stage_probability\", \"type\": \"number\", \"control_type\": \"number\"}, {\"name\": \"close_date\", \"label\": \"close_date\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"flagship\", \"label\": \"flagship\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"security_compliance_confirmed\", \"label\": \"security_compliance_confirmed\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"auto_attached\", \"label\": \"auto_attached\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"product_area\", \"label\": \"product_area\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"capability_type\", \"label\": \"capability_type\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"decision\", \"label\": \"decision\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"decision_reason\", \"label\": \"decision_reason\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"ai_summary\", \"label\": \"ai_summary\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"created_at\", \"label\": \"created_at\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"updated_at\", \"label\": \"updated_at\", \"type\": \"string\", \"control_type\": \"text\"}]}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "Returns the Opp-Gaps of a Product Gap as a list of objects with typed fields (key, status, gap_type, severity, opportunity_id, account_id, arr_basis, stage, stage_probability, close_date, flagship, security_compliance_confirmed, auto_attached, ...). Optional status filter. MOCK branch until Jira is connected. Rows come in creation order. No JavaScript.",
+  "name": "[PEP] FUNC | Jira list Opp-Gaps",
+  "private": false,
+  "version": 2
+}

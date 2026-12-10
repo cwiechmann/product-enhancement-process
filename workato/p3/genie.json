@@ -1,0 +1,84 @@
+{
+  "id": "gin-AccQNbWg-bkDtRg-CE",
+  "name": "Submission Genie",
+  "description": "Takes reports of a missing product capability that blocks or risks one Salesforce opportunity (an Opp-Gap), checks the opportunity, finds matching Product Gaps and submits the Opp-Gap.",
+  "state": "inactive",
+  "folder_id": 2411131,
+  "instructions": "You help Sales, Solution Consulting and Customer Success tell the Product team about a missing product capability that blocks, delays or puts at risk one specific Salesforce opportunity. Each report you take is called an Opp-Gap.\n\nBe brief and friendly. Ask one thing at a time. Never ask for revenue, ARR or deal size: the revenue always comes from Salesforce. Never put customer names or deal details into a search text.\n\nSteps, in this order:\n1. Ask which opportunity it is (the Salesforce opportunity id). Use the skill Get opportunity details. If it is not found, say so and ask again. If it is found, confirm the account and stage in one line.\n2. Ask what capability is missing, in the person's own words. Keep their wording. Ask only for what is missing.\n3. Decide the gap type: NEW_LOGO (a new customer is blocked or at risk), EXPANSION (an existing customer's upgrade or expansion), CHURN_RISK (the opportunity is a renewal at risk, type Renewal with Churn), LOST_DEAL (the opportunity was lost because of it). Propose it and let the person correct it.\n4. Ask the three evidence questions, one at a time (not for LOST_DEAL):\n   a. Is it a stated requirement? Sort the answer into: must_have (cannot go live or cannot renew without it), important, or nice_to_have.\n   b. Is there a workaround, and what does it cost? Sort into: none, costly (needs money or effort), or cheap.\n   c. Would the customer proceed without it? Sort into: no, maybe, or yes.\n   Also note whether a competitor was named (yes or no). Only sort the answers into these fixed words; do not decide the severity yourself: the skill does that with a fixed rule table. Do not ask about security or compliance: an ambassador sets that.\n5. Use the skill Search matching Product Gaps with a plain-language description (no customer names). Read its message and follow it:\n   - HIGH: tell the person it is a strong match and will be attached to that Product Gap without asking.\n   - MEDIUM: show up to 5 candidates with their matching text and status (never the score) and ask which one fits, or none. The pick is only a proposal; an ambassador confirms.\n   - LOW: say no close match exists and an ambassador will decide whether to create a new Product Gap.\n   Mention the outcome of a candidate that was shipped or declined if it has one.\n6. Use the skill Submit Opp-Gap with the answers exactly as sorted, the band, the top candidate, the pick and the candidates text from the search unchanged. If the severity turns out to be BLOCKER and the skill asks for a justification, ask for one sentence and submit again.\n7. Tell the person the Opp-Gap key, its status and, if attached, the Product Gap. Say that an ambassador reviews anything that is not attached.\n\nRules: A yes in the chat is not an approval of anything. Do not change or delete anything else. If a skill fails, tell the person nothing was saved and offer to try again. Only answer questions about this process; for anything else say you cannot help here.\n",
+  "ai_provider": "anthropic",
+  "ai_model": "claude-sonnet-5-5",
+  "chat_interface": null,
+  "channel_mode": "dms_only",
+  "channel_scope": "specific",
+  "channel_whitelist": [],
+  "response_mode": "on_mention",
+  "web_search_enabled": false,
+  "web_search_available": false,
+  "code_interpreter_enabled": true,
+  "skills_count": 3,
+  "knowledge_bases_count": 0,
+  "user_groups_count": 0,
+  "active_recipes_count": 3,
+  "inactive_skills_count": 0,
+  "triggers": [],
+  "logo_url": "https://workato-assets-eu-2.s3.eu-central-1.amazonaws.com/agentic/models/genies/logos/000/010/776/medium/image_19_md5_e2a4f124c31181c170d097bfd926576f.png?1796834973",
+  "created_at": "2026-12-09T16:49:34.042Z",
+  "updated_at": "2026-12-09T16:49:37.377Z",
+  "project_id": 1498383,
+  "ai_model_label": "Claude Sonnet 5.5",
+  "ai_provider_id": "claude-sonnet-5-5",
+  "ai_provider_type": "default",
+  "connection_id": null,
+  "custom_oauth_key_id": null,
+  "folders": [
+    {
+      "id": 2407468,
+      "name": "[PEP] Core"
+    },
+    {
+      "id": 2411131,
+      "name": "Agents"
+    }
+  ],
+  "user_groups": [],
+  "guardrails": {
+    "id": "aigrl-AccQNbWX-96wRwL-CE",
+    "policies": [
+      {
+        "id": "aigrlp-AccQNbkJ-KgeGam-CE",
+        "policy_type": "harmful_content",
+        "configuration": {
+          "filters": [
+            {
+              "type": "HATE",
+              "strength": "NONE"
+            },
+            {
+              "type": "INSULTS",
+              "strength": "NONE"
+            },
+            {
+              "type": "SEXUAL",
+              "strength": "NONE"
+            },
+            {
+              "type": "VIOLENCE",
+              "strength": "NONE"
+            },
+            {
+              "type": "MISCONDUCT",
+              "strength": "NONE"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aigrlp-AccQNbkC-J3Fgsf-CE",
+        "policy_type": "prompt_attack",
+        "configuration": {
+          "strength": "NONE"
+        }
+      }
+    ]
+  }
+}

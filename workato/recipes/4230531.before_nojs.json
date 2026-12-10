@@ -1,0 +1,874 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "get_issues",
+            "comment": "Reads every row of [PEP] Mock Jira issues (the stand-in for Jira). Read only. The table is small; if it ever outgrows one page the next step fails closed (it checks the continuation token) and this step must page.",
+            "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Mock Jira issues"
+            },
+            "extended_output_schema": [
+              {
+                "label": "Records",
+                "name": "records",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "Record ID",
+                    "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_key",
+                    "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_type",
+                    "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "previous_status",
+                    "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent_key",
+                    "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "fields",
+                    "name": "cad907f3_c7a9_407f_832f_c83785806680",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "comments",
+                    "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "date_time",
+                    "label": "created_at",
+                    "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+                    "optional": true,
+                    "parse_output": "date_time_conversion",
+                    "render_input": "date_time_conversion",
+                    "type": "date_time"
+                  },
+                  {
+                    "control_type": "date_time",
+                    "label": "updated_at",
+                    "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                    "optional": true,
+                    "parse_output": "date_time_conversion",
+                    "render_input": "date_time_conversion",
+                    "type": "date_time"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "label": "Continuation token",
+                "name": "continuation_token",
+                "type": "string"
+              }
+            ],
+            "input": {
+              "table_id": "39053"
+            },
+            "keyword": "action",
+            "name": "get_records",
+            "number": 2,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "get-issues-002"
+          },
+          {
+            "as": "plan_operation",
+            "comment": "MOCK JIRA: works out the answer for the operation (get_gap, list_product_gaps, search_jql, create_issue, update_fields, transition, link, upsert_comment) from the rows just read, and for a change the one row to write (previous_status = the status before this change). Idempotent: an unchanged update, same-status transition, same link or same comment writes nothing; create_issue with an idempotency_key returns the existing issue. Writes nothing itself.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003ePlan the mock Jira operation\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "operation",
+                        "name": "operation",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "records_json",
+                        "name": "records_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "more",
+                        "name": "more",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "action",
+                    "name": "action",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "record_id",
+                    "name": "record_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_key",
+                    "name": "issue_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "issue_type",
+                    "name": "issue_type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "previous_status",
+                    "name": "previous_status",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "parent_key",
+                    "name": "parent_key",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "description",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "fields",
+                    "name": "fields",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "comments",
+                    "name": "comments",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// MOCK JIRA (decision v23): the table [PEP] Mock Jira issues stands in for Jira. This step only PLANS: it computes the answer and, for a change, the one row to write.\n// The next steps write that row. Nothing real is ever called or written (no Jira, no Salesforce).\n// REAL: when Jira is chosen, replace steps 2 to 5 of this function with Jira connector steps; callers and logical field names do not change.\nconst COLS = {\"issue_key\": \"87b6bb5e_a477_47a4_8d6f_e7f066434182\", \"issue_type\": \"7f208c78_a39a_4c81_827c_1992e27d7045\", \"status\": \"b27399c5_6fed_421b_97e6_2b98302055f2\", \"previous_status\": \"adef4054_275d_4b01_b14b_cdd6f689b12f\", \"parent_key\": \"9314f98a_3eae_46ef_81fb_a127c66c0baf\", \"summary\": \"20edf2f8_7c34_483c_8538_08b14c3b8656\", \"description\": \"d0d37fe1_3c01_410d_bd9d_ee43834b74ec\", \"fields\": \"cad907f3_c7a9_407f_832f_c83785806680\", \"comments\": \"520322a8_a00a_4e89_8bd9_f112eb7ecfb1\", \"created_at\": \"3c4651eb_6103_4351_88f4_d7d22ddf8ad0\", \"updated_at\": \"6e03cc16_78ba_4ff4_8c35_272c0ad95039\"};\nconst toRows = (txt) =\u003e (JSON.parse(txt || \"[]\")).map(r =\u003e {\n  const o = {id: r[\"11fbe9a6_a16d_4d7e_86ea_afe42ec03005\"]};\n  for (const k in COLS) o[k] = r[COLS[k]];\n  const pj = (s, d) =\u003e { try { const v = JSON.parse(s || ''); return v === null || v === undefined ? d : v; } catch (e) { return d; } };\n  o.fields_obj = pj(o.fields, {}); o.comments_arr = pj(o.comments, []);\n  return o;\n});\nconst num = (k) =\u003e { const m = /(\\d+)$/.exec(String(k || '')); return m ? Number(m[1]) : 0; };\nconst same = (x, y) =\u003e JSON.stringify(x) === JSON.stringify(y);\n// logical fields that live in columns (all other logical fields are merged into the fields JSON)\nconst COLUMN_FIELDS = { summary: 'summary', description: 'description', parent_product_gap: 'parent_key', parent_key: 'parent_key', issue_type: 'issue_type' };\nconst TYPES = ['Opp-Gap', 'Product Gap'];\n\nexports.main = ({operation, args_json, records_json, more}) =\u003e {\n  const out = { success: true, error: '', data_json: '', action: 'none', record_id: '', issue_key: '', issue_type: '', status: '', previous_status: '', parent_key: '', summary: '', description: '', fields: '', comments: '' };\n  const fail = (m) =\u003e Object.assign(out, { success: false, error: m, data_json: '', action: 'none' });\n  let a = {};\n  try { a = JSON.parse(args_json || '{}'); } catch (e) { return fail('args_json is not valid JSON'); }\n  if (String(more || '') !== '') return fail('mock table outgrew one page of records: the read step must page');\n  const rows = toRows(records_json);\n  const byKey = (k) =\u003e rows.find(r =\u003e r.issue_key === k);\n  const base = { mock: true, wrote_to_jira: false, store: 'mock table' };\n  const flat = (r) =\u003e Object.assign({}, r.fields_obj, { key: r.issue_key, issue_type: r.issue_type, status: r.status, previous_status: r.previous_status || '', parent_product_gap: r.parent_key || '', summary: r.summary || '', description: r.description || '', created_at: r.created_at || '', updated_at: r.updated_at || '' });\n  const ok = (o) =\u003e { out.data_json = JSON.stringify(Object.assign({}, base, o)); return out; };\n  const stage = (r, ch) =\u003e { // the row to write: current values plus the changes; previous_status = status before this change\n    const n = { issue_key: r.issue_key, issue_type: r.issue_type, status: r.status, previous_status: r.status, parent_key: r.parent_key || '', summary: r.summary || '', description: r.description || '', fields_obj: r.fields_obj, comments_arr: r.comments_arr };\n    Object.assign(n, ch);\n    out.record_id = r.id || ''; out.issue_key = n.issue_key; out.issue_type = n.issue_type; out.status = n.status; out.previous_status = n.previous_status || '';\n    out.parent_key = n.parent_key || ''; out.summary = n.summary || ''; out.description = n.description || '';\n    out.fields = JSON.stringify(n.fields_obj || {}); out.comments = JSON.stringify(n.comments_arr || []);\n  };\n  const cmp = (x, y) =\u003e num(x.issue_key) - num(y.issue_key) || String(x.issue_key).localeCompare(String(y.issue_key));\n  const list = (v) =\u003e Array.isArray(v) ? v.map(String) : (v === undefined || v === null || v === '' ? [] : [String(v)]);\n  switch (operation) {\n    case 'get_gap': {\n      const k = a.gap_key || a.key; if (!k) return fail('gap_key required');\n      const g = byKey(k);\n      if (!g) return ok({ found: false, gap: null });\n      const kids = rows.filter(r =\u003e r.parent_key === k).sort(cmp).map(flat);\n      return ok({ found: true, gap: Object.assign(flat(g), { children: kids }) });\n    }\n    case 'list_product_gaps': {\n      const st = list(a.status);\n      return ok({ gaps: rows.filter(r =\u003e r.issue_type === 'Product Gap' \u0026\u0026 (!st.length || st.includes(r.status))).sort(cmp).map(r =\u003e ({ key: r.issue_key, status: r.status, summary: r.summary || '' })) });\n    }\n    case 'search_jql': {\n      const f = { types: list(a.issue_type), statuses: list(a.status).concat(list(a.statuses)), parent: a.parent_key || a.parent_product_gap || '', key: '', text: a.text || '' };\n      if (a.jql) { // a small subset of JQL, clauses joined by AND\n        for (const raw of String(a.jql).split(/\\s+AND\\s+/i)) {\n          const c = raw.trim(); let m;\n          if ((m = /^(?:issuetype|issue_type|type)\\s*=\\s*\"?([^\"]+?)\"?$/i.exec(c))) f.types.push(m[1]);\n          else if ((m = /^status\\s*=\\s*\"?([^\"]+?)\"?$/i.exec(c))) f.statuses.push(m[1]);\n          else if ((m = /^status\\s+in\\s*\\(([^)]*)\\)$/i.exec(c))) m[1].split(',').forEach(s =\u003e { const t = s.trim().replace(/^\"|\"$/g, ''); if (t) f.statuses.push(t); });\n          else if ((m = /^(?:parent|parent_key)\\s*=\\s*\"?([^\"]+?)\"?$/i.exec(c))) f.parent = m[1];\n          else if ((m = /^key\\s*=\\s*\"?([^\"]+?)\"?$/i.exec(c))) f.key = m[1];\n          else if ((m = /^text\\s*~\\s*\"?([^\"]+?)\"?$/i.exec(c))) f.text = m[1];\n          else return fail('unsupported jql clause: ' + c);\n        }\n      }\n      const t = String(f.text).toLowerCase();\n      const res = rows.filter(r =\u003e (!f.types.length || f.types.includes(r.issue_type)) \u0026\u0026 (!f.statuses.length || f.statuses.includes(r.status)) \u0026\u0026 (!f.parent || r.parent_key === f.parent) \u0026\u0026 (!f.key || r.issue_key === f.key) \u0026\u0026\n        (!t || [r.summary, r.description, r.fields].join(' ').toLowerCase().includes(t))).sort(cmp).map(flat);\n      return ok({ jql: a.jql || '', issues: res });\n    }\n    case 'create_issue': {\n      const type = a.issue_type;\n      if (!TYPES.includes(type)) return fail('issue_type must be Opp-Gap or Product Gap');\n      const idem = a.idempotency_key ? String(a.idempotency_key) : '';\n      if (idem) { const ex = rows.find(r =\u003e r.fields_obj._idempotency_key === idem); if (ex) return ok({ created: false, key: ex.issue_key, issue: flat(ex) }); }\n      const parent = a.parent_product_gap || a.parent_key || '';\n      if (parent) { const p = byKey(parent); if (!p) return fail('parent_not_found: ' + parent); }\n      const prefix = type === 'Product Gap' ? 'MOCK-PG-' : 'MOCK-OG-';\n      const next = rows.filter(r =\u003e String(r.issue_key).startsWith(prefix)).reduce((m, r) =\u003e Math.max(m, num(r.issue_key)), 0) + 1;\n      const status = a.status || (type === 'Product Gap' ? 'Watchlist' : 'Pending review');\n      const fobj = Object.assign({}, a.fields || {}); delete fobj.status; delete fobj.key;\n      if (idem) fobj._idempotency_key = idem;\n      const key = prefix + next;\n      stage({ id: '', issue_key: key, issue_type: type, status: status, parent_key: '', summary: '', description: '', fields_obj: {}, comments_arr: [] }, { issue_key: key, issue_type: type, status: status, previous_status: '', parent_key: parent, summary: a.summary || '', description: a.description || '', fields_obj: fobj, comments_arr: [] });\n      out.action = 'create';\n      return ok({ created: true, key: key, issue: flat({ issue_key: key, issue_type: type, status: status, previous_status: '', parent_key: parent, summary: a.summary || '', description: a.description || '', fields_obj: fobj }) });\n    }\n    case 'update_fields': {\n      if (!a.key) return fail('key required');\n      const r = byKey(a.key); if (!r) return fail('issue_not_found: ' + a.key);\n      const fl = a.fields || {};\n      const ch = { fields_obj: Object.assign({}, r.fields_obj) };\n      for (const k of Object.keys(fl)) {\n        if (k === 'status') return fail('status cannot be set by update_fields: use transition');\n        if (k === 'key') return fail('key cannot be changed');\n        if (COLUMN_FIELDS[k]) {\n          const col = COLUMN_FIELDS[k];\n          if (col === 'parent_key' \u0026\u0026 fl[k]) { if (!byKey(fl[k])) return fail('parent_not_found: ' + fl[k]); }\n          if (col === 'issue_type' \u0026\u0026 !TYPES.includes(fl[k])) return fail('issue_type must be Opp-Gap or Product Gap');\n          ch[col] = fl[k] === null || fl[k] === undefined ? '' : String(fl[k]);\n        } else ch.fields_obj[k] = fl[k];\n      }\n      const changed = !same(ch.fields_obj, r.fields_obj) || ['summary', 'description', 'parent_key', 'issue_type'].some(c =\u003e ch[c] !== undefined \u0026\u0026 ch[c] !== (r[c] || ''));\n      if (!changed) return ok({ key: r.issue_key, applied: false, fields: fl });\n      stage(r, ch); out.action = 'update';\n      return ok({ key: r.issue_key, applied: true, fields: fl });\n    }\n    case 'transition': {\n      if (!a.key) return fail('key required'); if (!a.to_status) return fail('to_status required');\n      const r = byKey(a.key); if (!r) return fail('issue_not_found: ' + a.key);\n      if (r.status === a.to_status) return ok({ key: r.issue_key, to_status: a.to_status, applied: false });\n      stage(r, { status: String(a.to_status), previous_status: r.status }); out.action = 'update';\n      return ok({ key: r.issue_key, from_status: r.status, to_status: a.to_status, applied: true });\n    }\n    case 'link': {\n      const from = a.from, to = a.to; if (!from || !to) return fail('from and to required');\n      const c = byKey(from), p = byKey(to);\n      if (!c) return fail('issue_not_found: ' + from); if (!p) return fail('parent_not_found: ' + to);\n      if (from === to) return fail('an issue cannot be its own parent');\n      if (c.parent_key === to) return ok({ from: from, to: to, applied: false });\n      stage(c, { parent_key: to }); out.action = 'update';\n      return ok({ from: from, to: to, applied: true });\n    }\n    case 'upsert_comment': {\n      if (!a.key) return fail('key required');\n      const r = byKey(a.key); if (!r) return fail('issue_not_found: ' + a.key);\n      const body = String(a.body === undefined ? (a.text || '') : a.body); if (!body) return fail('body required');\n      const ck = a.comment_key ? String(a.comment_key) : '';\n      const arr = r.comments_arr.slice(); const i = ck ? arr.findIndex(c =\u003e c.comment_key === ck) : -1;\n      if (i \u003e= 0 \u0026\u0026 arr[i].body === body) return ok({ key: r.issue_key, comment_written: false });\n      const entry = { comment_key: ck, author: a.author || 'process', body: body, at: new Date().toISOString() };\n      if (i \u003e= 0) arr[i] = entry; else arr.push(entry);\n      stage(r, { comments_arr: arr }); out.action = 'update';\n      return ok({ key: r.issue_key, comment_written: true, updated_existing: i \u003e= 0 });\n    }\n    default:\n      return fail('unknown operation: ' + operation);\n  }\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                  "more": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_issues\",\"path\":[\"continuation_token\"]}')}",
+                  "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"operation\"]}')}",
+                  "records_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_issues\",\"path\":[\"records\"]}').to_json"
+                },
+                "schema": "[{\"control_type\": \"text\", \"label\": \"operation\", \"name\": \"operation\", \"optional\": true, \"type\": \"string\", \"parent\": [\"code_input\", \"data\"]}, {\"control_type\": \"text\", \"label\": \"args_json\", \"name\": \"args_json\", \"optional\": true, \"type\": \"string\", \"parent\": [\"code_input\", \"data\"]}, {\"control_type\": \"text\", \"label\": \"records_json\", \"name\": \"records_json\", \"optional\": true, \"type\": \"string\", \"parent\": [\"code_input\", \"data\"]}, {\"control_type\": \"text\", \"label\": \"more\", \"name\": \"more\", \"optional\": true, \"type\": \"string\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"success\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"label\": \"success\"}, {\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"data_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"data_json\"}, {\"name\": \"action\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"action\"}, {\"name\": \"record_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"record_id\"}, {\"name\": \"issue_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"issue_key\"}, {\"name\": \"issue_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"issue_type\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\"}, {\"name\": \"previous_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"previous_status\"}, {\"name\": \"parent_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"parent_key\"}, {\"name\": \"summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary\"}, {\"name\": \"description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"description\"}, {\"name\": \"fields\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"fields\"}, {\"name\": \"comments\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"comments\"}]",
+              "name": "Plan the mock Jira operation"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 3,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "plan-operation-003"
+          },
+          {
+            "as": "is_create",
+            "block": [
+              {
+                "as": "add_issue_row",
+                "comment": "MOCK JIRA write: appends the new issue row (key assigned in the plan step, created_at and updated_at now). Only runs for create_issue; the only place a new issue is created.",
+                "description": "Create a new record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+                "dynamicPickListSelection": {
+                  "table_id": "[PEP] Mock Jira issues"
+                },
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_type",
+                        "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "previous_status",
+                        "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent_key",
+                        "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "fields",
+                        "name": "cad907f3_c7a9_407f_832f_c83785806680",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comments",
+                        "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "created_at",
+                        "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "updated_at",
+                        "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "parameters": {
+                    "20edf2f8_7c34_483c_8538_08b14c3b8656": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"summary\"]}')}",
+                    "3c4651eb_6103_4351_88f4_d7d22ddf8ad0": "=now",
+                    "520322a8_a00a_4e89_8bd9_f112eb7ecfb1": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"comments\"]}')}",
+                    "6e03cc16_78ba_4ff4_8c35_272c0ad95039": "=now",
+                    "7f208c78_a39a_4c81_827c_1992e27d7045": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"issue_type\"]}')}",
+                    "87b6bb5e_a477_47a4_8d6f_e7f066434182": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"issue_key\"]}')}",
+                    "9314f98a_3eae_46ef_81fb_a127c66c0baf": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"parent_key\"]}')}",
+                    "adef4054_275d_4b01_b14b_cdd6f689b12f": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"previous_status\"]}')}",
+                    "b27399c5_6fed_421b_97e6_2b98302055f2": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"status\"]}')}",
+                    "cad907f3_c7a9_407f_832f_c83785806680": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"fields\"]}')}",
+                    "d0d37fe1_3c01_410d_bd9d_ee43834b74ec": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"description\"]}')}"
+                  },
+                  "table_id": "39053"
+                },
+                "keyword": "action",
+                "name": "add_record",
+                "number": 5,
+                "provider": "workato_db_table",
+                "title": null,
+                "uuid": "add-issue-row-005"
+              }
+            ],
+            "comment": "Only a create_issue that passed its checks adds a row.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"action\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "create",
+                  "uuid": "is_create-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 4,
+            "uuid": "is-create-004"
+          },
+          {
+            "as": "is_update",
+            "block": [
+              {
+                "as": "update_issue_row",
+                "comment": "MOCK JIRA write: updates the one existing issue row with the planned values (previous_status = status before this change, updated_at now). Only runs for update_fields, transition, link and upsert_comment when something actually changes.",
+                "description": "Update a record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+                "dynamicPickListSelection": {
+                  "table_id": "[PEP] Mock Jira issues"
+                },
+                "extended_input_schema": [
+                  {
+                    "label": "Parameters",
+                    "name": "parameters",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_type",
+                        "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "previous_status",
+                        "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent_key",
+                        "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "fields",
+                        "name": "cad907f3_c7a9_407f_832f_c83785806680",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comments",
+                        "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "updated_at",
+                        "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "parameters": {
+                    "20edf2f8_7c34_483c_8538_08b14c3b8656": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"summary\"]}')}",
+                    "520322a8_a00a_4e89_8bd9_f112eb7ecfb1": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"comments\"]}')}",
+                    "6e03cc16_78ba_4ff4_8c35_272c0ad95039": "=now",
+                    "7f208c78_a39a_4c81_827c_1992e27d7045": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"issue_type\"]}')}",
+                    "87b6bb5e_a477_47a4_8d6f_e7f066434182": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"issue_key\"]}')}",
+                    "9314f98a_3eae_46ef_81fb_a127c66c0baf": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"parent_key\"]}')}",
+                    "adef4054_275d_4b01_b14b_cdd6f689b12f": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"previous_status\"]}')}",
+                    "b27399c5_6fed_421b_97e6_2b98302055f2": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"status\"]}')}",
+                    "cad907f3_c7a9_407f_832f_c83785806680": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"fields\"]}')}",
+                    "d0d37fe1_3c01_410d_bd9d_ee43834b74ec": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"description\"]}')}"
+                  },
+                  "record_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"record_id\"]}')}",
+                  "table_id": "39053"
+                },
+                "keyword": "action",
+                "name": "update_record",
+                "number": 7,
+                "provider": "workato_db_table",
+                "title": null,
+                "uuid": "update-issue-row-007"
+              }
+            ],
+            "comment": "Only a change that actually alters the issue updates its row.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"action\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "update",
+                  "uuid": "is_update-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 6,
+            "uuid": "is-update-006"
+          },
+          {
+            "as": "return_result",
+            "comment": "Returns the answer. mock=true always: the data comes from the mock table, never from Jira. error_message is set when a check failed (success=false, nothing written).",
+            "description": null,
+            "extended_input_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "mock",
+                    "name": "mock",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Result",
+                "name": "result",
+                "properties": [
+                  {
+                    "control_type": "checkbox",
+                    "label": "success",
+                    "name": "success",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "mock",
+                    "name": "mock",
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "data_json",
+                    "name": "data_json",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "error_message",
+                    "name": "error_message",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "result": {
+                "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"data_json\"]}')}",
+                "error_message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"error\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"error\"]}') : null",
+                "mock": "true",
+                "success": "=_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_operation\",\"path\":[\"output\",\"success\"]}')"
+              }
+            },
+            "keyword": "action",
+            "name": "return_result",
+            "number": 8,
+            "provider": "workato_recipe_function",
+            "title": null,
+            "uuid": "return-result-008"
+          },
+          {
+            "as": "jira_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"jira_try_catch\",\"path\":[\"message\"]}')}",
+                    "mock": "false",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 10,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-010"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 9,
+            "provider": null,
+            "uuid": "jira-try-catch-009"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error text.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Callers pass an operation name and a JSON string of arguments (ids and fields only).",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "operation",
+            "name": "operation",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"operation\", \"label\": \"operation\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"mock\", \"label\": \"mock\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "P1 Foundation (node f_gw_jira). The one entry point for every Jira operation of the process: get a Product Gap with its Opp-Gaps (get_gap), list Product Gaps (list_product_gaps), search by simple filters or a small JQL subset (search_jql: issuetype, status, parent, key, text), create an issue (create_issue, key MOCK-PG-n or MOCK-OG-n, optional idempotency_key), update fields in one call (update_fields), transition (transition), link an Opp-Gap to a Product Gap (link) and upsert a comment (upsert_comment). Jira is mocked (decided v23): every operation reads and writes the data table '[PEP] Mock Jira issues' instead of Jira, one row per issue, with the logical field names (summary, description and parent_product_gap are columns; every other field such as gap_type, severity, arr_basis, effort_size, decision is merged into the row's fields JSON). Every change sets previous_status (the status before the change) and updated_at. Unchanged updates, same-status transitions, repeated links and repeated comments write nothing; create_issue with an idempotency_key does not create twice. It reads no configuration and returns mock=true. Nothing is written to Jira or Salesforce or anywhere outside that table. Triggered only by a call from another recipe with an operation name and a JSON argument string. Known limits: no locking, so two simultaneous create_issue calls could get the same key (the single worker and the queue avoid this); the read step handles one page of rows and fails closed beyond that. Swapping to real Jira later means replacing the steps between the trigger and the return in this function only.",
+  "name": "[PEP] FUNC | Jira issue operations",
+  "private": false,
+  "version": 10
+}

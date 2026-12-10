@@ -1,0 +1,137 @@
+{
+  "phases": {
+    "1": {
+      "state": "built",
+      "note": "P1 built to v63: event log and Log event function removed.",
+      "updated": "2026-12-09T16:30:00Z",
+      "waiting": [],
+      "done": [
+        "3 data tables",
+        "Config watcher rewritten: logs each change, queues recalculations (stopped)",
+        "Salesforce sync (stopped, unchanged)",
+        "Both functions re-tested through the harness: Salesforce real, Jira mock",
+        "No activation recipe or button exists in Workato",
+        "Get deal facts from Salesforce (real, read-only) returned opportunity 0067Q00000BckamQAB with ARR 50000 and its account 0017Q00000VMDMpQAP with annual ARR 300000 and flagship tier",
+        "Config table: 3 columns, 20 rows (19 numbers and notify_mode), description on every key",
+        "Config watcher tested live (logged each change, queue deduped), test rows removed, watcher stopped",
+        "Both functions re-tested through the harness: Salesforce real, Jira mock",
+        "19 made-up starter values loaded in the config table (watcher stayed stopped)",
+        "Starter values (made up) accepted by the owner; real values come from the P2 backtest",
+        "Decision: Jira is mocked for now; the Jira admin is only needed when real Jira is chosen",
+        "Jira mocked with the table [PEP] Mock Jira issues: 5 made-up Product Gaps, the Jira function reads and writes it (tested, test rows removed)",
+        "Config table 21 rows: stage_factor_lost_new_logo 0.8 and stage_factor_lost_expansion 0.6 (decided by you)",
+        "v46: Get deal facts from Salesforce also returns opportunity_type (backup workato/p2/4230532.before_type.json); re-tested live, callers unaffected",
+        "v55: ambassador_reminder_days 3 -> 2 (business days), description updated; other 20 rows unchanged (checked); watcher stayed stopped",
+        "v59: data table [PEP] Recalculation queue deleted (was empty; backup workato/queue_before_v59.json)",
+        "v59: config watcher and SF sync no longer touch a queue; commented placeholder for Request recalculation (P3); both stopped, lint 0 errors",
+        "v63: Log event function and [PEP] Event log table deleted (table had 0 rows); no recipe references them; harness routes and P2 functions re-tested",
+        "Config watcher and Salesforce sync are built but stopped; each has a commented placeholder where P3 will call Request recalculation (nothing for you to do; it does not change P1)"
+      ],
+      "function_modes": {
+        "salesforce": "real (read-only lookups)",
+        "jira": "mock table (decided inside the recipe)",
+        "text": "Get deal facts from Salesforce: real; Jira issue operations: mock table"
+      }
+    },
+    "2": {
+      "state": "built",
+      "note": "P2 built to v45: KB, match, score, qual, backtest tools; waits for your data",
+      "updated": "2026-12-09T17:30:00Z",
+      "waiting": [
+        {
+          "id": "golden_cases",
+          "text": "Give a few hand examples (new request, is it a duplicate, which Product Gap) for the first backtest run; CSV files later. Nothing is loaded yet.",
+          "owner": "You",
+          "node": "m_golden"
+        },
+        {
+          "id": "score_cases",
+          "text": "Give a few past Opp-Gap sets (opportunities, severity, effort) with the score you expect, for the score replay.",
+          "owner": "You",
+          "node": "m_backtest"
+        },
+        {
+          "id": "cutoffs",
+          "text": "Match cut-offs HIGH/MEDIUM are made-up starters; choose them from the first match sweep (KB scores may be relative).",
+          "owner": "You",
+          "node": "s_match"
+        },
+        {
+          "id": "review_cases",
+          "text": "Human review of the golden set: someone confirms each case (decided_by, decided_at).",
+          "owner": "Product owner",
+          "node": "m_review"
+        }
+      ],
+      "done": [
+        "Knowledge base [PEP] Product Gaps (Workato-managed), 5 mock Product Gaps indexed",
+        "Match function tested: HIGH/MEDIUM/LOW, filters, fallback",
+        "Score function (pure) tested incl. churn risk, lost-deal factors, de-dup",
+        "Qualification function (pure) tested: no flagship exception",
+        "KB sync: change recipe and nightly reconcile built, tested, stopped",
+        "Backtest tables created, empty; backtest runner and seeder built, dry-run checked with empty tables",
+        "No Jira or Salesforce writes; watcher and sync stayed stopped",
+        "LLM-based parts (AI summary, effort/theme proposal, sample texts) are not built here: they belong to P3 and will use AI by Workato (a25, a33)",
+        "No-JavaScript pass: 3 of 15 JavaScript steps in P1/P2 recipes replaced (Match first_hits, watcher gap_keys, sync collect_ids); the rest kept with reasons, see PROJECT_LOG"
+      ]
+    },
+    "3": {
+      "state": "partly built",
+      "note": "P3 recipes use less JavaScript; every remaining JS step says why.",
+      "updated": "2026-12-09T17:20:05Z",
+      "waiting": [
+        {
+          "id": "slack_genie",
+          "text": "Create the Slack chat interface for the Submission Genie (from the manifest Workato generates), share the Genie with the user groups, then run the conversation script.",
+          "owner": "You",
+          "node": "s_genie"
+        },
+        {
+          "id": "ai_actions",
+          "text": "AI by Workato (Summarize text / Categorize text) is available in the workspace; the refresh of the AI summary and the effort and theme proposal are not built yet: say go and I build them, or tell me which input fields to use.",
+          "owner": "You",
+          "node": "a_summary"
+        },
+        {
+          "id": "slack_notify",
+          "text": "Ambassador, submitter and Product notices need a Slack connection (OAuth, UI) and the ambassador group; not built.",
+          "owner": "You",
+          "node": "a_notify"
+        },
+        {
+          "id": "jira_real",
+          "text": "Engineering comment and issue link (and the Jira webhook) need the real Jira, a service account and webhook permission: not built.",
+          "owner": "Jira admin",
+          "node": "p_eng"
+        },
+        {
+          "id": "pages",
+          "text": "Build the Ambassador queue page and the Product decisions page by hand from the specs; bind the buttons to recipes (the button recipes and the Product app are not built).",
+          "owner": "You",
+          "node": "a_page"
+        },
+        {
+          "id": "themes",
+          "text": "Theme list and multiplier per theme, and the list of rejection reasons, are not defined: the worker uses multiplier 1.0 and the reject action takes any reason code.",
+          "owner": "You",
+          "node": "r_worker"
+        },
+        {
+          "id": "run_when",
+          "text": "Config watcher, Salesforce sync, Jira events and Refresh read models are built but stopped; say when they may run (each change of the mock table then starts recalculations).",
+          "owner": "You",
+          "node": "r_events"
+        }
+      ],
+      "done": [
+        "Request recalculation (asynchronous start of the worker, confirmed) and the Recalculation worker (concurrency 1, confirmed) built and tested",
+        "Derive severity with the table [PEP] Severity rules (starter rules from the design)",
+        "Apply ambassador decision: attach, create new, reject, detach, security flag, tested on the mock table",
+        "Skills Get opportunity details, Search matching Product Gaps, Submit Opp-Gap and the Submission Genie created (Genie inactive)",
+        "Jira events and Refresh read models built and tested, then stopped",
+        "Config watcher and Salesforce sync now call Request recalculation (stopped)",
+        "JavaScript reduced in Refresh read models, Request recalculation, Apply ambassador decision, Recalculation worker; tested through the harness (results identical)"
+      ]
+    }
+  }
+}

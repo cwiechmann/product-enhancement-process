@@ -1,0 +1,862 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "prepare_query",
+            "comment": "Always runs against the real Salesforce connection (no configuration key, no mock). Rejects typed revenue and any non-id input and builds the opportunity query with the fixed field names (Forecast_ARR__c, Total_Account_ARR__c, Customer_Tier__c, flagship value flagship). Ids are validated against the Salesforce id format so nothing else can enter a query.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eCheck ids and build the read-only opportunity query\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "operation",
+                        "name": "operation",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "args_json",
+                        "name": "args_json",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "error",
+                    "name": "error",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "opp_where",
+                    "name": "opp_where",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "need_opp",
+                    "name": "need_opp",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "fields_json",
+                    "name": "fields_json",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Query builder. Accepts ids only (revenue-like input is rejected: guardrail 1). Ids are checked against the Salesforce id format so nothing else can enter a query.\nconst ID = /^[a-zA-Z0-9]{15,18}$/;\n// Fixed Salesforce field names (decision v14: they are no longer configuration values).\nconst FIELDS = { opportunity_arr: 'Forecast_ARR__c', account_annual_arr: 'Total_Account_ARR__c', account_flagship: 'Customer_Tier__c', _flagship_value: 'flagship' };\nexports.main = ({operation, args_json}) =\u003e {\n  const fail = (m) =\u003e ({ error: m, opp_where: '', need_opp: 'false', fields_json: '{}' });\n  let a = {};\n  try { a = JSON.parse(args_json || '{}'); } catch (e) { return fail('args_json is not valid JSON'); }\n  const banned = ['arr', 'arr_basis', 'amount', 'revenue', 'forecast_arr', 'total_account_arr', 'account_arr'];\n  const hit = Object.keys(a).filter(k =\u003e banned.includes(String(k).toLowerCase()));\n  if (hit.length) return fail('revenue_input_rejected: ' + hit.join(',') + ' (revenue comes from Salesforce only; pass ids)');\n  const fm = FIELDS;\n  const q = (ids) =\u003e ids.map(i =\u003e \"'\" + i + \"'\").join(',');\n  let opp = [];\n  if (operation === 'get_opportunity') { if (!a.opportunity_id) return fail('opportunity_id required'); opp = [a.opportunity_id]; }\n  else if (operation === 'batch_get_opportunities') { if (!Array.isArray(a.opportunity_ids)) return fail('opportunity_ids (array) required'); opp = a.opportunity_ids; }\n  else if (operation === 'get_account') { if (!a.account_id) return fail('account_id required'); }\n  else return fail('unknown operation: ' + operation);\n  const accs = a.account_id ? [a.account_id] : [];\n  if ([...opp, ...accs].some(i =\u003e !ID.test(String(i)))) return fail('ids must be Salesforce ids (15 or 18 letters and digits)');\n  return { error: '', opp_where: opp.length ? 'Id IN (' + q(opp) + ')' : 'Id = null', need_opp: String(opp.length \u003e 0), fields_json: JSON.stringify(fm) };\n};\n",
+              "code_input": {
+                "data": {
+                  "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                  "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"operation\"]}')}"
+                },
+                "schema": "[{\"name\": \"operation\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"operation\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"error\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"error\"}, {\"name\": \"opp_where\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opp_where\"}, {\"name\": \"need_opp\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"need_opp\"}, {\"name\": \"fields_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"fields_json\"}]",
+              "name": "Check ids and build the read-only opportunity query"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "prepare-query-009"
+          },
+          {
+            "as": "args_ok",
+            "block": [
+              {
+                "as": "read_opportunities",
+                "comment": "Looks up Opportunity records by id with a search query. As designed it only looks facts up and writes nothing. The ARR field is the fixed field Forecast_ARR__c. Also reads the opportunity Type (churn opportunities have Type Renewal with Churn).",
+                "description": "Search \u003cspan class=\"provider\"\u003eOpportunities\u003c/span\u003e using SOQL query WHERE clause in \u003cspan class=\"provider\"\u003eSalesforce\u003c/span\u003e",
+                "dynamicPickListSelection": {
+                  "sobject_name": "Opportunity"
+                },
+                "extended_output_schema": [
+                  {
+                    "label": "Opportunity",
+                    "name": "Opportunity",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "Id",
+                        "name": "Id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "AccountId",
+                        "name": "AccountId",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "StageName",
+                        "name": "StageName",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Probability",
+                        "name": "Probability",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "CloseDate",
+                        "name": "CloseDate",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "IsClosed",
+                        "name": "IsClosed",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "IsWon",
+                        "name": "IsWon",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Forecast_ARR__c",
+                        "name": "Forecast_ARR__c",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Type",
+                        "name": "Type",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  }
+                ],
+                "input": {
+                  "limit": "200",
+                  "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare_query\",\"path\":[\"output\",\"opp_where\"]}')}",
+                  "sobject_name": "Opportunity"
+                },
+                "keyword": "action",
+                "name": "search_sobjects_soql",
+                "number": 4,
+                "provider": "salesforce",
+                "title": "Search Opportunities using SOQL query WHERE clause",
+                "uuid": "read-opportunities-011"
+              },
+              {
+                "as": "prepare_account_query",
+                "comment": "Builds the account query from the accounts of the opportunities found (or the account asked for).",
+                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the read-only account query\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "control_type": "form-schema-builder",
+                    "label": "Input fields",
+                    "name": "code_input",
+                    "optional": true,
+                    "override": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "extends_schema": true,
+                        "label": "Schema",
+                        "name": "schema",
+                        "type": "string"
+                      },
+                      {
+                        "label": "Data",
+                        "name": "data",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "operation",
+                            "name": "operation",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "args_json",
+                            "name": "args_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opps_json",
+                            "name": "opps_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "sticky": true,
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Output",
+                    "name": "output",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "acc_where",
+                        "name": "acc_where",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "code": "// Builds the account query from the accounts of the opportunities found (or the account id asked for).\nconst ID = /^[a-zA-Z0-9]{15,18}$/;\nexports.main = ({operation, args_json, opps_json}) =\u003e {\n  const a = JSON.parse(args_json || '{}');\n  let ids = [];\n  if (operation === 'get_account') ids = [a.account_id];\n  else ids = Array.from(new Set((JSON.parse(opps_json || '[]')).map(o =\u003e o.AccountId).filter(Boolean)));\n  ids = ids.filter(i =\u003e ID.test(String(i)));\n  return { acc_where: ids.length ? 'Id IN (' + ids.map(i =\u003e \"'\" + i + \"'\").join(',') + ')' : 'Id = null' };\n};\n",
+                  "code_input": {
+                    "data": {
+                      "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                      "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"operation\"]}')}",
+                      "opps_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opportunities\",\"path\":[\"Opportunity\"]}').to_json"
+                    },
+                    "schema": "[{\"name\": \"operation\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"operation\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opps_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opps_json\", \"parent\": [\"code_input\", \"data\"]}]"
+                  },
+                  "code_output_schema_json": "[{\"name\": \"acc_where\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"acc_where\"}]",
+                  "name": "Build the read-only account query"
+                },
+                "keyword": "action",
+                "name": "invoke_custom_js_code",
+                "number": 5,
+                "provider": "js_eval",
+                "title": null,
+                "uuid": "prepare-account-query-012"
+              },
+              {
+                "as": "read_accounts",
+                "comment": "Looks up Account records by id with a search query: annual ARR (Total_Account_ARR__c) and the flagship field (Customer_Tier__c). Writes nothing.",
+                "description": "Search \u003cspan class=\"provider\"\u003eAccounts\u003c/span\u003e using SOQL query WHERE clause in \u003cspan class=\"provider\"\u003eSalesforce\u003c/span\u003e",
+                "dynamicPickListSelection": {
+                  "sobject_name": "Account"
+                },
+                "extended_output_schema": [
+                  {
+                    "label": "Account",
+                    "name": "Account",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "Id",
+                        "name": "Id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Total_Account_ARR__c",
+                        "name": "Total_Account_ARR__c",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Customer_Tier__c",
+                        "name": "Customer_Tier__c",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  }
+                ],
+                "input": {
+                  "limit": "200",
+                  "query": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare_account_query\",\"path\":[\"output\",\"acc_where\"]}')}",
+                  "sobject_name": "Account"
+                },
+                "keyword": "action",
+                "name": "search_sobjects_soql",
+                "number": 6,
+                "provider": "salesforce",
+                "title": "Search Accounts using SOQL query WHERE clause",
+                "uuid": "read-accounts-013"
+              },
+              {
+                "as": "shape_result",
+                "comment": "Maps Salesforce field names to the logical names callers use, flagship = Customer_Tier__c equals flagship (blank = not flagship), probability as 0 to 1. Also returns opportunity_type (the Salesforce Type field).",
+                "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eShape the Salesforce answer\u003c/span\u003e",
+                "extended_input_schema": [
+                  {
+                    "control_type": "form-schema-builder",
+                    "label": "Input fields",
+                    "name": "code_input",
+                    "optional": true,
+                    "override": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "extends_schema": true,
+                        "label": "Schema",
+                        "name": "schema",
+                        "type": "string"
+                      },
+                      {
+                        "label": "Data",
+                        "name": "data",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "operation",
+                            "name": "operation",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "args_json",
+                            "name": "args_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "fields_json",
+                            "name": "fields_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "opps_json",
+                            "name": "opps_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "accs_json",
+                            "name": "accs_json",
+                            "optional": true,
+                            "parent": [
+                              "code_input",
+                              "data"
+                            ],
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "sticky": true,
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Output",
+                    "name": "output",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "code": "// Shapes the Salesforce answers like the mock does, using the fixed field names passed in.\nexports.main = ({operation, args_json, fields_json, opps_json, accs_json}) =\u003e {\n  const fm = JSON.parse(fields_json || '{}');\n  const a = JSON.parse(args_json || '{}');\n  const opps = JSON.parse(opps_json || '[]');\n  const accs = JSON.parse(accs_json || '[]');\n  const num = (v) =\u003e (v === undefined || v === null || v === '') ? null : Number(v);\n  const accById = {};\n  accs.forEach(x =\u003e { accById[x.Id] = x; });\n  const fv = String(fm._flagship_value || '').toLowerCase();\n  const flag = (acc) =\u003e { const t = acc ? acc[fm.account_flagship] : null; return !!t \u0026\u0026 String(t).toLowerCase() === fv \u0026\u0026 fv !== ''; };\n  const accView = (acc) =\u003e ({ account_id: acc.Id, found: true, account_annual_arr: num(acc[fm.account_annual_arr]), flagship: flag(acc) });\n  const one = (id) =\u003e {\n    const o = opps.find(x =\u003e x.Id === id);\n    if (!o) return { opportunity_id: id, found: false };\n    const acc = accById[o.AccountId];\n    return { opportunity_id: id, found: true, account_id: o.AccountId || null, arr: num(o[fm.opportunity_arr]), stage: o.StageName || null,\n      stage_probability: o.Probability === null || o.Probability === undefined ? null : Number(o.Probability) / 100, close_date: o.CloseDate || null,\n      opportunity_type: o.Type || null, is_closed: !!o.IsClosed, is_won: !!o.IsWon, account_annual_arr: acc ? num(acc[fm.account_annual_arr]) : null, flagship: flag(acc) };\n  };\n  const base = { mock: false, wrote_to_salesforce: false };\n  let out;\n  if (operation === 'get_opportunity') out = { opportunity: one(a.opportunity_id) };\n  else if (operation === 'batch_get_opportunities') out = { opportunities: a.opportunity_ids.map(one) };\n  else { const acc = accs.find(x =\u003e x.Id === a.account_id); out = { account: acc ? accView(acc) : { account_id: a.account_id, found: false, account_annual_arr: null, flagship: null } }; }\n  return { data_json: JSON.stringify(Object.assign({}, base, out)) };\n};\n",
+                  "code_input": {
+                    "data": {
+                      "accs_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_accounts\",\"path\":[\"Account\"]}').to_json",
+                      "args_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"args_json\"]}')}",
+                      "fields_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare_query\",\"path\":[\"output\",\"fields_json\"]}')}",
+                      "operation": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"operation\"]}')}",
+                      "opps_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"salesforce\",\"line\":\"read_opportunities\",\"path\":[\"Opportunity\"]}').to_json"
+                    },
+                    "schema": "[{\"name\": \"operation\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"operation\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"args_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"fields_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"fields_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"opps_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"opps_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"accs_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"accs_json\", \"parent\": [\"code_input\", \"data\"]}]"
+                  },
+                  "code_output_schema_json": "[{\"name\": \"data_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"data_json\"}]",
+                  "name": "Shape the Salesforce answer"
+                },
+                "keyword": "action",
+                "name": "invoke_custom_js_code",
+                "number": 7,
+                "provider": "js_eval",
+                "title": null,
+                "uuid": "shape-result-014"
+              },
+              {
+                "as": "return_real",
+                "comment": "Returns the real result with mock=false.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"shape_result\",\"path\":[\"output\",\"data_json\"]}')}",
+                    "error_message": "=null",
+                    "mock": "false",
+                    "success": "true"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 8,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-real-015"
+              },
+              {
+                "as": "args_ok_else",
+                "block": [
+                  {
+                    "as": "return_rejected",
+                    "comment": "Returns success=false with the reason (for example revenue_input_rejected).",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "mock",
+                            "name": "mock",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "mock",
+                            "name": "mock",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "data_json",
+                            "name": "data_json",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_message",
+                            "name": "error_message",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "data_json": "=null",
+                        "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare_query\",\"path\":[\"output\",\"error\"]}')}",
+                        "mock": "false",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 10,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-rejected-017"
+                  }
+                ],
+                "comment": "Request rejected before any call to Salesforce.",
+                "input": {},
+                "keyword": "else",
+                "number": 9,
+                "uuid": "args-ok-else-016"
+              }
+            ],
+            "comment": "Only a valid, revenue-free request goes on to Salesforce.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"prepare_query\",\"path\":[\"output\",\"error\"]}')}",
+                  "operand": "blank",
+                  "uuid": "args_ok-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 3,
+            "uuid": "args-ok-010"
+          },
+          {
+            "as": "sf_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error message.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "mock",
+                        "name": "mock",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "data_json",
+                        "name": "data_json",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_message",
+                        "name": "error_message",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "data_json": "=null",
+                    "error_message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"sf_try_catch\",\"path\":[\"message\"]}')}",
+                    "mock": "false",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 12,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-021"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 11,
+            "provider": null,
+            "uuid": "sf-try-catch-020"
+          }
+        ],
+        "comment": "Any failure is returned to the caller as success=false with the error text.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Callers pass an operation (get_opportunity, get_account, batch_get_opportunities) and a JSON string with ids only.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "operation",
+            "name": "operation",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "args_json",
+            "name": "args_json",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"operation\", \"label\": \"operation\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"args_json\", \"label\": \"args_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"mock\", \"label\": \"mock\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"data_json\", \"label\": \"data_json\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_message\", \"label\": \"error_message\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval"
+    },
+    {
+      "account_id": 132868,
+      "keyword": "application",
+      "name": "salesforce",
+      "provider": "salesforce"
+    }
+  ],
+  "description": "P1 Foundation (node f_gw_sf). The one entry point to Salesforce revenue facts: opportunity facts (ARR, stage, probability, close date, Type, account), account facts (annual ARR, flagship) and a batch lookup by opportunity ids. As designed it only looks facts up: it has no create, update, upsert or delete step, so it never changes Salesforce (the demo instance itself would allow writes). Callers can only pass Salesforce ids; any typed revenue is rejected (revenue comes from Salesforce only). Triggered only by a call from another recipe. Reads no configuration: it always uses the real connection. The Salesforce field names are fixed in this function: Forecast_ARR__c on Opportunity, Total_Account_ARR__c and Customer_Tier__c on Account, flagship value 'flagship' (blank tier = not flagship). It looks up Opportunity and Account records through the connection 'Demo Salesforce account' with search queries only. Writes nothing anywhere. There is no mock branch.",
+  "name": "[PEP] FUNC | Get deal facts from Salesforce",
+  "private": false,
+  "version": 12
+}

@@ -1,0 +1,2208 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "key_given",
+            "block": [
+              {
+                "as": "row",
+                "comment": "MOCK Jira: reads the row of this issue (Field name to value). Read only.",
+                "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                "dynamicPickListSelection": {
+                  "table_id": "[PEP] Mock Jira issues"
+                },
+                "extended_output_schema": [
+                  {
+                    "label": "Records",
+                    "name": "records",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "Record ID",
+                        "name": "Record ID",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_type",
+                        "name": "issue_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "status",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "previous_status",
+                        "name": "previous_status",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent_key",
+                        "name": "parent_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "description",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "fields",
+                        "name": "fields",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comments",
+                        "name": "comments",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "created_at",
+                        "name": "created_at",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "updated_at",
+                        "name": "updated_at",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "gap_type",
+                        "name": "gap_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "opportunity_id",
+                        "name": "opportunity_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "account_id",
+                        "name": "account_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "arr_basis",
+                        "name": "arr_basis",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "stage",
+                        "name": "stage",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "stage_probability",
+                        "name": "stage_probability",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "close_date",
+                        "name": "close_date",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "flagship",
+                        "name": "flagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "security_compliance_confirmed",
+                        "name": "security_compliance_confirmed",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "auto_attached",
+                        "name": "auto_attached",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "product_area",
+                        "name": "product_area",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "capability_type",
+                        "name": "capability_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision",
+                        "name": "decision",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision_reason",
+                        "name": "decision_reason",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ai_summary",
+                        "name": "ai_summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "idempotency_key",
+                        "name": "idempotency_key",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "Continuation token",
+                    "name": "continuation_token",
+                    "type": "string"
+                  }
+                ],
+                "input": {
+                  "filters": [
+                    {
+                      "field_id": "87b6bb5e-a477-47a4-8d6f-e7f066434182",
+                      "op_default": "eq",
+                      "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)"
+                    }
+                  ],
+                  "limit": "1",
+                  "order_direction": "asc",
+                  "output_format": "field_name_to_value",
+                  "table_id": "39053"
+                },
+                "keyword": "action",
+                "name": "get_records",
+                "number": 3,
+                "provider": "workato_db_table",
+                "title": null,
+                "uuid": "row-003"
+              },
+              {
+                "as": "row_found",
+                "block": [
+                  {
+                    "as": "parse_f",
+                    "comment": "Reads the fields text of the row into typed fields (Parse JSON). With real Jira these are plain fields.",
+                    "description": null,
+                    "extended_output_schema": [
+                      {
+                        "label": "Document",
+                        "name": "document",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "submitted_at",
+                            "name": "submitted_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "match_band",
+                            "name": "match_band",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "agent_top_candidate",
+                            "name": "agent_top_candidate",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "submitter_pick",
+                            "name": "submitter_pick",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "match_candidates",
+                            "name": "match_candidates",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "submitter_name",
+                            "name": "submitter_name",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "submitter_email",
+                            "name": "submitter_email",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "severity_rule_no",
+                            "name": "severity_rule_no",
+                            "optional": true,
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "severity_justification",
+                            "name": "severity_justification",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ev_stated_requirement",
+                            "name": "ev_stated_requirement",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ev_workaround",
+                            "name": "ev_workaround",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ev_proceeds_without",
+                            "name": "ev_proceeds_without",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "ev_competitor_named",
+                            "name": "ev_competitor_named",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decided_by",
+                            "name": "decided_by",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decided_at",
+                            "name": "decided_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "decision_note",
+                            "name": "decision_note",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "rejection_reason",
+                            "name": "rejection_reason",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "rejection_text",
+                            "name": "rejection_text",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "security_justification",
+                            "name": "security_justification",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "security_set_by",
+                            "name": "security_set_by",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "security_set_at",
+                            "name": "security_set_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "created_from",
+                            "name": "created_from",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "effort_size",
+                            "name": "effort_size",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "strategic_theme_confirmed",
+                            "name": "strategic_theme_confirmed",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "revenue_impact",
+                            "name": "revenue_impact",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "revenue_split_pipeline",
+                            "name": "revenue_split_pipeline",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "revenue_split_installed",
+                            "name": "revenue_split_installed",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "revenue_split_lost",
+                            "name": "revenue_split_lost",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "opp_gap_count",
+                            "name": "opp_gap_count",
+                            "optional": true,
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "account_count",
+                            "name": "account_count",
+                            "optional": true,
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "integer",
+                            "label": "flagship_account_count",
+                            "name": "flagship_account_count",
+                            "optional": true,
+                            "type": "integer"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "score",
+                            "name": "score",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "number",
+                            "label": "strategic_multiplier",
+                            "name": "strategic_multiplier",
+                            "optional": true,
+                            "type": "number"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "qualification_path",
+                            "name": "qualification_path",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "calc_input_hash",
+                            "name": "calc_input_hash",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "calc_at",
+                            "name": "calc_at",
+                            "optional": true,
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "calc_stale",
+                            "name": "calc_stale",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "mock",
+                            "name": "mock",
+                            "optional": true,
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "document": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['fields']).to_s.present? ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['fields']) : '{}'",
+                      "sample_document": "{\"submitted_at\": \"x\", \"match_band\": \"x\", \"agent_top_candidate\": \"x\", \"submitter_pick\": \"x\", \"match_candidates\": \"x\", \"submitter_name\": \"x\", \"submitter_email\": \"x\", \"severity_rule_no\": 1, \"severity_justification\": \"x\", \"ev_stated_requirement\": \"x\", \"ev_workaround\": \"x\", \"ev_proceeds_without\": \"x\", \"ev_competitor_named\": \"x\", \"decided_by\": \"x\", \"decided_at\": \"x\", \"decision_note\": \"x\", \"rejection_reason\": \"x\", \"rejection_text\": \"x\", \"security_justification\": \"x\", \"security_set_by\": \"x\", \"security_set_at\": \"x\", \"created_from\": \"x\", \"effort_size\": \"x\", \"strategic_theme_confirmed\": \"x\", \"revenue_impact\": 1.5, \"revenue_split_pipeline\": 1.5, \"revenue_split_installed\": 1.5, \"revenue_split_lost\": 1.5, \"opp_gap_count\": 1, \"account_count\": 1, \"flagship_account_count\": 1, \"score\": 1.5, \"strategic_multiplier\": 1.5, \"qualification_path\": \"x\", \"calc_input_hash\": \"x\", \"calc_at\": \"x\", \"calc_stale\": true, \"mock\": true}"
+                    },
+                    "keyword": "action",
+                    "name": "parse_json_v2",
+                    "number": 5,
+                    "provider": "json_parser",
+                    "title": null,
+                    "uuid": "parse-f-005"
+                  },
+                  {
+                    "as": "parent_check",
+                    "block": [
+                      {
+                        "as": "parent_row",
+                        "comment": "MOCK Jira: reads the new parent issue (Field name to value).",
+                        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                        "dynamicPickListSelection": {
+                          "table_id": "[PEP] Mock Jira issues"
+                        },
+                        "extended_output_schema": [
+                          {
+                            "label": "Records",
+                            "name": "records",
+                            "of": "object",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "Record ID",
+                                "name": "Record ID",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_key",
+                                "name": "issue_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_type",
+                                "name": "issue_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "status",
+                                "name": "status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "previous_status",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "parent_key",
+                                "name": "parent_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "summary",
+                                "name": "summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "description",
+                                "name": "description",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "fields",
+                                "name": "fields",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comments",
+                                "name": "comments",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "created_at",
+                                "name": "created_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "updated_at",
+                                "name": "updated_at",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "gap_type",
+                                "name": "gap_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "opportunity_id",
+                                "name": "opportunity_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "account_id",
+                                "name": "account_id",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "severity",
+                                "name": "severity",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "arr_basis",
+                                "name": "arr_basis",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "stage",
+                                "name": "stage",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "number",
+                                "label": "stage_probability",
+                                "name": "stage_probability",
+                                "optional": true,
+                                "type": "number"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "close_date",
+                                "name": "close_date",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "flagship",
+                                "name": "flagship",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "security_compliance_confirmed",
+                                "name": "security_compliance_confirmed",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "auto_attached",
+                                "name": "auto_attached",
+                                "optional": true,
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "product_area",
+                                "name": "product_area",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "capability_type",
+                                "name": "capability_type",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision",
+                                "name": "decision",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "decision_reason",
+                                "name": "decision_reason",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "ai_summary",
+                                "name": "ai_summary",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "idempotency_key",
+                                "name": "idempotency_key",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          {
+                            "label": "Continuation token",
+                            "name": "continuation_token",
+                            "type": "string"
+                          }
+                        ],
+                        "input": {
+                          "filters": [
+                            {
+                              "field_id": "87b6bb5e-a477-47a4-8d6f-e7f066434182",
+                              "op_default": "eq",
+                              "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip)"
+                            }
+                          ],
+                          "limit": "1",
+                          "order_direction": "asc",
+                          "output_format": "field_name_to_value",
+                          "table_id": "39053"
+                        },
+                        "keyword": "action",
+                        "name": "get_records",
+                        "number": 7,
+                        "provider": "workato_db_table",
+                        "title": null,
+                        "uuid": "parent-row-007"
+                      }
+                    ],
+                    "comment": "Only when the parent changes: the new parent must exist.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['parent_key'])).to_s)",
+                          "operand": "is_true",
+                          "uuid": "parent_check-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 6,
+                    "uuid": "parent-check-006"
+                  },
+                  {
+                    "as": "parent_found",
+                    "block": [
+                      {
+                        "as": "has_change",
+                        "block": [
+                          {
+                            "as": "write_row",
+                            "comment": "MOCK Jira write: updates the one issue row with the merged values (previous_status = status before this change, updated_at now). The only place an issue is changed.",
+                            "description": "Update a record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+                            "dynamicPickListSelection": {
+                              "table_id": "[PEP] Mock Jira issues"
+                            },
+                            "extended_input_schema": [
+                              {
+                                "label": "Parameters",
+                                "name": "parameters",
+                                "properties": [
+                                  {
+                                    "control_type": "text",
+                                    "label": "summary",
+                                    "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "description",
+                                    "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "parent_key",
+                                    "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "gap_type",
+                                    "name": "b4e5ffb5_209f_4f80_b065_8ba6affa4d47",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "opportunity_id",
+                                    "name": "5020879f_85c0_4c25_a578_b0261898eddb",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "account_id",
+                                    "name": "75ffc2f8_c51e_4e32_ab1f_ca6e01fea5e9",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "severity",
+                                    "name": "d420df9c_8da0_4d4e_af92_4e90b65670b1",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "arr_basis",
+                                    "name": "8df3fdbd_8bcb_4cd1_8313_bf0097e2458b",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "stage",
+                                    "name": "dd91e04d_3fda_48a9_95ca_cbfa38979b1c",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "number",
+                                    "label": "stage_probability",
+                                    "name": "c770175d_c691_4866_8bcd_02f26437c3ac",
+                                    "optional": true,
+                                    "type": "number"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "close_date",
+                                    "name": "12e74203_d8d2_4d5b_a44e_c0a4aa1bc398",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "flagship",
+                                    "name": "cd0872af_f5df_464f_8579_b0846d61f31f",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "security_compliance_confirmed",
+                                    "name": "89ebac2a_a2c7_44b5_ad0e_15e1b34a684c",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "auto_attached",
+                                    "name": "32204fc1_16a4_4901_8f88_dd5e0b1a1c60",
+                                    "optional": true,
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "product_area",
+                                    "name": "b99d9db2_b198_4e0d_998c_f39da6c11dab",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "capability_type",
+                                    "name": "b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision",
+                                    "name": "e58f49a6_2fd3_47e2_a87c_5f14a2442538",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "decision_reason",
+                                    "name": "ff633fa8_ff47_4a21_9b5c_c484ad5508c6",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "ai_summary",
+                                    "name": "bcaadb45_198b_4295_8815_7aa252d2f1b1",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "fields",
+                                    "name": "cad907f3_c7a9_407f_832f_c83785806680",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "previous_status",
+                                    "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                                    "optional": true,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "date_time",
+                                    "label": "updated_at",
+                                    "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                                    "optional": true,
+                                    "parse_output": "date_time_conversion",
+                                    "render_input": "date_time_conversion",
+                                    "type": "date_time"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "parameters": {
+                                "12e74203_d8d2_4d5b_a44e_c0a4aa1bc398": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"close_date\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['close_date']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"close_date\"]}')).to_s)",
+                                "20edf2f8_7c34_483c_8538_08b14c3b8656": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['summary']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}')).to_s)",
+                                "32204fc1_16a4_4901_8f88_dd5e0b1a1c60": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"auto_attached\"]}')) == nil ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['auto_attached']) : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"auto_attached\"]}'))",
+                                "5020879f_85c0_4c25_a578_b0261898eddb": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunity_id\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['opportunity_id']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunity_id\"]}')).to_s)",
+                                "6e03cc16_78ba_4ff4_8c35_272c0ad95039": "=now",
+                                "75ffc2f8_c51e_4e32_ab1f_ca6e01fea5e9": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_id\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['account_id']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_id\"]}')).to_s)",
+                                "89ebac2a_a2c7_44b5_ad0e_15e1b34a684c": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_compliance_confirmed\"]}')) == nil ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['security_compliance_confirmed']) : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_compliance_confirmed\"]}'))",
+                                "8df3fdbd_8bcb_4cd1_8313_bf0097e2458b": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"arr_basis\"]}')) == nil ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['arr_basis']) : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"arr_basis\"]}'))",
+                                "9314f98a_3eae_46ef_81fb_a127c66c0baf": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"remove_parent\"]}') == true ? '' : ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['parent_key']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}')).to_s))",
+                                "adef4054_275d_4b01_b14b_cdd6f689b12f": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['status']).to_s",
+                                "b0c9b3bc_5b4c_45e4_9ae3_6f3b61c62286": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"capability_type\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['capability_type']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"capability_type\"]}')).to_s)",
+                                "b4e5ffb5_209f_4f80_b065_8ba6affa4d47": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gap_type\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['gap_type']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gap_type\"]}')).to_s)",
+                                "b99d9db2_b198_4e0d_998c_f39da6c11dab": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_area\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['product_area']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_area\"]}')).to_s)",
+                                "bcaadb45_198b_4295_8815_7aa252d2f1b1": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ai_summary\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['ai_summary']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ai_summary\"]}')).to_s)",
+                                "c770175d_c691_4866_8bcd_02f26437c3ac": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage_probability\"]}')) == nil ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['stage_probability']) : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage_probability\"]}'))",
+                                "cad907f3_c7a9_407f_832f_c83785806680": "={'mock' =\u003e true, 'submitted_at' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitted_at\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitted_at\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitted_at\"]}')).to_s), 'match_band' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"match_band\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}')).to_s), 'agent_top_candidate' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"agent_top_candidate\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}')).to_s), 'submitter_pick' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_pick\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}')).to_s), 'match_candidates' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_candidates\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"match_candidates\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_candidates\"]}')).to_s), 'submitter_name' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_name\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_name\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_name\"]}')).to_s), 'submitter_email' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_email\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_email\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_email\"]}')).to_s), 'severity_rule_no' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_rule_no\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"severity_rule_no\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_rule_no\"]}')), 'severity_justification' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"severity_justification\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}')).to_s), 'ev_stated_requirement' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_stated_requirement\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_stated_requirement\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_stated_requirement\"]}')).to_s), 'ev_workaround' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_workaround\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_workaround\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_workaround\"]}')).to_s), 'ev_proceeds_without' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_proceeds_without\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_proceeds_without\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_proceeds_without\"]}')).to_s), 'ev_competitor_named' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_competitor_named\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_competitor_named\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_competitor_named\"]}')).to_s), 'decided_by' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_by\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decided_by\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_by\"]}')).to_s), 'decided_at' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_at\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decided_at\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_at\"]}')).to_s), 'decision_note' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_note\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decision_note\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_note\"]}')).to_s), 'rejection_reason' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_reason\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"rejection_reason\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_reason\"]}')).to_s), 'rejection_text' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_text\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"rejection_text\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_text\"]}')).to_s), 'security_justification' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_justification\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_justification\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_justification\"]}')).to_s), 'security_set_by' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_by\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_set_by\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_by\"]}')).to_s), 'security_set_at' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_at\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_set_at\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_at\"]}')).to_s), 'created_from' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"created_from\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"created_from\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"created_from\"]}')).to_s), 'effort_size' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"effort_size\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')).to_s), 'strategic_theme_confirmed' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_theme_confirmed\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"strategic_theme_confirmed\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_theme_confirmed\"]}')).to_s), 'revenue_impact' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_impact\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_impact\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_impact\"]}')), 'revenue_split_pipeline' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_pipeline\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_pipeline\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_pipeline\"]}')), 'revenue_split_installed' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_installed\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_installed\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_installed\"]}')), 'revenue_split_lost' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_lost\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_lost\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_lost\"]}')), 'opp_gap_count' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_count\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"opp_gap_count\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_count\"]}')), 'account_count' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_count\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"account_count\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_count\"]}')), 'flagship_account_count' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship_account_count\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"flagship_account_count\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship_account_count\"]}')), 'score' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"score\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}')), 'strategic_multiplier' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_multiplier\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"strategic_multiplier\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_multiplier\"]}')), 'qualification_path' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"qualification_path\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"qualification_path\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"qualification_path\"]}')).to_s), 'calc_input_hash' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_input_hash\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_input_hash\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_input_hash\"]}')).to_s), 'calc_at' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_at\"]}')).to_s == '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_at\"]}') : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_at\"]}')).to_s), 'calc_stale' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_stale\"]}')) == nil ? _dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_stale\"]}') : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_stale\"]}'))}.to_json",
+                                "cd0872af_f5df_464f_8579_b0846d61f31f": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship\"]}')) == nil ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['flagship']) : _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship\"]}'))",
+                                "d0d37fe1_3c01_410d_bd9d_ee43834b74ec": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['description']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}')).to_s)",
+                                "d420df9c_8da0_4d4e_af92_4e90b65670b1": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['severity']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity\"]}')).to_s)",
+                                "dd91e04d_3fda_48a9_95ca_cbfa38979b1c": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['stage']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage\"]}')).to_s)",
+                                "e58f49a6_2fd3_47e2_a87c_5f14a2442538": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['decision']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}')).to_s)",
+                                "ff633fa8_ff47_4a21_9b5c_c484ad5508c6": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_reason\"]}')).to_s == '' ? (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['decision_reason']) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_reason\"]}')).to_s)"
+                              },
+                              "record_id": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['Record ID'])",
+                              "table_id": "39053"
+                            },
+                            "keyword": "action",
+                            "name": "update_record",
+                            "number": 10,
+                            "provider": "workato_db_table",
+                            "title": null,
+                            "uuid": "write-row-010"
+                          },
+                          {
+                            "as": "return_applied",
+                            "comment": "Returns applied=true.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_key",
+                                    "name": "issue_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_key",
+                                    "name": "issue_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "applied": "true",
+                                "error_code": "=''",
+                                "issue_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                                "success": "true"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 11,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-applied-011"
+                          },
+                          {
+                            "as": "has_change_else",
+                            "block": [
+                              {
+                                "as": "return_unchanged",
+                                "comment": "Returns applied=false: nothing was written.",
+                                "description": null,
+                                "extended_input_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "issue_key",
+                                        "name": "issue_key",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "extended_output_schema": [
+                                  {
+                                    "label": "Result",
+                                    "name": "result",
+                                    "properties": [
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "success",
+                                        "name": "success",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "checkbox",
+                                        "label": "applied",
+                                        "name": "applied",
+                                        "parse_output": "boolean_conversion",
+                                        "render_input": "boolean_conversion",
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "issue_key",
+                                        "name": "issue_key",
+                                        "type": "string"
+                                      },
+                                      {
+                                        "control_type": "text",
+                                        "label": "error_code",
+                                        "name": "error_code",
+                                        "type": "string"
+                                      }
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "input": {
+                                  "result": {
+                                    "applied": "false",
+                                    "error_code": "=''",
+                                    "issue_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                                    "success": "true"
+                                  }
+                                },
+                                "keyword": "action",
+                                "name": "return_result",
+                                "number": 13,
+                                "provider": "workato_recipe_function",
+                                "title": null,
+                                "uuid": "return-unchanged-013"
+                              }
+                            ],
+                            "comment": "Nothing differs.",
+                            "input": {},
+                            "keyword": "else",
+                            "number": 12,
+                            "uuid": "has-change-else-012"
+                          }
+                        ],
+                        "comment": "Writes only when at least one passed value differs from the stored one: an unchanged update writes nothing.",
+                        "input": {
+                          "conditions": [
+                            {
+                              "lhs": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"summary\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['summary'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"description\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['description'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gap_type\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"gap_type\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['gap_type'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunity_id\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opportunity_id\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['opportunity_id'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_id\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_id\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['account_id'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['severity'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"arr_basis\"]}')) != nil \u0026\u0026 (((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['arr_basis'])) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"arr_basis\"]}')) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['arr_basis'])))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['stage'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage_probability\"]}')) != nil \u0026\u0026 (((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['stage_probability'])) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"stage_probability\"]}')) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['stage_probability'])))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"close_date\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"close_date\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['close_date'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship\"]}')) != nil \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship\"]}')) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['flagship']))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_compliance_confirmed\"]}')) != nil \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_compliance_confirmed\"]}')) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['security_compliance_confirmed']))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"auto_attached\"]}')) != nil \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"auto_attached\"]}')) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['auto_attached']))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_area\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_area\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['product_area'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"capability_type\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"capability_type\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['capability_type'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['decision'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_reason\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_reason\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['decision_reason'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ai_summary\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ai_summary\"]}')).to_s != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['ai_summary'])).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitted_at\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitted_at\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitted_at\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_band\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"match_band\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"agent_top_candidate\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"agent_top_candidate\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_pick\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_pick\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_candidates\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"match_candidates\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"match_candidates\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_name\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_name\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_name\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_email\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"submitter_email\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"submitter_email\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_rule_no\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"severity_rule_no\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_rule_no\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"severity_rule_no\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"severity_justification\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"severity_justification\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_stated_requirement\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_stated_requirement\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_stated_requirement\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_workaround\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_workaround\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_workaround\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_proceeds_without\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_proceeds_without\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_proceeds_without\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_competitor_named\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"ev_competitor_named\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"ev_competitor_named\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_by\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_by\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decided_by\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_at\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decided_at\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decided_at\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_note\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"decision_note\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"decision_note\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_reason\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_reason\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"rejection_reason\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_text\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"rejection_text\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"rejection_text\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_justification\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_justification\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_justification\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_by\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_by\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_set_by\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_at\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"security_set_at\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"security_set_at\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"created_from\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"created_from\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"created_from\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"effort_size\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"effort_size\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_theme_confirmed\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_theme_confirmed\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"strategic_theme_confirmed\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_impact\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_impact\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_impact\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_impact\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_pipeline\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_pipeline\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_pipeline\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_pipeline\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_installed\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_installed\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_installed\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_installed\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_lost\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_lost\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"revenue_split_lost\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"revenue_split_lost\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_count\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"opp_gap_count\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"opp_gap_count\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"opp_gap_count\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_count\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"account_count\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"account_count\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"account_count\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship_account_count\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"flagship_account_count\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"flagship_account_count\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"flagship_account_count\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"score\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"score\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"score\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_multiplier\"]}')) != nil \u0026\u0026 ((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"strategic_multiplier\"]}')) == nil || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"strategic_multiplier\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"strategic_multiplier\"]}')))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"qualification_path\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"qualification_path\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"qualification_path\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_input_hash\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_input_hash\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_input_hash\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_at\"]}')).to_s != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_at\"]}')).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_at\"]}')).to_s) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_stale\"]}')) != nil \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"calc_stale\"]}')) != (_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_f\",\"path\":[\"document\",\"calc_stale\"]}'))) || ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['parent_key'])).to_s) || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"remove_parent\"]}') == true \u0026\u0026 ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['parent_key'])).to_s != '')",
+                              "operand": "is_true",
+                              "uuid": "has_change-c0"
+                            }
+                          ],
+                          "operand": "and",
+                          "type": "compound"
+                        },
+                        "keyword": "if",
+                        "number": 9,
+                        "uuid": "has-change-009"
+                      },
+                      {
+                        "as": "parent_found_else",
+                        "block": [
+                          {
+                            "as": "return_parent_missing",
+                            "comment": "Returns success=false: parent_not_found.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_key",
+                                    "name": "issue_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "applied",
+                                    "name": "applied",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "issue_key",
+                                    "name": "issue_key",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "applied": "false",
+                                "error_code": "='parent_not_found: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip)",
+                                "issue_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                                "success": "false"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 15,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-parent-missing-015"
+                          }
+                        ],
+                        "comment": "The new parent does not exist.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 14,
+                        "uuid": "parent-found-else-014"
+                      }
+                    ],
+                    "comment": "The new parent exists (or the parent is not changed).",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"parent_key\"]}').to_s.strip) != ((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['parent_key'])).to_s) == false || (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"parent_row\",\"path\":[\"records\"]}') || []).size \u003e 0)",
+                          "operand": "is_true",
+                          "uuid": "parent_found-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 8,
+                    "uuid": "parent-found-008"
+                  },
+                  {
+                    "as": "row_found_else",
+                    "block": [
+                      {
+                        "as": "return_not_found",
+                        "comment": "Returns success=false: issue_not_found.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "applied",
+                                "name": "applied",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_key",
+                                "name": "issue_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "applied",
+                                "name": "applied",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "issue_key",
+                                "name": "issue_key",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "applied": "false",
+                            "error_code": "='issue_not_found: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                            "issue_key": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                            "success": "false"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 17,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-not-found-017"
+                      }
+                    ],
+                    "comment": "No such issue.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 16,
+                    "uuid": "row-found-else-016"
+                  }
+                ],
+                "comment": "The issue exists.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).size \u003e 0",
+                      "operand": "is_true",
+                      "uuid": "row_found-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 4,
+                "uuid": "row-found-004"
+              },
+              {
+                "as": "key_given_else",
+                "block": [
+                  {
+                    "as": "return_no_key",
+                    "comment": "Returns success=false: issue_key required.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "applied",
+                            "name": "applied",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "applied",
+                            "name": "applied",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "issue_key",
+                            "name": "issue_key",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "applied": "false",
+                        "error_code": "issue_key required",
+                        "issue_key": "=''",
+                        "success": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 19,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-no-key-019"
+                  }
+                ],
+                "comment": "No key given.",
+                "input": {},
+                "keyword": "else",
+                "number": 18,
+                "uuid": "key-given-else-018"
+              }
+            ],
+            "comment": "An issue key is required.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) != ''",
+                  "operand": "is_true",
+                  "uuid": "key_given-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "key-given-002"
+          },
+          {
+            "as": "update_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "applied",
+                        "name": "applied",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "applied",
+                        "name": "applied",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "applied": "false",
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"update_try_catch\",\"path\":[\"message\"]}')}",
+                    "issue_key": "=''",
+                    "success": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 21,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-021"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 20,
+            "provider": null,
+            "uuid": "update-try-catch-020"
+          }
+        ],
+        "comment": "Any failure is returned as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: issue_key and every field that may change (all optional, only fields that are passed and differ are written). Typed output: success, applied, issue_key, error_code. MOCK today: [PEP] Mock Jira issues; real Jira: only this function changes.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "issue_key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "summary",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "description",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "parent_key",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "gap_type",
+            "name": "gap_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "opportunity_id",
+            "name": "opportunity_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "account_id",
+            "name": "account_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "severity",
+            "name": "severity",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "arr_basis",
+            "name": "arr_basis",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "stage",
+            "name": "stage",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "stage_probability",
+            "name": "stage_probability",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "close_date",
+            "name": "close_date",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "flagship",
+            "name": "flagship",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "security_compliance_confirmed",
+            "name": "security_compliance_confirmed",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "auto_attached",
+            "name": "auto_attached",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "text",
+            "label": "product_area",
+            "name": "product_area",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "capability_type",
+            "name": "capability_type",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision",
+            "name": "decision",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision_reason",
+            "name": "decision_reason",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ai_summary",
+            "name": "ai_summary",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "submitted_at",
+            "name": "submitted_at",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "match_band",
+            "name": "match_band",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "agent_top_candidate",
+            "name": "agent_top_candidate",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "submitter_pick",
+            "name": "submitter_pick",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "match_candidates",
+            "name": "match_candidates",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "submitter_name",
+            "name": "submitter_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "submitter_email",
+            "name": "submitter_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "integer",
+            "label": "severity_rule_no",
+            "name": "severity_rule_no",
+            "optional": true,
+            "type": "integer"
+          },
+          {
+            "control_type": "text",
+            "label": "severity_justification",
+            "name": "severity_justification",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ev_stated_requirement",
+            "name": "ev_stated_requirement",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ev_workaround",
+            "name": "ev_workaround",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ev_proceeds_without",
+            "name": "ev_proceeds_without",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "ev_competitor_named",
+            "name": "ev_competitor_named",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decided_by",
+            "name": "decided_by",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decided_at",
+            "name": "decided_at",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "decision_note",
+            "name": "decision_note",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "rejection_reason",
+            "name": "rejection_reason",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "rejection_text",
+            "name": "rejection_text",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "security_justification",
+            "name": "security_justification",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "security_set_by",
+            "name": "security_set_by",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "security_set_at",
+            "name": "security_set_at",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "created_from",
+            "name": "created_from",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "effort_size",
+            "name": "effort_size",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "strategic_theme_confirmed",
+            "name": "strategic_theme_confirmed",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "number",
+            "label": "revenue_impact",
+            "name": "revenue_impact",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "number",
+            "label": "revenue_split_pipeline",
+            "name": "revenue_split_pipeline",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "number",
+            "label": "revenue_split_installed",
+            "name": "revenue_split_installed",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "number",
+            "label": "revenue_split_lost",
+            "name": "revenue_split_lost",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "integer",
+            "label": "opp_gap_count",
+            "name": "opp_gap_count",
+            "optional": true,
+            "type": "integer"
+          },
+          {
+            "control_type": "integer",
+            "label": "account_count",
+            "name": "account_count",
+            "optional": true,
+            "type": "integer"
+          },
+          {
+            "control_type": "integer",
+            "label": "flagship_account_count",
+            "name": "flagship_account_count",
+            "optional": true,
+            "type": "integer"
+          },
+          {
+            "control_type": "number",
+            "label": "score",
+            "name": "score",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "number",
+            "label": "strategic_multiplier",
+            "name": "strategic_multiplier",
+            "optional": true,
+            "type": "number"
+          },
+          {
+            "control_type": "text",
+            "label": "qualification_path",
+            "name": "qualification_path",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "calc_input_hash",
+            "name": "calc_input_hash",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "calc_at",
+            "name": "calc_at",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "calc_stale",
+            "name": "calc_stale",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          },
+          {
+            "control_type": "checkbox",
+            "label": "remove_parent",
+            "name": "remove_parent",
+            "optional": true,
+            "parse_output": "boolean_conversion",
+            "render_input": "boolean_conversion",
+            "type": "boolean"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"issue_key\", \"label\": \"issue_key\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"summary\", \"label\": \"summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"description\", \"label\": \"description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"parent_key\", \"label\": \"parent_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"gap_type\", \"label\": \"gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"opportunity_id\", \"label\": \"opportunity_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"account_id\", \"label\": \"account_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"severity\", \"label\": \"severity\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"arr_basis\", \"label\": \"arr_basis\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"stage\", \"label\": \"stage\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"stage_probability\", \"label\": \"stage_probability\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"close_date\", \"label\": \"close_date\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"flagship\", \"label\": \"flagship\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"security_compliance_confirmed\", \"label\": \"security_compliance_confirmed\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"auto_attached\", \"label\": \"auto_attached\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"product_area\", \"label\": \"product_area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"capability_type\", \"label\": \"capability_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision\", \"label\": \"decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision_reason\", \"label\": \"decision_reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"ai_summary\", \"label\": \"ai_summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"submitted_at\", \"label\": \"submitted_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"match_band\", \"label\": \"match_band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"agent_top_candidate\", \"label\": \"agent_top_candidate\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"submitter_pick\", \"label\": \"submitter_pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"match_candidates\", \"label\": \"match_candidates\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"submitter_name\", \"label\": \"submitter_name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"submitter_email\", \"label\": \"submitter_email\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"severity_rule_no\", \"label\": \"severity_rule_no\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"severity_justification\", \"label\": \"severity_justification\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"ev_stated_requirement\", \"label\": \"ev_stated_requirement\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"ev_workaround\", \"label\": \"ev_workaround\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"ev_proceeds_without\", \"label\": \"ev_proceeds_without\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"ev_competitor_named\", \"label\": \"ev_competitor_named\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decided_by\", \"label\": \"decided_by\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decided_at\", \"label\": \"decided_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"decision_note\", \"label\": \"decision_note\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"rejection_reason\", \"label\": \"rejection_reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"rejection_text\", \"label\": \"rejection_text\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"security_justification\", \"label\": \"security_justification\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"security_set_by\", \"label\": \"security_set_by\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"security_set_at\", \"label\": \"security_set_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"created_from\", \"label\": \"created_from\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"effort_size\", \"label\": \"effort_size\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"strategic_theme_confirmed\", \"label\": \"strategic_theme_confirmed\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"revenue_impact\", \"label\": \"revenue_impact\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"revenue_split_pipeline\", \"label\": \"revenue_split_pipeline\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"revenue_split_installed\", \"label\": \"revenue_split_installed\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"revenue_split_lost\", \"label\": \"revenue_split_lost\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"opp_gap_count\", \"label\": \"opp_gap_count\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"account_count\", \"label\": \"account_count\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"flagship_account_count\", \"label\": \"flagship_account_count\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"score\", \"label\": \"score\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"strategic_multiplier\", \"label\": \"strategic_multiplier\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\"}, {\"name\": \"qualification_path\", \"label\": \"qualification_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"calc_input_hash\", \"label\": \"calc_input_hash\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"calc_at\", \"label\": \"calc_at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"calc_stale\", \"label\": \"calc_stale\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"remove_parent\", \"label\": \"remove_parent\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"applied\", \"label\": \"applied\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"issue_key\", \"label\": \"issue_key\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "Writes only the fields that are passed and differ from the stored value (all optional, typed): summary, description, parent_key, the typed fields and the calculated fields with the calc stamp, in one call. The status is not a field here: use Jira change status. A field passed empty (text) or not passed (number, true/false) is left as it is; remove_parent=true clears the parent (detach). Unchanged update writes nothing. MOCK branch until Jira is connected (reads and writes [PEP] Mock Jira issues). Replaces the operation update_fields of the old Jira issue operations function. No JavaScript.",
+  "name": "[PEP] FUNC | Jira update issue fields",
+  "private": false,
+  "version": 5
+}

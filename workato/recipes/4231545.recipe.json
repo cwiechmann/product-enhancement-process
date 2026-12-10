@@ -1,0 +1,1032 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "block": [
+          {
+            "as": "input_ok",
+            "block": [
+              {
+                "as": "row",
+                "comment": "MOCK Jira: reads the row of this issue (Field name to value). Read only.",
+                "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e data table",
+                "dynamicPickListSelection": {
+                  "table_id": "[PEP] Mock Jira issues"
+                },
+                "extended_output_schema": [
+                  {
+                    "label": "Records",
+                    "name": "records",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "Record ID",
+                        "name": "Record ID",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_type",
+                        "name": "issue_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "status",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "previous_status",
+                        "name": "previous_status",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "parent_key",
+                        "name": "parent_key",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "description",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "fields",
+                        "name": "fields",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comments",
+                        "name": "comments",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "created_at",
+                        "name": "created_at",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      },
+                      {
+                        "control_type": "date_time",
+                        "label": "updated_at",
+                        "name": "updated_at",
+                        "optional": true,
+                        "parse_output": "date_time_conversion",
+                        "render_input": "date_time_conversion",
+                        "type": "date_time"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "gap_type",
+                        "name": "gap_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "opportunity_id",
+                        "name": "opportunity_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "account_id",
+                        "name": "account_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "severity",
+                        "name": "severity",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "arr_basis",
+                        "name": "arr_basis",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "stage",
+                        "name": "stage",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "stage_probability",
+                        "name": "stage_probability",
+                        "optional": true,
+                        "type": "number"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "close_date",
+                        "name": "close_date",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "flagship",
+                        "name": "flagship",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "security_compliance_confirmed",
+                        "name": "security_compliance_confirmed",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "auto_attached",
+                        "name": "auto_attached",
+                        "optional": true,
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "product_area",
+                        "name": "product_area",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "capability_type",
+                        "name": "capability_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision",
+                        "name": "decision",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "decision_reason",
+                        "name": "decision_reason",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "ai_summary",
+                        "name": "ai_summary",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "idempotency_key",
+                        "name": "idempotency_key",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  },
+                  {
+                    "label": "Continuation token",
+                    "name": "continuation_token",
+                    "type": "string"
+                  }
+                ],
+                "input": {
+                  "filters": [
+                    {
+                      "field_id": "87b6bb5e-a477-47a4-8d6f-e7f066434182",
+                      "op_default": "eq",
+                      "value_default": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)"
+                    }
+                  ],
+                  "limit": "1",
+                  "order_direction": "asc",
+                  "output_format": "field_name_to_value",
+                  "table_id": "39053"
+                },
+                "keyword": "action",
+                "name": "get_records",
+                "number": 3,
+                "provider": "workato_db_table",
+                "title": null,
+                "uuid": "row-003"
+              },
+              {
+                "as": "row_found",
+                "block": [
+                  {
+                    "as": "parse_comments",
+                    "comment": "Reads the comments text of the row into a typed list (Parse JSON). With real Jira these are Jira comments.",
+                    "description": null,
+                    "extended_output_schema": [
+                      {
+                        "label": "Document",
+                        "name": "document",
+                        "properties": [
+                          {
+                            "label": "items",
+                            "name": "items",
+                            "of": "object",
+                            "optional": true,
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "comment_key",
+                                "name": "comment_key",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "author",
+                                "name": "author",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "body",
+                                "name": "body",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "at",
+                                "name": "at",
+                                "optional": true,
+                                "type": "string"
+                              }
+                            ],
+                            "type": "array"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "document": "='{\"items\":' + (((((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['comments']).to_s == '') ? '[]' : (((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['comments']).to_s) + '}'",
+                      "sample_document": "{\"items\": [{\"comment_key\": \"c1\", \"author\": \"process\", \"body\": \"x\", \"at\": \"2026-01-01T00:00:00Z\"}]}"
+                    },
+                    "keyword": "action",
+                    "name": "parse_json_v2",
+                    "number": 5,
+                    "provider": "json_parser",
+                    "title": null,
+                    "uuid": "parse-comments-005"
+                  },
+                  {
+                    "as": "text_differs",
+                    "block": [
+                      {
+                        "as": "write_row",
+                        "comment": "MOCK Jira write: replaces the comment with this id (or adds it), previous_status = status before this change, updated_at now.",
+                        "description": "Update a record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+                        "dynamicPickListSelection": {
+                          "table_id": "[PEP] Mock Jira issues"
+                        },
+                        "extended_input_schema": [
+                          {
+                            "label": "Parameters",
+                            "name": "parameters",
+                            "properties": [
+                              {
+                                "control_type": "text",
+                                "label": "comments",
+                                "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "previous_status",
+                                "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+                                "optional": true,
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "date_time",
+                                "label": "updated_at",
+                                "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+                                "optional": true,
+                                "parse_output": "date_time_conversion",
+                                "render_input": "date_time_conversion",
+                                "type": "date_time"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "parameters": {
+                            "520322a8_a00a_4e89_8bd9_f112eb7ecfb1": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []) - (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).where('comment_key' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) + '-c' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).size + 1).to_s)))) + [{'comment_key' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) + '-c' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).size + 1).to_s), 'author' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"author\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"author\"]}').to_s.strip) : 'process'), 'body' =\u003e (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_text\"]}').to_s.strip), 'at' =\u003e now.to_time.utc.strftime('%Y-%m-%dT%H:%M:%SZ')}]).to_json",
+                            "6e03cc16_78ba_4ff4_8c35_272c0ad95039": "=now",
+                            "adef4054_275d_4b01_b14b_cdd6f689b12f": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['status']).to_s"
+                          },
+                          "record_id": "=(((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).first || {})['Record ID'])",
+                          "table_id": "39053"
+                        },
+                        "keyword": "action",
+                        "name": "update_record",
+                        "number": 7,
+                        "provider": "workato_db_table",
+                        "title": null,
+                        "uuid": "write-row-007"
+                      },
+                      {
+                        "as": "return_written",
+                        "comment": "Returns written=true.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "written",
+                                "name": "written",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comment_id",
+                                "name": "comment_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "written",
+                                "name": "written",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comment_id",
+                                "name": "comment_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "comment_id": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) + '-c' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).size + 1).to_s)",
+                            "error_code": "=''",
+                            "success": "true",
+                            "written": "true"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 8,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-written-008"
+                      },
+                      {
+                        "as": "text_differs_else",
+                        "block": [
+                          {
+                            "as": "return_unchanged",
+                            "comment": "Returns written=false.",
+                            "description": null,
+                            "extended_input_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "written",
+                                    "name": "written",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "comment_id",
+                                    "name": "comment_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "extended_output_schema": [
+                              {
+                                "label": "Result",
+                                "name": "result",
+                                "properties": [
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "success",
+                                    "name": "success",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "checkbox",
+                                    "label": "written",
+                                    "name": "written",
+                                    "parse_output": "boolean_conversion",
+                                    "render_input": "boolean_conversion",
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "comment_id",
+                                    "name": "comment_id",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "control_type": "text",
+                                    "label": "error_code",
+                                    "name": "error_code",
+                                    "type": "string"
+                                  }
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "input": {
+                              "result": {
+                                "comment_id": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) + '-c' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).size + 1).to_s)",
+                                "error_code": "=''",
+                                "success": "true",
+                                "written": "false"
+                              }
+                            },
+                            "keyword": "action",
+                            "name": "return_result",
+                            "number": 10,
+                            "provider": "workato_recipe_function",
+                            "title": null,
+                            "uuid": "return-unchanged-010"
+                          }
+                        ],
+                        "comment": "Same text already there.",
+                        "input": {},
+                        "keyword": "else",
+                        "number": 9,
+                        "uuid": "text-differs-else-009"
+                      }
+                    ],
+                    "comment": "The same comment id with the same text writes nothing.",
+                    "input": {
+                      "conditions": [
+                        {
+                          "lhs": "=((((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).where('comment_key' =\u003e ((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) != '' ? (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_id\"]}').to_s.strip) : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) + '-c' + (((_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"parse_comments\",\"path\":[\"document\",\"items\"]}')) || []).size + 1).to_s)).first || {})['body']).to_s != (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_text\"]}').to_s.strip)",
+                          "operand": "is_true",
+                          "uuid": "text_differs-c0"
+                        }
+                      ],
+                      "operand": "and",
+                      "type": "compound"
+                    },
+                    "keyword": "if",
+                    "number": 6,
+                    "uuid": "text-differs-006"
+                  },
+                  {
+                    "as": "row_found_else",
+                    "block": [
+                      {
+                        "as": "return_not_found",
+                        "comment": "Returns success=false: issue_not_found.",
+                        "description": null,
+                        "extended_input_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "written",
+                                "name": "written",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comment_id",
+                                "name": "comment_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "extended_output_schema": [
+                          {
+                            "label": "Result",
+                            "name": "result",
+                            "properties": [
+                              {
+                                "control_type": "checkbox",
+                                "label": "success",
+                                "name": "success",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "checkbox",
+                                "label": "written",
+                                "name": "written",
+                                "parse_output": "boolean_conversion",
+                                "render_input": "boolean_conversion",
+                                "type": "boolean"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "comment_id",
+                                "name": "comment_id",
+                                "type": "string"
+                              },
+                              {
+                                "control_type": "text",
+                                "label": "error_code",
+                                "name": "error_code",
+                                "type": "string"
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        ],
+                        "input": {
+                          "result": {
+                            "comment_id": "=''",
+                            "error_code": "='issue_not_found: ' + (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip)",
+                            "success": "false",
+                            "written": "false"
+                          }
+                        },
+                        "keyword": "action",
+                        "name": "return_result",
+                        "number": 12,
+                        "provider": "workato_recipe_function",
+                        "title": null,
+                        "uuid": "return-not-found-012"
+                      }
+                    ],
+                    "comment": "No such issue.",
+                    "input": {},
+                    "keyword": "else",
+                    "number": 11,
+                    "uuid": "row-found-else-011"
+                  }
+                ],
+                "comment": "The issue exists.",
+                "input": {
+                  "conditions": [
+                    {
+                      "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"row\",\"path\":[\"records\"]}') || []).size \u003e 0",
+                      "operand": "is_true",
+                      "uuid": "row_found-c0"
+                    }
+                  ],
+                  "operand": "and",
+                  "type": "compound"
+                },
+                "keyword": "if",
+                "number": 4,
+                "uuid": "row-found-004"
+              },
+              {
+                "as": "input_ok_else",
+                "block": [
+                  {
+                    "as": "return_no_key",
+                    "comment": "Returns success=false: input missing.",
+                    "description": null,
+                    "extended_input_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "written",
+                            "name": "written",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "comment_id",
+                            "name": "comment_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "extended_output_schema": [
+                      {
+                        "label": "Result",
+                        "name": "result",
+                        "properties": [
+                          {
+                            "control_type": "checkbox",
+                            "label": "success",
+                            "name": "success",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "checkbox",
+                            "label": "written",
+                            "name": "written",
+                            "parse_output": "boolean_conversion",
+                            "render_input": "boolean_conversion",
+                            "type": "boolean"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "comment_id",
+                            "name": "comment_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "error_code",
+                            "name": "error_code",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "input": {
+                      "result": {
+                        "comment_id": "=''",
+                        "error_code": "issue_key and comment_text required",
+                        "success": "false",
+                        "written": "false"
+                      }
+                    },
+                    "keyword": "action",
+                    "name": "return_result",
+                    "number": 14,
+                    "provider": "workato_recipe_function",
+                    "title": null,
+                    "uuid": "return-no-key-014"
+                  }
+                ],
+                "comment": "An input is missing.",
+                "input": {},
+                "keyword": "else",
+                "number": 13,
+                "uuid": "input-ok-else-013"
+              }
+            ],
+            "comment": "issue_key and comment_text are required.",
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"issue_key\"]}').to_s.strip) != '' \u0026\u0026 (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"comment_text\"]}').to_s.strip) != ''",
+                  "operand": "is_true",
+                  "uuid": "input_ok-c0"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 2,
+            "uuid": "input-ok-002"
+          },
+          {
+            "as": "comment_try_catch",
+            "block": [
+              {
+                "as": "return_failed",
+                "comment": "Returns success=false with the error text.",
+                "description": null,
+                "extended_input_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "written",
+                        "name": "written",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comment_id",
+                        "name": "comment_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "extended_output_schema": [
+                  {
+                    "label": "Result",
+                    "name": "result",
+                    "properties": [
+                      {
+                        "control_type": "checkbox",
+                        "label": "success",
+                        "name": "success",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "checkbox",
+                        "label": "written",
+                        "name": "written",
+                        "parse_output": "boolean_conversion",
+                        "render_input": "boolean_conversion",
+                        "type": "boolean"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "comment_id",
+                        "name": "comment_id",
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "error_code",
+                        "name": "error_code",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "input": {
+                  "result": {
+                    "comment_id": "=''",
+                    "error_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"comment_try_catch\",\"path\":[\"message\"]}')}",
+                    "success": "false",
+                    "written": "false"
+                  }
+                },
+                "keyword": "action",
+                "name": "return_result",
+                "number": 16,
+                "provider": "workato_recipe_function",
+                "title": null,
+                "uuid": "return-failed-016"
+              }
+            ],
+            "comment": "Catches any error from the steps above.",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "keyword": "catch",
+            "number": 15,
+            "provider": null,
+            "uuid": "comment-try-catch-015"
+          }
+        ],
+        "comment": "Any failure is returned as success=false with the error text in error_code.",
+        "input": {},
+        "keyword": "try",
+        "number": 1,
+        "uuid": "try-001"
+      }
+    ],
+    "comment": "Callable function. Typed input: issue_key, comment_text, comment_id (optional: the same id edits the comment in place), author (optional). Typed output: success, written, comment_id, error_code. MOCK today: [PEP] Mock Jira issues.",
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "issue_key",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comment_text",
+            "name": "comment_text",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comment_id",
+            "name": "comment_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "author",
+            "name": "author",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"issue_key\", \"label\": \"issue_key\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"comment_text\", \"label\": \"comment_text\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"comment_id\", \"label\": \"comment_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"author\", \"label\": \"author\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]",
+      "result_schema_json": "[{\"name\": \"success\", \"label\": \"success\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"written\", \"label\": \"written\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\"}, {\"name\": \"comment_id\", \"label\": \"comment_id\", \"type\": \"string\", \"control_type\": \"text\"}, {\"name\": \"error_code\", \"label\": \"error_code\", \"type\": \"string\", \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "json_parser",
+      "provider": "json_parser",
+      "skip_validation": false
+    }
+  ],
+  "description": "Adds a comment to an issue, or edits it in place when comment_id exists (same id and text writes nothing). Without comment_id a new id is generated. MOCK branch until Jira is connected. Replaces the operation upsert_comment of the old Jira issue operations function. A replaced comment moves to the end of the list. No JavaScript.",
+  "name": "[PEP] FUNC | Jira upsert comment",
+  "private": false,
+  "version": 3
+}

@@ -1,0 +1,943 @@
+{
+  "code": {
+    "as": "jira_row",
+    "block": [
+      {
+        "as": "get_pending_view",
+        "comment": "Reads the Pending review view to find the row of an item that has left review.",
+        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Pending review view\u003c/span\u003e data table",
+        "dynamicPickListSelection": {
+          "table_id": "[PEP] Pending review view"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Records",
+            "name": "records",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Record ID",
+                "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opp_gap_key",
+                "name": "32b12015_482a_42a7_bc9e_4cabeffb1ebb",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "summary",
+                "name": "303b8f15_a70b_4938_8c9e_50d06d289c3a",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "description",
+                "name": "adc12020_2ba3_4cd7_b7d9_77c99c30c799",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitter",
+                "name": "05ef7083_7c74_49c9_af28_03ece8dd92e1",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "56e3339a_49d3_4162_bc11_f6bc77b5501b",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr_basis",
+                "name": "25b8c52f_b296_4792_b0c8_a46d75bbd6be",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "2827f606_64cf_442d_803c_7f4f0784c35c",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "severity",
+                "name": "cc50b2c3_5984_40d7_b522_9ff7723256af",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_band",
+                "name": "4360275b_4057_4131_97d1_15220eee6c40",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "agent_top_candidate",
+                "name": "b69db311_9da9_458d_8bf7_551bcca67898",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitter_pick",
+                "name": "6967308d_b468_42bc_bb2d_5cadf1351884",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_candidates",
+                "name": "eddeb778_4451_421b_b208_87a065b43e8c",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "auto",
+                "name": "7ac194d4_aa02_4ba4_91de_2d24a592a0cb",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "d2806aeb_bf83_45be_b6bc_f1b8d6a5bff7",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "created_at",
+                "name": "24073027_0d5a_47ce_8604_7029f88f5609",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "label": "Continuation token",
+            "name": "continuation_token",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "table_id": "39079"
+        },
+        "keyword": "action",
+        "name": "get_records",
+        "number": 1,
+        "provider": "workato_db_table",
+        "title": null,
+        "uuid": "get-pending-view-001"
+      },
+      {
+        "as": "plan_rows",
+        "comment": "Builds the rows from the changed row: an Opp-Gap in Pending review, or attached automatically in the last 14 days, belongs in the Pending review view; a Product Gap belongs in the search list. Jira stays authoritative.",
+        "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the read-model rows\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "label": "Input fields",
+            "name": "code_input",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "rec_json",
+                    "name": "rec_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "pv_json",
+                    "name": "pv_json",
+                    "optional": true,
+                    "parent": [
+                      "code_input",
+                      "data"
+                    ],
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Output",
+            "name": "output",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "pv_upsert",
+                "name": "pv_upsert",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_delete",
+                "name": "pv_delete",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_record_id",
+                "name": "pv_record_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_key",
+                "name": "pv_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_summary",
+                "name": "pv_summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_description",
+                "name": "pv_description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_submitter",
+                "name": "pv_submitter",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_account",
+                "name": "pv_account",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_arr",
+                "name": "pv_arr",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_gap_type",
+                "name": "pv_gap_type",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_severity",
+                "name": "pv_severity",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_band",
+                "name": "pv_band",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_top",
+                "name": "pv_top",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_pick",
+                "name": "pv_pick",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_candidates",
+                "name": "pv_candidates",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_auto",
+                "name": "pv_auto",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_status",
+                "name": "pv_status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "pv_created",
+                "name": "pv_created",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_upsert",
+                "name": "sl_upsert",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_key",
+                "name": "sl_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_summary",
+                "name": "sl_summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_ai",
+                "name": "sl_ai",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_status",
+                "name": "sl_status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_area",
+                "name": "sl_area",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "sl_count",
+                "name": "sl_count",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "code": "// Builds the read-model rows from one changed Jira row (mock table today). Jira stays authoritative; these tables are derived copies for the pages.\nconst COLS = {\"issue_key\": \"87b6bb5e_a477_47a4_8d6f_e7f066434182\", \"issue_type\": \"7f208c78_a39a_4c81_827c_1992e27d7045\", \"status\": \"b27399c5_6fed_421b_97e6_2b98302055f2\", \"parent_key\": \"9314f98a_3eae_46ef_81fb_a127c66c0baf\", \"summary\": \"20edf2f8_7c34_483c_8538_08b14c3b8656\", \"description\": \"d0d37fe1_3c01_410d_bd9d_ee43834b74ec\", \"fields\": \"cad907f3_c7a9_407f_832f_c83785806680\", \"created_at\": \"3c4651eb_6103_4351_88f4_d7d22ddf8ad0\"};\nconst PVK = '32b12015_482a_42a7_bc9e_4cabeffb1ebb';\nexports.main = ({rec_json, pv_json}) =\u003e {\n  let r = {}; try { r = JSON.parse(rec_json || '{}') || {}; } catch (e) { r = {}; }\n  const o = {}; for (const k in COLS) o[k] = r[COLS[k]]; let f = {}; try { f = JSON.parse(o.fields || '{}') || {}; } catch (e) { f = {}; }\n  const s = (x) =\u003e (x === undefined || x === null) ? '' : String(x);\n  const out = { pv_upsert: 'false', pv_delete: 'false', pv_record_id: '', pv_key: '', pv_summary: '', pv_description: '', pv_submitter: '', pv_account: '', pv_arr: '', pv_gap_type: '', pv_severity: '', pv_band: '', pv_top: '', pv_pick: '', pv_candidates: '', pv_auto: 'false', pv_status: '', pv_created: '',\n    sl_upsert: 'false', sl_key: '', sl_summary: '', sl_ai: '', sl_status: '', sl_area: '', sl_count: '' };\n  if (o.issue_type === 'Opp-Gap') {\n    const created = new Date(s(f.submitted_at) || s(o.created_at)); const recent = !isNaN(created.getTime()) \u0026\u0026 (Date.now() - created.getTime()) \u003c= 14 * 86400000;\n    const show = o.status === 'Pending review' || (o.status === 'Open' \u0026\u0026 f.auto_attached === true \u0026\u0026 recent);\n    const pv = (JSON.parse(pv_json || '[]')).map(x =\u003e ({ id: x['11fbe9a6_a16d_4d7e_86ea_afe42ec03005'], key: x[PVK] })).find(x =\u003e x.key === o.issue_key);\n    if (show) { Object.assign(out, { pv_upsert: 'true', pv_key: s(o.issue_key), pv_summary: s(o.summary), pv_description: s(o.description), pv_submitter: s(f.submitter_name) + (f.submitter_email ? ' \u003c' + f.submitter_email + '\u003e' : ''), pv_account: s(f.account_id), pv_arr: f.arr_basis === undefined || f.arr_basis === null ? '' : s(f.arr_basis),\n      pv_gap_type: s(f.gap_type), pv_severity: s(f.severity), pv_band: s(f.match_band), pv_top: s(f.agent_top_candidate), pv_pick: s(f.submitter_pick), pv_candidates: s(f.match_candidates), pv_auto: String(f.auto_attached === true), pv_status: s(o.status), pv_created: s(o.created_at) }); }\n    else if (pv) { out.pv_delete = 'true'; out.pv_record_id = s(pv.id); }\n  }\n  if (o.issue_type === 'Product Gap') {\n    Object.assign(out, { sl_upsert: 'true', sl_key: s(o.issue_key), sl_summary: s(o.summary), sl_ai: s(f.ai_summary), sl_status: s(o.status), sl_area: s(f.product_area), sl_count: f.opp_gap_count === undefined || f.opp_gap_count === null ? '0' : s(f.opp_gap_count) });\n  }\n  return out;\n};\n",
+          "code_input": {
+            "data": {
+              "pv_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"get_pending_view\",\"path\":[\"records\"]}').to_json",
+              "rec_json": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"jira_row\",\"path\":[\"record\"]}').to_json"
+            },
+            "schema": "[{\"name\": \"rec_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"rec_json\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"pv_json\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_json\", \"parent\": [\"code_input\", \"data\"]}]"
+          },
+          "code_output_schema_json": "[{\"name\": \"pv_upsert\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_upsert\"}, {\"name\": \"pv_delete\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_delete\"}, {\"name\": \"pv_record_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_record_id\"}, {\"name\": \"pv_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_key\"}, {\"name\": \"pv_summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_summary\"}, {\"name\": \"pv_description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_description\"}, {\"name\": \"pv_submitter\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_submitter\"}, {\"name\": \"pv_account\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_account\"}, {\"name\": \"pv_arr\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_arr\"}, {\"name\": \"pv_gap_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_gap_type\"}, {\"name\": \"pv_severity\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_severity\"}, {\"name\": \"pv_band\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_band\"}, {\"name\": \"pv_top\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_top\"}, {\"name\": \"pv_pick\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_pick\"}, {\"name\": \"pv_candidates\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_candidates\"}, {\"name\": \"pv_auto\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_auto\"}, {\"name\": \"pv_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_status\"}, {\"name\": \"pv_created\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"pv_created\"}, {\"name\": \"sl_upsert\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_upsert\"}, {\"name\": \"sl_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_key\"}, {\"name\": \"sl_summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_summary\"}, {\"name\": \"sl_ai\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_ai\"}, {\"name\": \"sl_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_status\"}, {\"name\": \"sl_area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_area\"}, {\"name\": \"sl_count\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"sl_count\"}]",
+          "name": "Build the read-model rows"
+        },
+        "keyword": "action",
+        "name": "invoke_custom_js_code",
+        "number": 2,
+        "provider": "js_eval",
+        "title": null,
+        "uuid": "plan-rows-002"
+      },
+      {
+        "as": "pending_changes",
+        "block": [
+          {
+            "as": "upsert_pending_row",
+            "comment": "Upserts the row by Opp-Gap key. Written only by this recipe, never by users.",
+            "description": "Upsert \u003cspan class=\"provider\"\u003erecord\u003c/span\u003e in \u003cspan class=\"provider\"\u003e[PEP] Pending review view\u003c/span\u003e",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Pending review view"
+            },
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "opp_gap_key",
+                    "name": "32b12015_482a_42a7_bc9e_4cabeffb1ebb",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "303b8f15_a70b_4938_8c9e_50d06d289c3a",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "description",
+                    "name": "adc12020_2ba3_4cd7_b7d9_77c99c30c799",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter",
+                    "name": "05ef7083_7c74_49c9_af28_03ece8dd92e1",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "account_id",
+                    "name": "56e3339a_49d3_4162_bc11_f6bc77b5501b",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "arr_basis",
+                    "name": "25b8c52f_b296_4792_b0c8_a46d75bbd6be",
+                    "optional": true,
+                    "type": "number"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "gap_type",
+                    "name": "2827f606_64cf_442d_803c_7f4f0784c35c",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "severity",
+                    "name": "cc50b2c3_5984_40d7_b522_9ff7723256af",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "match_band",
+                    "name": "4360275b_4057_4131_97d1_15220eee6c40",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "agent_top_candidate",
+                    "name": "b69db311_9da9_458d_8bf7_551bcca67898",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "submitter_pick",
+                    "name": "6967308d_b468_42bc_bb2d_5cadf1351884",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "match_candidates",
+                    "name": "eddeb778_4451_421b_b208_87a065b43e8c",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "label": "auto",
+                    "name": "7ac194d4_aa02_4ba4_91de_2d24a592a0cb",
+                    "optional": true,
+                    "parse_output": "boolean_conversion",
+                    "render_input": "boolean_conversion",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "d2806aeb_bf83_45be_b6bc_f1b8d6a5bff7",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "created_at",
+                    "name": "24073027_0d5a_47ce_8604_7029f88f5609",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "parameters": {
+                "05ef7083_7c74_49c9_af28_03ece8dd92e1": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_submitter\"]}')}",
+                "24073027_0d5a_47ce_8604_7029f88f5609": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_created\"]}')}",
+                "25b8c52f_b296_4792_b0c8_a46d75bbd6be": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_arr\"]}')).present? ? (_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_arr\"]}')).to_f : nil",
+                "2827f606_64cf_442d_803c_7f4f0784c35c": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_gap_type\"]}')}",
+                "303b8f15_a70b_4938_8c9e_50d06d289c3a": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_summary\"]}')}",
+                "32b12015_482a_42a7_bc9e_4cabeffb1ebb": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_key\"]}')}",
+                "4360275b_4057_4131_97d1_15220eee6c40": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_band\"]}')}",
+                "56e3339a_49d3_4162_bc11_f6bc77b5501b": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_account\"]}')}",
+                "6967308d_b468_42bc_bb2d_5cadf1351884": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_pick\"]}')}",
+                "7ac194d4_aa02_4ba4_91de_2d24a592a0cb": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_auto\"]}') == 'true')",
+                "adc12020_2ba3_4cd7_b7d9_77c99c30c799": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_description\"]}')}",
+                "b69db311_9da9_458d_8bf7_551bcca67898": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_top\"]}')}",
+                "cc50b2c3_5984_40d7_b522_9ff7723256af": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_severity\"]}')}",
+                "d2806aeb_bf83_45be_b6bc_f1b8d6a5bff7": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_status\"]}')}",
+                "eddeb778_4451_421b_b208_87a065b43e8c": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_candidates\"]}')}"
+              },
+              "primary_field_id": "32b12015-482a-42a7-bc9e-4cabeffb1ebb",
+              "table_id": "39079"
+            },
+            "keyword": "action",
+            "name": "upsert_record",
+            "number": 4,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "upsert-pending-row-004"
+          }
+        ],
+        "comment": "The Opp-Gap belongs in the Pending review view.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_upsert\"]}')}",
+              "operand": "equals_to",
+              "rhs": "true",
+              "uuid": "pending_changes-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 3,
+        "uuid": "pending-changes-003"
+      },
+      {
+        "as": "pending_leaves",
+        "block": [
+          {
+            "as": "delete_pending_row",
+            "comment": "Removes the row of an Opp-Gap that left Pending review.",
+            "description": "Delete a record from \u003cspan class=\"provider\"\u003e[PEP] Pending review view\u003c/span\u003e",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Pending review view"
+            },
+            "extended_input_schema": [],
+            "input": {
+              "record_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_record_id\"]}')}",
+              "table_id": "39079"
+            },
+            "keyword": "action",
+            "name": "delete_record",
+            "number": 6,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "delete-pending-row-006"
+          }
+        ],
+        "comment": "The Opp-Gap left review: remove its row.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"pv_delete\"]}')}",
+              "operand": "equals_to",
+              "rhs": "true",
+              "uuid": "pending_leaves-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 5,
+        "uuid": "pending-leaves-005"
+      },
+      {
+        "as": "gap_changes",
+        "block": [
+          {
+            "as": "upsert_search_row",
+            "comment": "Upserts the Product Gap in the search list (key, summary, AI summary, status, product area, number of Opp-Gaps; no revenue).",
+            "description": "Upsert \u003cspan class=\"provider\"\u003erecord\u003c/span\u003e in \u003cspan class=\"provider\"\u003e[PEP] Product Gap search list\u003c/span\u003e",
+            "dynamicPickListSelection": {
+              "table_id": "[PEP] Product Gap search list"
+            },
+            "extended_input_schema": [
+              {
+                "label": "Parameters",
+                "name": "parameters",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "key",
+                    "name": "216d3ba3_26bf_43f1_af5d_87c26affe169",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "summary",
+                    "name": "11f9fe5c_10f4_43c6_987a_3c82ba585f45",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "ai_summary",
+                    "name": "dc21bf87_e6f1_4af9_96f6_f14aafef955f",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "status",
+                    "name": "dd606062_2da3_44a8_8089_cd9bae223573",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "product_area",
+                    "name": "4dcc67cb_4114_489e_b1f8_068f0ef2aa3c",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "integer",
+                    "label": "opp_gap_count",
+                    "name": "50a5b9d7_53ab_4f5a_bc99_d3d9baeeff78",
+                    "optional": true,
+                    "type": "integer"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "parameters": {
+                "11f9fe5c_10f4_43c6_987a_3c82ba585f45": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_summary\"]}')}",
+                "216d3ba3_26bf_43f1_af5d_87c26affe169": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_key\"]}')}",
+                "4dcc67cb_4114_489e_b1f8_068f0ef2aa3c": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_area\"]}')}",
+                "50a5b9d7_53ab_4f5a_bc99_d3d9baeeff78": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_count\"]}')).to_i",
+                "dc21bf87_e6f1_4af9_96f6_f14aafef955f": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_ai\"]}')}",
+                "dd606062_2da3_44a8_8089_cd9bae223573": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_status\"]}')}"
+              },
+              "primary_field_id": "216d3ba3-26bf-43f1-af5d-87c26affe169",
+              "table_id": "39080"
+            },
+            "keyword": "action",
+            "name": "upsert_record",
+            "number": 8,
+            "provider": "workato_db_table",
+            "title": null,
+            "uuid": "upsert-search-row-008"
+          }
+        ],
+        "comment": "The changed row is a Product Gap.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"plan_rows\",\"path\":[\"output\",\"sl_upsert\"]}')}",
+              "operand": "equals_to",
+              "rhs": "true",
+              "uuid": "gap_changes-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 7,
+        "uuid": "gap-changes-007"
+      }
+    ],
+    "comment": "Fires on every new or changed row of the mock Jira table (real Jira: the same Jira event that feeds the recalculation). Real time, no schedule.",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Mock Jira issues"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "table_id": "39053"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "jira-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    }
+  ],
+  "description": "P3 Pilot (nodes a_refresh, f_views). Keeps the two read-model tables of the Ambassador queue page current in real time: [PEP] Pending review view (Opp-Gaps in Pending review plus those attached automatically in the last 14 days, marked auto, with the match candidates) and [PEP] Product Gap search list (every Product Gap: key, summary, AI summary, status, product area, number of Opp-Gaps; no revenue). Triggered by the change itself: every new or changed row of the mock Jira table (real Jira: the same Jira event) updates one row; an item that leaves review loses its row. The tables are derived copies, written only by this recipe, never by users; Jira stays authoritative. The nightly reconcile of all rows and the Product Gap view of the Product app (project 2) are not built yet. Built stopped: starting it makes every change of the mock table write these tables. The Product Gaps already in the mock table are not copied until a row changes.",
+  "name": "[PEP] APP | Refresh read models",
+  "private": false,
+  "version": 1
+}

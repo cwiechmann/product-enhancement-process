@@ -1,0 +1,534 @@
+{
+  "code": {
+    "as": "issue_row",
+    "block": [
+      {
+        "as": "is_product_gap",
+        "block": [
+          {
+            "as": "build_doc",
+            "comment": "Builds the one document for this Product Gap: id = issue key, body = AI summary plus structured fields, metadata = doc_type, status, decision, product_area, capability_type. Runs again whenever the AI summary or a status changes because that changes the row.",
+            "description": "Execute \u003cspan class=\"provider\"\u003eJavaScript\u003c/span\u003e code: \u003cspan class=\"provider\"\u003eBuild the document\u003c/span\u003e",
+            "extended_input_schema": [
+              {
+                "control_type": "form-schema-builder",
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": true,
+                    "label": "Schema",
+                    "name": "schema",
+                    "type": "string"
+                  },
+                  {
+                    "label": "Data",
+                    "name": "data",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "issue_key",
+                        "name": "issue_key",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "issue_type",
+                        "name": "issue_type",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "status",
+                        "name": "status",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "summary",
+                        "name": "summary",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "description",
+                        "name": "description",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "fields",
+                        "name": "fields",
+                        "optional": true,
+                        "parent": [
+                          "code_input",
+                          "data"
+                        ],
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+                  {
+                    "label": "documents",
+                    "name": "documents",
+                    "of": "object",
+                    "optional": true,
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "document_id",
+                        "name": "document_id",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "title",
+                        "name": "title",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "body",
+                        "name": "body",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "content_type",
+                        "name": "content_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "m_doc_type",
+                        "name": "m_doc_type",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "m_status",
+                        "name": "m_status",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "m_decision",
+                        "name": "m_decision",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "m_product_area",
+                        "name": "m_product_area",
+                        "optional": true,
+                        "type": "string"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "m_capability_type",
+                        "name": "m_capability_type",
+                        "optional": true,
+                        "type": "string"
+                      }
+                    ],
+                    "type": "array"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "input": {
+              "code": "// Builds one Knowledge base document per Product Gap row: id = issue key, title = summary,\n// body = AI summary plus the structured fields, metadata = doc_type, status, decision, product_area, capability_type.\nconst mk = (g) =\u003e {\n  const f = g.fields_obj || {};\n  const v = (x) =\u003e (x === undefined || x === null) ? '' : String(x);\n  const body = [\n    v(f.ai_summary),\n    'Summary: ' + v(g.summary),\n    v(g.description) ? 'Description: ' + v(g.description) : '',\n    'Product area: ' + (v(f.product_area) || 'unknown'),\n    'Capability type: ' + (v(f.capability_type) || 'unknown'),\n    'Status: ' + v(g.status),\n    v(f.decision) ? 'Decision: ' + v(f.decision) + (v(f.decision_reason) ? ' (' + v(f.decision_reason) + ')' : '') : ''\n  ].filter(Boolean).join('\\n');\n  return { document_id: v(g.issue_key), title: v(g.summary) || v(g.issue_key), body: body, content_type: 'text/plain',\n    m_doc_type: 'product_gap', m_status: v(g.status) || 'unknown', m_decision: v(f.decision) || 'none', m_product_area: v(f.product_area) || 'unknown', m_capability_type: v(f.capability_type) || 'unknown' };\n};\n\nexports.main = ({issue_key, issue_type, status, summary, description, fields}) =\u003e {\n  let f = {}; try { f = JSON.parse(fields || '{}') || {}; } catch (e) { f = {}; }\n  return { documents: [mk({ issue_key: issue_key, summary: summary, description: description, status: status, fields_obj: f })] };\n};\n",
+              "code_input": {
+                "data": {
+                  "description": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"d0d37fe1_3c01_410d_bd9d_ee43834b74ec\"]}')}",
+                  "fields": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"cad907f3_c7a9_407f_832f_c83785806680\"]}')}",
+                  "issue_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}')}",
+                  "issue_type": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"7f208c78_a39a_4c81_827c_1992e27d7045\"]}')}",
+                  "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"b27399c5_6fed_421b_97e6_2b98302055f2\"]}')}",
+                  "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"20edf2f8_7c34_483c_8538_08b14c3b8656\"]}')}"
+                },
+                "schema": "[{\"name\": \"issue_key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"issue_key\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"issue_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"issue_type\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"status\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"summary\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"description\", \"parent\": [\"code_input\", \"data\"]}, {\"name\": \"fields\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"fields\", \"parent\": [\"code_input\", \"data\"]}]"
+              },
+              "code_output_schema_json": "[{\"name\": \"documents\", \"type\": \"array\", \"of\": \"object\", \"optional\": true, \"label\": \"documents\", \"properties\": [{\"name\": \"document_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"document_id\"}, {\"name\": \"title\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"title\"}, {\"name\": \"body\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"body\"}, {\"name\": \"content_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"content_type\"}, {\"name\": \"m_doc_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"m_doc_type\"}, {\"name\": \"m_status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"m_status\"}, {\"name\": \"m_decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"m_decision\"}, {\"name\": \"m_product_area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"m_product_area\"}, {\"name\": \"m_capability_type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"m_capability_type\"}]}]",
+              "name": "Build the document"
+            },
+            "keyword": "action",
+            "name": "invoke_custom_js_code",
+            "number": 2,
+            "provider": "js_eval",
+            "title": null,
+            "uuid": "build-doc-002"
+          },
+          {
+            "as": "upsert_gap",
+            "comment": "Upserts the document by document id: a repeat updates in place and never duplicates.",
+            "description": null,
+            "dynamicPickListSelection": {
+              "documents.content_type": "Plain text",
+              "knowledge_base_id": "[PEP] Product Gaps (PEP Core)"
+            },
+            "input": {
+              "documents": {
+                "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\"]}')}",
+                "body": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"body\"]}')}",
+                "content_type": "text/plain",
+                "document_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"document_id\"]}')}",
+                "metadata": [
+                  {
+                    "key": "doc_type",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"m_doc_type\"]}')}"
+                  },
+                  {
+                    "key": "status",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"m_status\"]}')}"
+                  },
+                  {
+                    "key": "decision",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"m_decision\"]}')}"
+                  },
+                  {
+                    "key": "product_area",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"m_product_area\"]}')}"
+                  },
+                  {
+                    "key": "capability_type",
+                    "value": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"m_capability_type\"]}')}"
+                  }
+                ],
+                "title": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"js_eval\",\"line\":\"build_doc\",\"path\":[\"output\",\"documents\",{\"path_element_type\":\"current_item\"},\"title\"]}')}"
+              },
+              "knowledge_base_id": "kb-AccPJxgw-fdKtFX-CE"
+            },
+            "keyword": "action",
+            "name": "upsert_documents",
+            "number": 3,
+            "provider": "enterprise_context",
+            "title": null,
+            "toggleCfg": {
+              "documents.content_type": true,
+              "knowledge_base_id": true
+            },
+            "uuid": "upsert-gap-003"
+          },
+          {
+            "as": "log_done",
+            "comment": "Writes the document id to the job log.",
+            "description": "Log \u003cspan class=\"provider\"\u003emessage\u003c/span\u003e to \u003cspan class=\"provider\"\u003eJob report\u003c/span\u003e",
+            "input": {
+              "message": "KB change sync: upserted document #{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"87b6bb5e_a477_47a4_8d6f_e7f066434182\"]}')}"
+            },
+            "keyword": "action",
+            "name": "log_message",
+            "number": 4,
+            "provider": "logger",
+            "title": null,
+            "uuid": "log-done-004"
+          }
+        ],
+        "comment": "Only Product Gaps are indexed; Opp-Gaps are not.",
+        "input": {
+          "conditions": [
+            {
+              "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"issue_row\",\"path\":[\"record\",\"7f208c78_a39a_4c81_827c_1992e27d7045\"]}')}",
+              "operand": "equals_to",
+              "rhs": "Product Gap",
+              "uuid": "is_product_gap-c0"
+            }
+          ],
+          "operand": "and",
+          "type": "compound"
+        },
+        "keyword": "if",
+        "number": 1,
+        "uuid": "is-product-gap-001"
+      }
+    ],
+    "comment": "Fires for every new or changed row of [PEP] Mock Jira issues (a Jira webhook once real Jira is used). Opp-Gap rows are ignored in the next step.",
+    "description": "New/updated record in \u003cspan class=\"provider\"\u003e[PEP] Mock Jira issues\u003c/span\u003e",
+    "dynamicPickListSelection": {
+      "table_id": "[PEP] Mock Jira issues"
+    },
+    "extended_output_schema": [
+      {
+        "label": "Record",
+        "name": "record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Old record",
+        "name": "old_record",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "Record ID",
+            "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_key",
+            "name": "87b6bb5e_a477_47a4_8d6f_e7f066434182",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "issue_type",
+            "name": "7f208c78_a39a_4c81_827c_1992e27d7045",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "status",
+            "name": "b27399c5_6fed_421b_97e6_2b98302055f2",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "previous_status",
+            "name": "adef4054_275d_4b01_b14b_cdd6f689b12f",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "parent_key",
+            "name": "9314f98a_3eae_46ef_81fb_a127c66c0baf",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "summary",
+            "name": "20edf2f8_7c34_483c_8538_08b14c3b8656",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "description",
+            "name": "d0d37fe1_3c01_410d_bd9d_ee43834b74ec",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "fields",
+            "name": "cad907f3_c7a9_407f_832f_c83785806680",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "comments",
+            "name": "520322a8_a00a_4e89_8bd9_f112eb7ecfb1",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "date_time",
+            "label": "created_at",
+            "name": "3c4651eb_6103_4351_88f4_d7d22ddf8ad0",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          },
+          {
+            "control_type": "date_time",
+            "label": "updated_at",
+            "name": "6e03cc16_78ba_4ff4_8c35_272c0ad95039",
+            "optional": true,
+            "parse_output": "date_time_conversion",
+            "render_input": "date_time_conversion",
+            "type": "date_time"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "since": "2026-12-09T16:48:06.000+01:00",
+      "table_id": "39053"
+    },
+    "keyword": "trigger",
+    "name": "updated_records_realtime",
+    "number": 0,
+    "provider": "workato_db_table",
+    "title": null,
+    "uuid": "issue-row-000"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "js_eval",
+      "provider": "js_eval",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "enterprise_context",
+      "provider": "enterprise_context",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "logger",
+      "provider": "logger",
+      "skip_validation": false
+    }
+  ],
+  "description": "P2 Backtest (node a_kbsync, recipe 1 of 2). Starts when a row of '[PEP] Mock Jira issues' is new or changed (a Jira webhook once real Jira is used). If the row is a Product Gap it upserts its document in the Knowledge base '[PEP] Product Gaps' (document id = issue key, body = AI summary plus structured fields, metadata = doc_type, status, decision, product_area, capability_type), so create, update, transition and a rewritten AI summary all refresh the index. Opp-Gap rows are not indexed. Safe to run many times: upsert by document id. The nightly recipe '[PEP] KB reconcile' repairs anything missed. Writes only to the Knowledge base; nothing is written to Jira or Salesforce.",
+  "name": "[PEP] WF | KB sync",
+  "private": false,
+  "version": 2
+}

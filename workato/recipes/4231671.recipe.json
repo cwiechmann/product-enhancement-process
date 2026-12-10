@@ -1,0 +1,854 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "call_gap",
+        "comment": "Reads the Product Gap with the typed function Jira get Product Gap (read only).",
+        "description": "Call \u003cspan class=\"provider\"\u003e[PEP] FUNC | Jira get Product Gap\u003c/span\u003e",
+        "extended_input_schema": [
+          {
+            "label": "Parameters",
+            "name": "parameters",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "product_gap_key",
+                "name": "product_gap_key",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "label": "success",
+                "name": "success",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "found",
+                "name": "found",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "error_code",
+                "name": "error_code",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "issue_key",
+                "name": "issue_key",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "issue_type",
+                "name": "issue_type",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "status",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "previous_status",
+                "name": "previous_status",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "parent_key",
+                "name": "parent_key",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "summary",
+                "name": "summary",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "description",
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "created_at",
+                "name": "created_at",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "updated_at",
+                "name": "updated_at",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "gap_type",
+                "name": "gap_type",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "opportunity_id",
+                "name": "opportunity_id",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "account_id",
+                "name": "account_id",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "severity",
+                "name": "severity",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "arr_basis",
+                "name": "arr_basis",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "stage",
+                "name": "stage",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "stage_probability",
+                "name": "stage_probability",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "close_date",
+                "name": "close_date",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "flagship",
+                "name": "flagship",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "security_compliance_confirmed",
+                "name": "security_compliance_confirmed",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "auto_attached",
+                "name": "auto_attached",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "label": "product_area",
+                "name": "product_area",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "capability_type",
+                "name": "capability_type",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decision",
+                "name": "decision",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decision_reason",
+                "name": "decision_reason",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "ai_summary",
+                "name": "ai_summary",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitted_at",
+                "name": "submitted_at",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_band",
+                "name": "match_band",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "agent_top_candidate",
+                "name": "agent_top_candidate",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitter_pick",
+                "name": "submitter_pick",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "match_candidates",
+                "name": "match_candidates",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitter_name",
+                "name": "submitter_name",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "submitter_email",
+                "name": "submitter_email",
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "label": "severity_rule_no",
+                "name": "severity_rule_no",
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "label": "severity_justification",
+                "name": "severity_justification",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "ev_stated_requirement",
+                "name": "ev_stated_requirement",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "ev_workaround",
+                "name": "ev_workaround",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "ev_proceeds_without",
+                "name": "ev_proceeds_without",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "ev_competitor_named",
+                "name": "ev_competitor_named",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decided_by",
+                "name": "decided_by",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decided_at",
+                "name": "decided_at",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "decision_note",
+                "name": "decision_note",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "rejection_reason",
+                "name": "rejection_reason",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "rejection_text",
+                "name": "rejection_text",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "security_justification",
+                "name": "security_justification",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "security_set_by",
+                "name": "security_set_by",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "security_set_at",
+                "name": "security_set_at",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "created_from",
+                "name": "created_from",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "effort_size",
+                "name": "effort_size",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "strategic_theme_confirmed",
+                "name": "strategic_theme_confirmed",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "revenue_impact",
+                "name": "revenue_impact",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "revenue_split_pipeline",
+                "name": "revenue_split_pipeline",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "revenue_split_installed",
+                "name": "revenue_split_installed",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "revenue_split_lost",
+                "name": "revenue_split_lost",
+                "type": "number"
+              },
+              {
+                "control_type": "integer",
+                "label": "opp_gap_count",
+                "name": "opp_gap_count",
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "label": "account_count",
+                "name": "account_count",
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "label": "flagship_account_count",
+                "name": "flagship_account_count",
+                "type": "integer"
+              },
+              {
+                "control_type": "number",
+                "label": "score",
+                "name": "score",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "strategic_multiplier",
+                "name": "strategic_multiplier",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "qualification_path",
+                "name": "qualification_path",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "calc_input_hash",
+                "name": "calc_input_hash",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "calc_at",
+                "name": "calc_at",
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "calc_stale",
+                "name": "calc_stale",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "label": "mock",
+                "name": "mock",
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "flow_id": "4231514",
+          "parameters": {
+            "product_gap_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"trigger\",\"path\":[\"parameters\",\"productGapKey\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "call_recipe",
+        "number": 1,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "call-gap-001"
+      },
+      {
+        "as": "return_result",
+        "comment": "Returns the safe subset: aggregated weighted revenue only, no splits, names or ids.",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true when the Product Gap exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Summary",
+                "name": "summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Customer-neutral summary. Safe to show.",
+                "label": "Summary without customer details",
+                "name": "aiSummary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Product area",
+                "name": "productArea",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Capability type",
+                "name": "capabilityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Created at",
+                "name": "createdAt",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "hint": "Number of Opp-Gaps (opportunities) already attached. A count only, no names.",
+                "label": "Attached Opp-Gaps",
+                "name": "oppGapCount",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "hint": "How many accounts. A count only, no names.",
+                "label": "Accounts",
+                "name": "accountCount",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "number",
+                "hint": "Weighted revenue of the Product Gap as last calculated. Show it with thousands separators, never ask for it.",
+                "label": "Weighted revenue",
+                "name": "weightedRevenue",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the values (counts and weighted revenue) were last calculated.",
+                "label": "Calculated at",
+                "name": "calculatedAt",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Only for a declined or delivered gap; empty otherwise.",
+                "label": "Decision",
+                "name": "decision",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Decision reason",
+                "name": "decisionReason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the Product Gap was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Response",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "checkbox",
+                "hint": "true when the Product Gap exists",
+                "label": "Found",
+                "name": "found",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "type": "boolean"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Key",
+                "name": "key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Summary",
+                "name": "summary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Customer-neutral summary. Safe to show.",
+                "label": "Summary without customer details",
+                "name": "aiSummary",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Product area",
+                "name": "productArea",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Capability type",
+                "name": "capabilityType",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Created at",
+                "name": "createdAt",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "hint": "Number of Opp-Gaps (opportunities) already attached. A count only, no names.",
+                "label": "Attached Opp-Gaps",
+                "name": "oppGapCount",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "hint": "How many accounts. A count only, no names.",
+                "label": "Accounts",
+                "name": "accountCount",
+                "optional": true,
+                "type": "integer"
+              },
+              {
+                "control_type": "number",
+                "hint": "Weighted revenue of the Product Gap as last calculated. Show it with thousands separators, never ask for it.",
+                "label": "Weighted revenue",
+                "name": "weightedRevenue",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the values (counts and weighted revenue) were last calculated.",
+                "label": "Calculated at",
+                "name": "calculatedAt",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Only for a declined or delivered gap; empty otherwise.",
+                "label": "Decision",
+                "name": "decision",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "",
+                "label": "Decision reason",
+                "name": "decisionReason",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Say this to the person if the Product Gap was not found.",
+                "label": "Message",
+                "name": "message",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "accountCount": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"account_count\"]}') : nil)",
+            "aiSummary": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"ai_summary\"]}').to_s : '')",
+            "calculatedAt": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"calc_at\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"calc_at\"]}').to_s : nil)",
+            "capabilityType": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"capability_type\"]}').to_s : '')",
+            "createdAt": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"created_at\"]}').to_s : '')",
+            "decision": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"decision\"]}').to_s : '')",
+            "decisionReason": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"decision_reason\"]}').to_s : '')",
+            "description": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"description\"]}').to_s : '')",
+            "found": "=(_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap')",
+            "key": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_key\"]}').to_s : '')",
+            "message": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? 'Product Gap found.' : (_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s != '' ? 'The Product Gap could not be read: ' + _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s + '. Say so and go on without the details.' : 'No Product Gap with this key exists. Go on without the details.'))",
+            "oppGapCount": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"opp_gap_count\"]}') : nil)",
+            "productArea": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"product_area\"]}').to_s : '')",
+            "status": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"status\"]}').to_s : '')",
+            "summary": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"summary\"]}').to_s : '')",
+            "weightedRevenue": "=((_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"found\"]}') == true \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"error_code\"]}').to_s == '' \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"issue_type\"]}') == 'Product Gap') \u0026\u0026 _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"revenue_impact\"]}').to_s != '' ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_gap\",\"path\":[\"result\",\"revenue_impact\"]}').to_f : nil)"
+          }
+        },
+        "keyword": "action",
+        "name": "workflow_return_result",
+        "number": 2,
+        "provider": "workato_skill",
+        "title": null,
+        "uuid": "return-result-002"
+      }
+    ],
+    "comment": "Skill of the Submission Genie: the Genie fills productGapKey with a candidate key.",
+    "description": "Start \u003cspan class=\"provider\"\u003eGet Product Gap details\u003c/span\u003e",
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "The key of a candidate returned by Search matching Product Gaps.",
+            "label": "Product Gap key",
+            "name": "productGapKey",
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      },
+      {
+        "label": "Context",
+        "name": "context",
+        "properties": [
+          {
+            "control_type": "text",
+            "label": "user_email",
+            "name": "user_email",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_name",
+            "name": "user_name",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "user_id",
+            "name": "user_id",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "label": "genie_id",
+            "name": "genie_id",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "description": "SUMMARY\nShows more details about one Product Gap (a candidate returned by Search matching Product Gaps): summary, description, a customer-neutral AI summary, status, product area, capability type, when it was created, how many Opp-Gaps (opportunities) and accounts are attached, the weighted revenue as last calculated and when, and the decision if it was declined or delivered. Read only. It returns the aggregated weighted revenue only: never revenue splits, ARR per opportunity, scores, customer names, ids, or who submitted anything.\n\nWHEN TO USE\n- The person wants to know more about a candidate Product Gap.\n- The person must choose between several candidates (3 to 4) and needs more than the matching text.\n- The person doubts a strong (HIGH) match and wants to check it.\n\nWHEN NOT TO USE\n- To change anything: it only reads.\n- Never reveal customer names; this skill does not return them. The weighted revenue shown is aggregated only.\n- For an opportunity: use Find opportunities.",
+      "parameters_schema_json": "[{\"name\": \"productGapKey\", \"label\": \"Product Gap key\", \"type\": \"string\", \"control_type\": \"text\", \"hint\": \"The key of a candidate returned by Search matching Product Gaps.\"}]",
+      "requires_user_confirmation": "false",
+      "result_schema_json": "[{\"name\": \"found\", \"label\": \"Found\", \"type\": \"boolean\", \"optional\": true, \"control_type\": \"checkbox\", \"render_input\": \"boolean_conversion\", \"parse_output\": \"boolean_conversion\", \"hint\": \"true when the Product Gap exists\"}, {\"name\": \"key\", \"label\": \"Key\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"summary\", \"label\": \"Summary\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"description\", \"label\": \"Description\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"aiSummary\", \"label\": \"Summary without customer details\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Customer-neutral summary. Safe to show.\"}, {\"name\": \"status\", \"label\": \"Status\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"productArea\", \"label\": \"Product area\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"capabilityType\", \"label\": \"Capability type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"createdAt\", \"label\": \"Created at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"oppGapCount\", \"label\": \"Attached Opp-Gaps\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\", \"hint\": \"Number of Opp-Gaps (opportunities) already attached. A count only, no names.\"}, {\"name\": \"accountCount\", \"label\": \"Accounts\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\", \"hint\": \"How many accounts. A count only, no names.\"}, {\"name\": \"weightedRevenue\", \"label\": \"Weighted revenue\", \"type\": \"number\", \"optional\": true, \"control_type\": \"number\", \"hint\": \"Weighted revenue of the Product Gap as last calculated. Show it with thousands separators, never ask for it.\"}, {\"name\": \"calculatedAt\", \"label\": \"Calculated at\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"When the values (counts and weighted revenue) were last calculated.\"}, {\"name\": \"decision\", \"label\": \"Decision\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Only for a declined or delivered gap; empty otherwise.\"}, {\"name\": \"decisionReason\", \"label\": \"Decision reason\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"message\", \"label\": \"Message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"Say this to the person if the Product Gap was not found.\"}]"
+    },
+    "keyword": "trigger",
+    "name": "start_workflow",
+    "number": 0,
+    "provider": "workato_skill",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_skill",
+      "provider": "workato_skill",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    }
+  ],
+  "description": "SUMMARY\nShows more details about one Product Gap (a candidate returned by Search matching Product Gaps): summary, description, a customer-neutral AI summary, status, product area, capability type, when it was created, how many Opp-Gaps (opportunities) and accounts are attached, the weighted revenue as last calculated and when, and the decision if it was declined or delivered. Read only. It returns the aggregated weighted revenue only: never revenue splits, ARR per opportunity, scores, customer names, ids, or who submitted anything.\n\nWHEN TO USE\n- The person wants to know more about a candidate Product Gap.\n- The person must choose between several candidates (3 to 4) and needs more than the matching text.\n- The person doubts a strong (HIGH) match and wants to check it.\n\nWHEN NOT TO USE\n- To change anything: it only reads.\n- Never reveal customer names; this skill does not return them. The weighted revenue shown is aggregated only.\n- For an opportunity: use Find opportunities.",
+  "name": "Get Product Gap details",
+  "private": false,
+  "version": 2
+}
