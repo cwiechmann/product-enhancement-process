@@ -1,15 +1,18 @@
 ## 3. Data model
 
-Field names are PROPOSED. Types are Jira-agnostic. "Set by" shows who may write the field.
+Field names are PROPOSED. Both record types live in Workato data tables (system of record) and are synced to Jira, with a sync back (section 2). "Set by" shows who may write the field.
+
+**Identity:** every row is identified by its data table **Record ID**. Links between records (parent Product Gap, candidates, picks) store Record IDs. `jira_key` is a separate field, empty until the record is synced to Jira. A new Opp-Gap has no `jira_key` until it is approved or auto-attached.
 
 ### 3.1 Opp-Gap
 
 | Field | Type | Source / set by |
 |---|---|---|
-| key | Jira key | Jira |
+| record_id | data table Record ID | data table |
+| jira_key | Jira key | sync, once the Opp-Gap is attached |
 | summary | text | submitter, agent-assisted |
 | description | text | submitter, original wording never overwritten |
-| parent_product_gap | link or parent | workflow, when attached |
+| parent_product_gap | Product Gap Record ID | workflow, when attached |
 | opportunity_id | Salesforce ID | submitter selects, workflow validates |
 | account_id | Salesforce ID | derived from the opportunity |
 | arr_basis | number | Salesforce sync (see 14.2 for the ARR field) |
@@ -24,7 +27,7 @@ Field names are PROPOSED. Types are Jira-agnostic. "Set by" shows who may write 
 | flagship | boolean | derived from the Salesforce account at calculation time |
 | counted_amount | number | workflow (see section 5) |
 | match_band | enum HIGH, MEDIUM, LOW | agent |
-| agent_top_candidate, submitter_pick | Product Gap keys | agent, submitter |
+| agent_top_candidate, submitter_pick | Product Gap Record IDs | agent, submitter |
 | status | see 3.3 | workflow |
 | rejection_reason | enum + text | ambassador |
 
@@ -32,7 +35,8 @@ Field names are PROPOSED. Types are Jira-agnostic. "Set by" shows who may write 
 
 | Field | Type | Source / set by |
 |---|---|---|
-| key | Jira key | Jira |
+| record_id | data table Record ID | data table |
+| jira_key | Jira key | sync |
 | summary | text | agent proposes, ambassador or Product may edit |
 | ai_summary | text | agent, versioned, derived from child Opp-Gaps, customer-neutral |
 | product_notes | text | humans only, never overwritten by the agent |

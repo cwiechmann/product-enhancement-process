@@ -16,7 +16,7 @@ Section numbers are kept across files, so references such as "section 5" or "14.
 | Task | Read |
 |---|---|
 | What the process is, which systems do what | `docs/01-overview-and-systems.md` (sections 1-2) |
-| Jira fields, statuses, transitions, severity | `docs/02-data-model.md` (section 3) |
+| Data model (data table fields, Jira sync), statuses, transitions, severity | `docs/02-data-model.md` (section 3) |
 | Submit, match, ambassador decision, recalculation, release | `docs/03-flows.md` (section 4) |
 | Score, revenue rollup, test case, configuration parameters | `docs/04-scoring-and-config.md` (sections 5, 8) |
 | Matching and confidence bands | `docs/05-matching.md` (section 6) |
