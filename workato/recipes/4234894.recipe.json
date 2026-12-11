@@ -1,0 +1,650 @@
+{
+  "code": {
+    "as": "trigger",
+    "block": [
+      {
+        "as": "f96f9443",
+        "description": "Search records in \u003cspan class=\"provider\"\u003e[PEP] Product Gaps\u003c/span\u003e data table",
+        "dynamicPickListSelection": {
+          "filters.0.field_id": "Record ID",
+          "table_id": "[PEP] Product Gaps"
+        },
+        "extended_input_schema": [
+          {
+            "control_type": "text",
+            "default": "number",
+            "label": "$internal_value_4bb396ad-8f25-43c4-83f9-d7c661ca9de7",
+            "name": "4bb396ad-8f25-43c4-83f9-d7c661ca9de7",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "number",
+            "label": "$internal_value_76c56165-f208-4ba9-a456-4cb839e88394",
+            "name": "76c56165-f208-4ba9-a456-4cb839e88394",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_b2b23b01-cc8a-4e6c-829b-f78eab31b99d",
+            "name": "b2b23b01-cc8a-4e6c-829b-f78eab31b99d",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_fbbff3ce-2593-45ce-8bf2-45cc9189bf17",
+            "name": "fbbff3ce-2593-45ce-8bf2-45cc9189bf17",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_b4267637-e078-4b5f-9a63-51b3535d6269",
+            "name": "b4267637-e078-4b5f-9a63-51b3535d6269",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_2edc1192-1bf5-412e-9026-2b41801fbb08",
+            "name": "2edc1192-1bf5-412e-9026-2b41801fbb08",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_031cee75-5b7b-4a06-8f2d-3508aa3d9336",
+            "name": "031cee75-5b7b-4a06-8f2d-3508aa3d9336",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_895a42b7-ecaf-4e49-9413-024c01daf63d",
+            "name": "895a42b7-ecaf-4e49-9413-024c01daf63d",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_92a9c569-3fa4-4021-abe5-b967ffeb6fad",
+            "name": "92a9c569-3fa4-4021-abe5-b967ffeb6fad",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_769e2c11-d839-41bd-af8b-e85d0a8fa95e",
+            "name": "769e2c11-d839-41bd-af8b-e85d0a8fa95e",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_5b46ac70-b043-4996-9777-f618e0cd5ff1",
+            "name": "5b46ac70-b043-4996-9777-f618e0cd5ff1",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "string",
+            "label": "$internal_value_d13e66d5-5a17-4c7d-bcb6-8602228cc37f",
+            "name": "d13e66d5-5a17-4c7d-bcb6-8602228cc37f",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "id",
+            "label": "$internal_value_11fbe9a6-a16d-4d7e-86ea-afe42ec03005",
+            "name": "11fbe9a6-a16d-4d7e-86ea-afe42ec03005",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "date_time",
+            "label": "$internal_value_a5612739-5401-4ae7-bd07-782c1a6fb2d1",
+            "name": "a5612739-5401-4ae7-bd07-782c1a6fb2d1",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "default": "date_time",
+            "label": "$internal_value_61aae604-a95e-4519-9091-bb0bf754a67f",
+            "name": "61aae604-a95e-4519-9091-bb0bf754a67f",
+            "ngIf": "false",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Records",
+            "name": "records",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Record ID",
+                "name": "11fbe9a6_a16d_4d7e_86ea_afe42ec03005",
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "label": "score",
+                "name": "4bb396ad_8f25_43c4_83f9_d7c661ca9de7",
+                "parse_output": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "label": "revenue_impact",
+                "name": "76c56165_f208_4ba9_a456_4cb839e88394",
+                "parse_output": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "text",
+                "label": "effort_size",
+                "name": "b2b23b01_cc8a_4e6c_829b_f78eab31b99d",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "strategic_theme",
+                "name": "fbbff3ce_2593_45ce_8bf2_45cc9189bf17",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "product_area",
+                "name": "b4267637_e078_4b5f_9a63_51b3535d6269",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "jira_key",
+                "name": "2edc1192_1bf5_412e_9026_2b41801fbb08",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "status",
+                "name": "031cee75_5b7b_4a06_8f2d_3508aa3d9336",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "previous_status",
+                "name": "895a42b7_ecaf_4e49_9413_024c01daf63d",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "summary",
+                "name": "92a9c569_3fa4_4021_abe5_b967ffeb6fad",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "description",
+                "name": "769e2c11_d839_41bd_af8b_e85d0a8fa95e",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "fields",
+                "name": "5b46ac70_b043_4996_9777_f618e0cd5ff1",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "label": "comments",
+                "name": "d13e66d5_5a17_4c7d_bcb6_8602228cc37f",
+                "type": "string"
+              },
+              {
+                "control_type": "date_time",
+                "label": "Created at",
+                "name": "a5612739_5401_4ae7_bd07_782c1a6fb2d1",
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              },
+              {
+                "control_type": "date_time",
+                "label": "Updated at",
+                "name": "61aae604_a95e_4519_9091_bb0bf754a67f",
+                "parse_output": "date_time_conversion",
+                "render_input": "date_time_conversion",
+                "type": "date_time"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "control_type": "text",
+            "label": "Next Page Token",
+            "name": "continuation_token",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "031cee75-5b7b-4a06-8f2d-3508aa3d9336": "string",
+          "11fbe9a6-a16d-4d7e-86ea-afe42ec03005": "id",
+          "2edc1192-1bf5-412e-9026-2b41801fbb08": "string",
+          "4bb396ad-8f25-43c4-83f9-d7c661ca9de7": "number",
+          "5b46ac70-b043-4996-9777-f618e0cd5ff1": "string",
+          "61aae604-a95e-4519-9091-bb0bf754a67f": "date_time",
+          "769e2c11-d839-41bd-af8b-e85d0a8fa95e": "string",
+          "76c56165-f208-4ba9-a456-4cb839e88394": "number",
+          "895a42b7-ecaf-4e49-9413-024c01daf63d": "string",
+          "92a9c569-3fa4-4021-abe5-b967ffeb6fad": "string",
+          "a5612739-5401-4ae7-bd07-782c1a6fb2d1": "date_time",
+          "b2b23b01-cc8a-4e6c-829b-f78eab31b99d": "string",
+          "b4267637-e078-4b5f-9a63-51b3535d6269": "string",
+          "d13e66d5-5a17-4c7d-bcb6-8602228cc37f": "string",
+          "fbbff3ce-2593-45ce-8bf2-45cc9189bf17": "string",
+          "filters": [
+            {
+              "field_id": "11fbe9a6-a16d-4d7e-86ea-afe42ec03005",
+              "op_id": "eq",
+              "value_default": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"trigger\",\"path\":[\"parameters\",\"product_gap_record_id\"]}')}"
+            }
+          ],
+          "limit": "100",
+          "order_direction": "asc",
+          "table_id": "39306"
+        },
+        "keyword": "action",
+        "name": "get_records",
+        "number": 1,
+        "provider": "workato_db_table",
+        "title": null,
+        "uuid": "e6a66cf7-70f6-46c9-a6c6-0b9bc39ec84b"
+      },
+      {
+        "as": "return_stub",
+        "description": null,
+        "extended_input_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "Record ID of the row in [PEP] Product Gaps (table 39306). Same value as the input product_gap_record_id.",
+                "label": "Record ID",
+                "name": "record_id",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Key of the linked Jira issue, for example PG-12. Empty when the Product Gap has no Jira issue yet.",
+                "label": "Jira key",
+                "name": "jira_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Current status of the Product Gap, for example Watchlist.",
+                "label": "Status",
+                "name": "status",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Status before the last change. Empty if the status never changed.",
+                "label": "Previous status",
+                "name": "previous_status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "One-line title of the Product Gap.",
+                "label": "Summary",
+                "name": "summary",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Full description of the Product Gap.",
+                "label": "Description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the row was created (system column Created at), as text.",
+                "label": "Created at",
+                "name": "created_at",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the row was last changed (system column Updated at), as text.",
+                "label": "Updated at",
+                "name": "updated_at",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product area the gap belongs to.",
+                "label": "Product area",
+                "name": "product_area",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Estimated effort: S, M, L or XL.",
+                "label": "Effort size",
+                "name": "effort_size",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Name of the strategic theme, or empty. Used for the strategic multiplier in the score.",
+                "label": "Strategic theme",
+                "name": "strategic_theme",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "Calculated score of the Product Gap. Empty until the first calculation.",
+                "label": "Score",
+                "name": "score",
+                "optional": true,
+                "parse_output": "float_conversion",
+                "render_input": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "hint": "Weighted revenue impact in USD. Empty until the first calculation.",
+                "label": "Revenue impact",
+                "name": "revenue_impact",
+                "optional": true,
+                "parse_output": "float_conversion",
+                "render_input": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "checkbox",
+                "hint": "True if the gap is confirmed as a security or compliance requirement. Empty until someone confirms it.",
+                "label": "Security or compliance confirmed",
+                "name": "security_compliance_confirmed",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "True if the gap is confirmed as a security or compliance requirement. Empty until someone confirms it.",
+                  "label": "Security or compliance confirmed",
+                  "name": "security_compliance_confirmed",
+                  "optional": true,
+                  "parse_output": "boolean_conversion",
+                  "render_input": "boolean_conversion",
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "hint": "Record ID of the row in [PEP] Product Gaps (table 39306). Same value as the input product_gap_record_id.",
+                "label": "Record ID",
+                "name": "record_id",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Key of the linked Jira issue, for example PG-12. Empty when the Product Gap has no Jira issue yet.",
+                "label": "Jira key",
+                "name": "jira_key",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Current status of the Product Gap, for example Watchlist.",
+                "label": "Status",
+                "name": "status",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Status before the last change. Empty if the status never changed.",
+                "label": "Previous status",
+                "name": "previous_status",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "One-line title of the Product Gap.",
+                "label": "Summary",
+                "name": "summary",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Full description of the Product Gap.",
+                "label": "Description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the row was created (system column Created at), as text.",
+                "label": "Created at",
+                "name": "created_at",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "When the row was last changed (system column Updated at), as text.",
+                "label": "Updated at",
+                "name": "updated_at",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Product area the gap belongs to.",
+                "label": "Product area",
+                "name": "product_area",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Estimated effort: S, M, L or XL.",
+                "label": "Effort size",
+                "name": "effort_size",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "hint": "Name of the strategic theme, or empty. Used for the strategic multiplier in the score.",
+                "label": "Strategic theme",
+                "name": "strategic_theme",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "number",
+                "hint": "Calculated score of the Product Gap. Empty until the first calculation.",
+                "label": "Score",
+                "name": "score",
+                "optional": true,
+                "parse_output": "float_conversion",
+                "render_input": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "number",
+                "hint": "Weighted revenue impact in USD. Empty until the first calculation.",
+                "label": "Revenue impact",
+                "name": "revenue_impact",
+                "optional": true,
+                "parse_output": "float_conversion",
+                "render_input": "float_conversion",
+                "type": "number"
+              },
+              {
+                "control_type": "checkbox",
+                "hint": "True if the gap is confirmed as a security or compliance requirement. Empty until someone confirms it.",
+                "label": "Security or compliance confirmed",
+                "name": "security_compliance_confirmed",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "True if the gap is confirmed as a security or compliance requirement. Empty until someone confirms it.",
+                  "label": "Security or compliance confirmed",
+                  "name": "security_compliance_confirmed",
+                  "optional": true,
+                  "parse_output": "boolean_conversion",
+                  "render_input": "boolean_conversion",
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "created_at": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"a5612739_5401_4ae7_bd07_782c1a6fb2d1\"]}')}",
+            "effort_size": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"b2b23b01_cc8a_4e6c_829b_f78eab31b99d\"]}')}",
+            "jira_key": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"2edc1192_1bf5_412e_9026_2b41801fbb08\"]}')}",
+            "previous_status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"895a42b7_ecaf_4e49_9413_024c01daf63d\"]}')}",
+            "product_area": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"b4267637_e078_4b5f_9a63_51b3535d6269\"]}')}",
+            "record_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"11fbe9a6_a16d_4d7e_86ea_afe42ec03005\"]}')}",
+            "revenue_impact": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"76c56165_f208_4ba9_a456_4cb839e88394\"]}')}",
+            "score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"4bb396ad_8f25_43c4_83f9_d7c661ca9de7\"]}')}",
+            "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"031cee75_5b7b_4a06_8f2d_3508aa3d9336\"]}')}",
+            "strategic_theme": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"fbbff3ce_2593_45ce_8bf2_45cc9189bf17\"]}')}",
+            "summary": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"92a9c569_3fa4_4021_abe5_b967ffeb6fad\"]}')}",
+            "updated_at": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_db_table\",\"line\":\"f96f9443\",\"path\":[\"records\",{\"path_element_type\":\"current_item\"},\"61aae604_a95e_4519_9091_bb0bf754a67f\"]}')}"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "title": null,
+        "uuid": "return-stub-005"
+      }
+    ],
+    "description": null,
+    "extended_output_schema": [
+      {
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "hint": "Record ID of the row in the data table [PEP] Product Gaps",
+            "label": "Product gap record ID",
+            "name": "product_gap_record_id",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\":\"product_gap_record_id\",\"type\":\"string\",\"optional\":false,\"hint\":\"Record ID of the row in the data table [PEP] Product Gaps\",\"control_type\":\"text\",\"label\":\"Product gap record ID\"}]",
+      "result_schema_json": "[{\"name\": \"record_id\", \"label\": \"Record ID\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"Record ID of the row in [PEP] Product Gaps (table 39306). Same value as the input product_gap_record_id.\"}, {\"name\": \"jira_key\", \"label\": \"Jira key\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": true, \"hint\": \"Key of the linked Jira issue, for example PG-12. Empty when the Product Gap has no Jira issue yet.\"}, {\"name\": \"status\", \"label\": \"Status\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"Current status of the Product Gap, for example Watchlist.\"}, {\"name\": \"previous_status\", \"label\": \"Previous status\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": true, \"hint\": \"Status before the last change. Empty if the status never changed.\"}, {\"name\": \"summary\", \"label\": \"Summary\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"One-line title of the Product Gap.\"}, {\"name\": \"description\", \"label\": \"Description\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": true, \"hint\": \"Full description of the Product Gap.\"}, {\"name\": \"created_at\", \"label\": \"Created at\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"When the row was created (system column Created at), as text.\"}, {\"name\": \"updated_at\", \"label\": \"Updated at\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"When the row was last changed (system column Updated at), as text.\"}, {\"name\": \"product_area\", \"label\": \"Product area\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"Product area the gap belongs to.\"}, {\"name\": \"effort_size\", \"label\": \"Effort size\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": false, \"hint\": \"Estimated effort: S, M, L or XL.\"}, {\"name\": \"strategic_theme\", \"label\": \"Strategic theme\", \"type\": \"string\", \"control_type\": \"text\", \"optional\": true, \"hint\": \"Name of the strategic theme, or empty. Used for the strategic multiplier in the score.\"}, {\"name\": \"score\", \"label\": \"Score\", \"type\": \"number\", \"control_type\": \"number\", \"optional\": true, \"hint\": \"Calculated score of the Product Gap. Empty until the first calculation.\", \"parse_output\": \"float_conversion\", \"render_input\": \"float_conversion\"}, {\"name\": \"revenue_impact\", \"label\": \"Revenue impact\", \"type\": \"number\", \"control_type\": \"number\", \"optional\": true, \"hint\": \"Weighted revenue impact in USD. Empty until the first calculation.\", \"parse_output\": \"float_conversion\", \"render_input\": \"float_conversion\"}, {\"name\": \"security_compliance_confirmed\", \"label\": \"Security or compliance confirmed\", \"type\": \"boolean\", \"control_type\": \"checkbox\", \"optional\": true, \"hint\": \"True if the gap is confirmed as a security or compliance requirement. Empty until someone confirms it.\", \"parse_output\": \"boolean_conversion\", \"render_input\": \"boolean_conversion\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "title": null,
+    "uuid": "trigger-001"
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_recipe_function",
+      "provider": "workato_recipe_function",
+      "skip_validation": false
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "name": "workato_db_table",
+      "provider": "workato_db_table",
+      "skip_validation": false
+    }
+  ],
+  "description": "**Returns one Product Gap** from the table `[PEP] Product Gaps` by its Record ID. It only reads: it never changes the Product Gap or Jira.\n\n**Called by**\n- the recalculation worker\n- the skill *Get Product Gap details*",
+  "name": "[PEP] FUNC | Get Product Gap",
+  "private": false,
+  "version": 10
+}

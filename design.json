@@ -1930,7 +1930,7 @@
           "action_label": "Execute (recipe function)"
         },
         "inputs": [
-          "product_gap_id"
+          "product_gap_record_id"
         ],
         "outputs": [
           "gap (typed fields)",
@@ -2007,7 +2007,7 @@
           "action_label": "Execute (recipe function)"
         },
         "inputs": [
-          "product_gap_id",
+          "product_gap_record_id",
           "status filter (optional)"
         ],
         "outputs": [
@@ -2400,7 +2400,7 @@
         },
         "inputs": [
           "opp_gap_key",
-          "product_gap_id",
+          "product_gap_record_id",
           "link_type"
         ],
         "outputs": [
@@ -8276,21 +8276,13 @@
           {
             "name": "comments",
             "type": "string"
-          },
-          {
-            "name": "created_at",
-            "type": "date_time"
-          },
-          {
-            "name": "updated_at",
-            "type": "date_time"
           }
         ],
         "implements": [
           "f_jira_mock"
         ],
         "phase": 1,
-        "note": "System of record for Opp-Gaps. The row's Record ID is the permanent id. Synced to Jira once attached. Reshaped from [PEP] Mock Jira issues (id 39053), see the open question.",
+        "note": "System of record for Opp-Gaps. The row's Record ID is the permanent id. Synced to Jira once attached. Reshaped from [PEP] Mock Jira issues (id 39053), see the open question. The system columns Created at and Updated at are used; there are no own created_at or updated_at columns.",
         "folder": "Engine/Data"
       },
       {
@@ -8345,21 +8337,13 @@
           {
             "name": "comments",
             "type": "string"
-          },
-          {
-            "name": "created_at",
-            "type": "date_time"
-          },
-          {
-            "name": "updated_at",
-            "type": "date_time"
           }
         ],
         "implements": [
           "f_jira_mock"
         ],
         "phase": 1,
-        "note": "System of record for Product Gaps. The row's Record ID is the permanent id. Synced to Jira from creation. Calculated values live here.",
+        "note": "System of record for Product Gaps. The row's Record ID is the permanent id. Synced to Jira from creation. Calculated values live here. The system columns Created at and Updated at are used; there are no own created_at or updated_at columns.",
         "folder": "Engine/Data"
       },
       {
@@ -9258,5 +9242,6 @@
   "changes_v80": "Change (user): the mock Jira issues table gets typed columns, but only for the fields that are really needed (filtered, sorted or returned in lists), not for every field. The other logical fields stay in the text column fields, which only the Jira functions read. This lets the typed Jira functions return lists of objects without JavaScript. The P1 step text of the mock table changed, so P1 needs a new approval. P2 to P4 unchanged. Workato: nothing until the approval; the developer adds the columns and migrates the five mock rows after a backup.",
   "changes_v81": "Change (user): the Ambassador decision is now a Workflow App request and task flow instead of a hand-built queue page with four button recipes. The Jira Opp-Gap is created first and the submitter is told its key at once; then the new recipe 'WF | Ambassador request' (started by the event 'Opp-Gap created', with a check that no second request exists) creates one request per Opp-Gap. MEDIUM and LOW get a task for the Ambassador group and the job waits (months are fine); HIGH is created directly in the final stage Auto-attached with no task. The request lives in the app's own table: the existing table 'Pending review view' is reshaped into '[PEP] Ambassador requests' (decision columns added, Jira link added, stage on the request) and it is no longer filled from Jira. Stages: Auto-attached, Awaiting decision, Detached, Attached, New Product Gap created, Rejected, Needs attention. FUNC | Apply ambassador decision stays and now also writes who decided and why on the Jira Opp-Gap. Detach stays a button on the request page ('APP | Detach Opp-Gap', the only button recipe left): it detaches, moves the request Detached then Awaiting decision and assigns a new task. Gone: the Pending review mirror, the 14-day auto-attach listing, the four button recipes and the hand-built queue page spec (replaced by the task page spec, a human step). The Refresh recipe shrinks to the Product Gap tables; a new nightly check compares requests and Jira and applies the retention rule. Product side unchanged. Changed nodes (P3 only): s_band, s_confirm, s_create, a_notify, a_gate, a_apply, a_page, f_views, a_refresh, h_convert; removed a_btn; new a_request, a_reqtable, a_detach, a_check. P1, P2 and P4 node text unchanged, so only P3 needs a new approval. Workato: nothing built. REVISION a (user, strong): the skill 'Submit Opp-Gap' itself creates the request right after the Jira Opp-Gap (stage Auto-attached for HIGH, Awaiting decision for MEDIUM and LOW) and returns typed facts for the Genie (key, request id, stage, whether it was attached and to which Product Gap, whether an ambassador will review it, a next-step sentence); the Genie text tells the submitter the ticket, that a request exists, its stage and what happens next. The recipe 'WF | Ambassador task' (blueprint key rcp:amb_request kept) no longer creates requests: it starts from the Workflow apps trigger 'New request', acts only for stage Awaiting decision, checks no second task is assigned, assigns the task, waits and finishes the request. HIGH requests need no recipe. The nightly check creates the missing request for hand-made Opp-Gaps or a failed creation. If creation fails, the skill still tells the submitter the ticket id and that the request will follow. Open question: whether the skill (agents/ folder) may create a request in the app project 2407468 and where the skill folder must live if not. Changed in this revision: s_create, s_confirm, s_genie, a_request, a_reqtable, a_check, a_detach; edges changed on P3 nodes only. REVISION b (user): the helper function 'Finish ambassador request' is removed; 'WF | Ambassador task' does it all itself: assign the task, pause, read the row, call Apply ambassador decision with typed inputs, move the stage (Attached, New Product Gap created, Rejected, Needs attention). Detach: option (a, preferred) the Ambassador task recipe uses a trigger that fires when a request enters a stage, so Detach only moves the stage to Detached and then Awaiting decision; option (b, fallback) the Detach recipe holds the same assign, pause and apply steps itself; to be checked in the Workato UI (UNVERIFIED). The nightly check is removed completely, so failed request creation, hand-made Opp-Gaps and duplicates are not repaired; when the skill cannot create the request it tells the submitter to tell an ambassador. No deletion recipe exists for finished requests; the retention rule stays an open question. The user answered that a skill can create a request in another project, so the skill and the Genie stay in agents/. Changed: s_create, s_genie, a_apply, a_request, a_detach, a_reqtable; removed a_check; edges of a_check removed, a_detach to a_request added. P1, P2 and P4 unchanged. REVISION c (user, after reading the Workflow App docs): the skill creates the request directly in its stage and has no failure path any more (request_created is gone). 'WF | Ambassador task' is as simple as the docs pattern: trigger 'New request' with the condition stage = Awaiting decision, Assign task to users (stage Awaiting decision, Ambassador group), pause, branch on the Task status (Expired goes to Needs attention), call Apply ambassador decision with the typed inputs from the request row, move the stage; no marker column, no idempotency step, no stage-entry trigger. The request history does record stage changes (docs). Detach is its own thin recipe started by the button (Run recipe, 60 seconds, cannot wait): it applies the detach and moves the request to Detached, independent of the Ambassador task recipe. Who assigns the new task after a detach is an open question (v81q8) with options (a) a separate long-running recipe started by a request-updated trigger, recommended, UNVERIFIED trigger, (b) the ambassador decides again on the same request, probably not possible. Changed: s_create, s_genie, a_gate, a_request, a_detach, a_reqtable; edge a_detach to a_request removed. REVISION d (user, from real example recipes 1367194, 1582696, 1367342, 1582954): 'WF | Ambassador task' follows the example pattern exactly (trigger New request, Assign task to users with the Ambassador group and the stage id of Awaiting decision, branch on the task result, Apply decision, Change workflow stage); a group as assignee is confirmed, so that mark is gone; stages are referenced by id and are created in the app first (new human step). If the trigger has no stage condition, the first step ends the recipe for other stages. The skill sets the stage when creating the request if the form allows, otherwise moves it with Change workflow stage right after. Detach is a page-called recipe with typed parameters and a typed result. Question v81q8 gets a third option (c): the detach recipe itself assigns the task and waits, as the stopped example 1582954 does (unproven). Changed: s_create, a_gate, a_request, a_detach, a_page; blueprint rcp:amb_request, app:detach_opp_gap, skl:submit. REVISION e (user, after the first Genie test): the person is never asked for an opportunity id. New under P3 only: function 'FUNC | Find opportunities' (node s_findopp_fn, blueprint fn:sf_find_opps) and skill 'Find opportunities' (node s_find, blueprint skl:find_opps); the Genie asks for the opportunity by (part of) its name; the skill 'Get opportunity details' takes the id of the chosen opportunity. Changed: s_genie, s_opp; edges s_genie to s_find, s_find to s_findopp_fn, s_find to s_opp. Built and tested (function 4231624, skill 4231642); the skill and the Genie conversation are not tested yet. REVISION f (user): the Knowledge base score is relative (best hit always 1.0), so a new P3 step 'AI | Judge the match' (AI by Workato, Categorize text: MATCH / POSSIBLE / NONE) decides the band; P2 Match Product Gaps stays unchanged. REVISION g (user): Find opportunities and Get opportunity details return the opportunity summary facts incl. an account object; new skill Get Product Gap details; Genie steps 1b and 5; opportunityId required in Submit. REVISION h (user): Genie step 7 explains the next steps by status, with timelines. REVISION i (user): a NONE answer of the AI step returns no candidates at all; the Genie says nothing was found. Revision j (user): cut-offs, metadata filters and the fallback search removed from Match Product Gaps: one unfiltered search, then the AI judgement; inputs summary, description, gap_type, exclude_keys; the two cut-off rows deleted from the configuration table. P1/P2 text unchanged. Revision k (user): the AI judgement now covers ALL search hits in one Analyze text call and returns a ranking with a band and a reason per Product Gap (HIGH, MEDIUM, LOW, NONE); no top-level band, no JavaScript; the skill message and the Genie instructions read the overall result from the first candidate. Only the P3 node s_judge text changed.",
   "build_mode": "skeleton",
-  "changes_v82": "Change (user decision): the two data tables (Opp-Gaps, Product Gaps) are the system of record; Jira is a synced copy with a sync back for both types. A new Opp-Gap lives only in its table until it is approved or auto-attached; then required fields are synced to Jira. A Product Gap is synced from creation. The data table Record ID is the permanent id and links store Record IDs; jira_key is a separate column. Reasons: dashboards directly on the tables, few custom fields in Jira. Changed: nodes f_jira, f_jira_admin, f_jira_mock (now the two tables), f_gw_jira (functions on the tables, no mock mode), r_events (table trigger), r_score (built as a connector action), r_worker, f_kb, f_views, a_refresh, x_signal; new node f_jira_sync with two skeleton recipes (sync out, sync back); removed r_enqueue (sources call the worker directly). Blueprint: the mock table is replaced by [PEP] Opp-Gaps and [PEP] Product Gaps; the Jira function family is renamed (FUNC | Get Product Gap, List Opp-Gaps of a Product Gap, Search gaps, Create gap, Update gap fields, Change gap status, Link gaps, Upsert gap comment); the function Request recalculation is removed. NOT revised: the step lists inside the renamed function recipes still describe the earlier mock flow; they are reworked recipe by recipe in the skeleton build. Open questions: bm2 (how to get from the mock table to two tables), bm3 (read models). The approvals of the changed phases need approving again."
+  "changes_v82": "Change (user decision): the two data tables (Opp-Gaps, Product Gaps) are the system of record; Jira is a synced copy with a sync back for both types. A new Opp-Gap lives only in its table until it is approved or auto-attached; then required fields are synced to Jira. A Product Gap is synced from creation. The data table Record ID is the permanent id and links store Record IDs; jira_key is a separate column. Reasons: dashboards directly on the tables, few custom fields in Jira. Changed: nodes f_jira, f_jira_admin, f_jira_mock (now the two tables), f_gw_jira (functions on the tables, no mock mode), r_events (table trigger), r_score (built as a connector action), r_worker, f_kb, f_views, a_refresh, x_signal; new node f_jira_sync with two skeleton recipes (sync out, sync back); removed r_enqueue (sources call the worker directly). Blueprint: the mock table is replaced by [PEP] Opp-Gaps and [PEP] Product Gaps; the Jira function family is renamed (FUNC | Get Product Gap, List Opp-Gaps of a Product Gap, Search gaps, Create gap, Update gap fields, Change gap status, Link gaps, Upsert gap comment); the function Request recalculation is removed. NOT revised: the step lists inside the renamed function recipes still describe the earlier mock flow; they are reworked recipe by recipe in the skeleton build. Open questions: bm2 (how to get from the mock table to two tables), bm3 (read models). The approvals of the changed phases need approving again.",
+  "build_pace": "step"
 }

@@ -1148,6 +1148,25 @@
         "Keep them for now"
       ],
       "default": "Keep them for now"
+    },
+    {
+      "id": "bm4",
+      "node": "f_cfg",
+      "title": "Build one asset at a time, or everything at once?",
+      "text": "This applies to the whole project and to the developer's builds (in skeleton mode your own build, guided by the architect, already goes recipe by recipe). Step by step (recommended): the developer builds ONE asset, in the order of the design with dependencies first, and then stops. It reports what it built and checked, and waits on the map for your confirmation before it builds the next one. You can correct a change before anything is built on top of it, which saves time and tokens. All at once: the developer builds everything of an approved phase in one go and reports at the end, which is faster when nothing needs checking in between, but a mistake early on can mean rebuilding many assets.",
+      "status": "answered",
+      "asked_by": "architect",
+      "asked_at": "2026-12-10T22:30:00.000Z",
+      "options": [
+        "Step by step (recommended)",
+        "All at once"
+      ],
+      "default": "Step by step (recommended)",
+      "answer": "Step by step (recommended)",
+      "answer_via": "default",
+      "answered_by": "reviewer",
+      "answered_role": "reviewer",
+      "answered_at": "2026-12-10T22:20:49.673Z"
     }
   ],
   "approvals": [
@@ -1170,6 +1189,14 @@
       "version": 80,
       "hash": "4a01968d8b129c33",
       "at": "2026-12-09T17:32:57.098Z",
+      "via": "map"
+    },
+    {
+      "phase": 1,
+      "version": 82,
+      "hash": "941520d602d3ff66",
+      "at": "2026-12-10T22:22:10.827Z",
+      "by": "reviewer",
       "via": "map"
     }
   ]

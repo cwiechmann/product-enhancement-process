@@ -1,0 +1,161 @@
+{
+  "id": "ddd19f50-31bf-4452-a449-22b1ca490284",
+  "numeric_id": 39305,
+  "name": "[PEP] Opp-Gaps",
+  "schema": [
+    {
+      "type": "string",
+      "name": "parent_product_gap_id",
+      "optional": true,
+      "field_id": "4cbe8a25-27dc-47e8-a944-99e344051a2c",
+      "metadata": {
+        "hint": "Record ID of the Product Gap this Opp-Gap is attached to (empty until approved or auto-attached)"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "gap_type",
+      "optional": true,
+      "field_id": "62a3a4a7-1f93-4dc7-82c9-0c4d803539c1",
+      "metadata": {
+        "hint": "Kind of gap, e.g. lost deal, expansion, new request"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "severity",
+      "optional": true,
+      "field_id": "3c1ebbcd-1c84-4c90-b91c-8b422edb4e29",
+      "metadata": {
+        "hint": "How badly the gap hurts the deal: low, medium, high or critical"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "number",
+      "name": "arr_basis",
+      "optional": true,
+      "field_id": "9b0ab311-6784-4887-be17-4147c66c93d5",
+      "metadata": {
+        "hint": "Annual recurring revenue (ARR) of the opportunity that the gap is based on"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "account_id",
+      "optional": true,
+      "field_id": "917e3feb-0efe-4d83-80b9-ac518b03cfec",
+      "metadata": {
+        "hint": "Salesforce account id of the customer"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "opportunity_id",
+      "optional": true,
+      "field_id": "da6a2704-643e-4254-90dd-9ca38031e9db",
+      "metadata": {
+        "hint": "Salesforce opportunity id this gap was raised for"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "boolean",
+      "name": "auto_attached",
+      "optional": true,
+      "field_id": "249047dd-6594-407b-950b-b299c6f8594f",
+      "metadata": {
+        "hint": "True if the match was strong enough to attach it to a Product Gap without a human"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "match_band",
+      "optional": true,
+      "field_id": "1c7e3e1c-ecb4-4126-9979-80537af05914",
+      "metadata": {
+        "hint": "How well it matched a Product Gap: HIGH, MEDIUM or LOW"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "jira_key",
+      "optional": true,
+      "field_id": "9ce48051-9b01-41d3-9935-212587eeaf0b",
+      "metadata": {
+        "hint": "Key of the linked Jira issue, once synced (empty before)"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "status",
+      "optional": true,
+      "field_id": "9ccaabb7-3dbb-48bf-868d-163de849f129",
+      "metadata": {
+        "hint": "Current status: Pending review, Open, Won, Lost, Rejected or Released"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "previous_status",
+      "optional": true,
+      "field_id": "54f93eed-e47e-429a-89f6-5efe7b3b7e72",
+      "metadata": {
+        "hint": "Status before the last change"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "summary",
+      "optional": true,
+      "field_id": "ba27d7a0-f097-4a85-9055-2f5cac17812c",
+      "metadata": {
+        "hint": "Short title of the gap"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "description",
+      "optional": true,
+      "field_id": "fc65ad65-f5f2-472c-9258-f7e44cb0b80a",
+      "metadata": {
+        "hint": "Full description of the gap as written by the submitter"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "fields",
+      "optional": true,
+      "field_id": "b6b02c6c-c291-467f-9b8a-6e8dcbe34105",
+      "metadata": {
+        "hint": "Extra values that have no own column, stored as JSON text"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "comments",
+      "optional": true,
+      "field_id": "d950c2ff-cbe6-47ff-9d5f-dc9afcb03a38",
+      "metadata": {
+        "hint": "Comments on the gap, stored as JSON text"
+      },
+      "multivalue": false
+    }
+  ],
+  "project_id": 1498383,
+  "folder_id": 2410795,
+  "created_at": "2026-12-10T23:24:08.861+01:00",
+  "updated_at": "2026-12-10T23:24:08.861+01:00"
+}

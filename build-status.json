@@ -1,10 +1,17 @@
 {
   "phases": {
     "1": {
-      "state": "built",
-      "note": "P1 built to v63: event log and Log event function removed.",
-      "updated": "2026-12-09T16:30:00Z",
-      "waiting": [],
+      "state": "building",
+      "note": "P1 step 2: skeleton FUNC | Get Product Gap (4234894) built, stopped.",
+      "updated": "2026-12-10T22:37:37Z",
+      "waiting": [
+        {
+          "id": "check_get_gap",
+          "text": "Check FUNC | Get Product Gap (skeleton), then say 'build the next one'",
+          "owner": "You",
+          "node": "f_gw_jira"
+        }
+      ],
       "done": [
         "3 data tables",
         "Config watcher rewritten: logs each change, queues recalculations (stopped)",
@@ -25,7 +32,9 @@
         "v59: data table [PEP] Recalculation queue deleted (was empty; backup workato/queue_before_v59.json)",
         "v59: config watcher and SF sync no longer touch a queue; commented placeholder for Request recalculation (P3); both stopped, lint 0 errors",
         "v63: Log event function and [PEP] Event log table deleted (table had 0 rows); no recipe references them; harness routes and P2 functions re-tested",
-        "Config watcher and Salesforce sync are built but stopped; each has a commented placeholder where P3 will call Request recalculation (nothing for you to do; it does not change P1)"
+        "Config watcher and Salesforce sync are built but stopped; each has a commented placeholder where P3 will call Request recalculation (nothing for you to do; it does not change P1)",
+        "v82 step 1: tables [PEP] Opp-Gaps (39305) and [PEP] Product Gaps (39306) created in Engine/Data, empty, with a hint per column",
+        "v82 step 2: skeleton [PEP] FUNC | Get Product Gap (4234894) in Engine/Functions: typed input and output, stub return, stopped"
       ],
       "function_modes": {
         "salesforce": "real (read-only lookups)",

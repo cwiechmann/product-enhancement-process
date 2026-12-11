@@ -1,0 +1,131 @@
+{
+  "id": "0171a010-d0c5-4ae0-a525-6325f3be5da1",
+  "numeric_id": 39306,
+  "name": "[PEP] Product Gaps",
+  "schema": [
+    {
+      "type": "number",
+      "name": "score",
+      "optional": true,
+      "field_id": "a6207815-43ab-47ad-add2-949055145304",
+      "metadata": {
+        "hint": "Calculated priority score of the Product Gap"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "number",
+      "name": "revenue_impact",
+      "optional": true,
+      "field_id": "99a079c9-685a-4c35-b6d0-298d464b7138",
+      "metadata": {
+        "hint": "Calculated weighted revenue of all attached Opp-Gaps"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "effort_size",
+      "optional": true,
+      "field_id": "90661d74-9436-4026-9e42-907c5d6a54b0",
+      "metadata": {
+        "hint": "Estimated effort: S, M, L or XL"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "strategic_theme",
+      "optional": true,
+      "field_id": "f20dc9ad-2ca3-4d23-a4ab-7fd7cdd271df",
+      "metadata": {
+        "hint": "Strategic theme of the Product Gap (drives the strategic multiplier)"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "product_area",
+      "optional": true,
+      "field_id": "cdcd036f-9b13-4134-97d6-7f61465b9d36",
+      "metadata": {
+        "hint": "Area of the product the gap belongs to"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "jira_key",
+      "optional": true,
+      "field_id": "37c22e70-2ffc-4af2-8c6e-2e7f1fcd223c",
+      "metadata": {
+        "hint": "Key of the linked Jira issue, once synced (empty before)"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "status",
+      "optional": true,
+      "field_id": "41f6fc8b-3c35-4f54-ac14-38fa727e4a5b",
+      "metadata": {
+        "hint": "Current status: Pending review, Open, Won, Lost, Rejected or Released"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "previous_status",
+      "optional": true,
+      "field_id": "97aeffe9-2d20-45cf-a8d3-f36b8ea34b3d",
+      "metadata": {
+        "hint": "Status before the last change"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "summary",
+      "optional": true,
+      "field_id": "f045ec53-2dbe-41c7-939c-2ebed9cd941b",
+      "metadata": {
+        "hint": "Short title of the gap"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "description",
+      "optional": true,
+      "field_id": "10862123-bd25-468c-94d7-62151a1df173",
+      "metadata": {
+        "hint": "Full description of the gap as written by the submitter"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "fields",
+      "optional": true,
+      "field_id": "8f966ce0-7868-4924-91d3-df9a511f44d2",
+      "metadata": {
+        "hint": "Extra values that have no own column, stored as JSON text"
+      },
+      "multivalue": false
+    },
+    {
+      "type": "string",
+      "name": "comments",
+      "optional": true,
+      "field_id": "4367e0d0-8b99-4518-ac24-046a50a6ba83",
+      "metadata": {
+        "hint": "Comments on the gap, stored as JSON text"
+      },
+      "multivalue": false
+    }
+  ],
+  "project_id": 1498383,
+  "folder_id": 2410795,
+  "created_at": "2026-12-10T23:24:13.750+01:00",
+  "updated_at": "2026-12-10T23:24:13.750+01:00"
+}
